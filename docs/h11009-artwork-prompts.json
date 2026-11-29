@@ -1,0 +1,113 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✕ 写名字",
+      "scene": "Close-up of a right hand holding a pair of wooden chopsticks above a small bowl, as if about to eat. No pen, no paper, no writing."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✕ 一本书",
+      "scene": "A tall neat stack of about eight hardcover books in different colours on a plain table. Clearly many books, not one."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✓ 我的狗",
+      "scene": "A smiling young girl kneeling and hugging her fluffy golden puppy with both arms, cheek to cheek. One girl, one dog."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✕ 学电脑",
+      "scene": "A middle-aged East Asian man in a shirt sitting at a desk, concentrating on moving beads on a traditional wooden Chinese abacus. No computer, no laptop, no screen anywhere."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✓ 中国人",
+      "scene": "A cheerful young East Asian girl waving two small red Chinese national flags with yellow stars, one in each hand. Single person."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "A 那儿有三个杯子",
+      "scene": "Wide horizontal THREE equal framed panels with large black labels A, B, C beneath their pictures. A: exactly THREE white disposable cups with lids standing in a cardboard cup carrier. B: a bamboo steamer basket of shrimp dumplings. C: a small plate of three round mooncakes on a green leaf. Only panel A has cups."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "B 你喝水吗",
+      "scene": "Wide horizontal THREE equal framed panels with large black labels A, B, C beneath their pictures. A: a smiling woman eating watermelon from half a watermelon with a spoon. B: a smiling young woman holding a clear plastic bottle of water. C: a young couple raising glasses of juice in a toast. Only B has a water bottle."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "A 北京现在的天气很冷",
+      "scene": "Wide horizontal THREE equal framed panels with large black labels A, B, C beneath their pictures. A: a young woman in a knitted winter hat, thick scarf and mittens, bundled up against the cold. B: two school students in uniforms holding a yellow book, looking ahead. C: a smiling girl in a pink T-shirt with a backpack, hugging folders. Only A shows cold weather."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "C 王先生和我爸爸是好朋友",
+      "scene": "Wide horizontal THREE equal framed panels with large black labels A, B, C beneath their pictures. A: a bride and groom smiling together, the groom wearing a white flower. B: two young women in cardigans standing together holding mugs. C: two middle-aged East Asian men in dark suits warmly shaking hands, one hand on the other's shoulder. Only C shows two men."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "B 你认识这个字吗",
+      "scene": "Wide horizontal THREE equal framed panels with large black labels A, B, C beneath their pictures. A: a young man grinning and making a picture-frame gesture with his hands. B: a teenage boy leaning over an open book while another person points at a word on the page. C: two girls at a laptop, one whispering in the other's ear and both laughing. Only B shows looking at writing on a page; no readable characters."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 A · 12 B · 13 E · 14 D · 15 F",
+      "scene": "Tall 2-column by 3-row grid of SIX equal framed panels with large black labels beneath each: A B in the top row, C D in the middle row, E F in the bottom row. A: a fresh head of green bok choy vegetable. B: a man in glasses and tie holding up a round analog clock with hands showing five o'clock. C: a businesswoman and a businessman with a briefcase shaking hands, full bodies. D: a man and a woman leaning together reading the label on a small blue bottle. E: a smiling older woman on a sofa holding a framed photo of a young woman. F: a young woman at a desk writing in a notebook while talking on a mobile phone."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✓ 那里",
+      "scene": "A young man standing outdoors, smiling and pointing far into the distance with his outstretched arm and index finger."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✕ 苹果",
+      "scene": "A whole round green striped watermelon next to one cut slice showing red flesh and black seeds. No apples."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✓ 听",
+      "scene": "Side view of a person's head with a hand cupped behind the ear, listening carefully."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✕ 桌子",
+      "scene": "A single wooden dining chair with four legs and a backrest, side three-quarter view. No table."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✓ 叫",
+      "scene": "A young girl shouting loudly into a red handheld megaphone, mouth wide open. Single person."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 B · 27 F · 28 C · 29 A · 30 D · E example",
+      "scene": "Tall 2-column by 3-row grid of SIX equal framed panels with large black labels beneath each: A B in the top row, C D in the middle row, E F in the bottom row. A: two young women, one standing directly behind the other, both looking up and smiling, seen from above. B: a woman in a black top with a finger on her lip, looking sideways with a puzzled expression. C: a woman in an olive jacket shaking hands with a man in a suit while another man smiles. D: a young woman in a blue sweater sitting on the floor talking on the phone, leaning against a few cardboard moving boxes. E: a young East Asian woman with long hair reading a book. F: a man and a woman sitting at a table eating pasta together."
+    }
+  ]
+}

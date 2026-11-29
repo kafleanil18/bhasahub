@@ -1,0 +1,113 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✓ 我的猫",
+      "scene": "A smiling young girl holding her fluffy grey tabby cat in her arms, cheek close to the cat. One girl, one cat."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✓ 很大",
+      "scene": "A slim young woman pulling the waistband of her huge baggy trousers far out from her waist with both hands, showing they are much too big, surprised expression."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✕ 四个人",
+      "scene": "Exactly THREE young friends standing side by side with arms around each other's shoulders, smiling. Three people clearly countable, no fourth person."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✕ 没关系",
+      "scene": "A smiling young man handing a bouquet of red flowers to a delighted young woman."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✓ 买衣服",
+      "scene": "A young man in a clothing shop choosing a shirt on a hanger from a clothes rail full of shirts."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "C 我爸爸会做中国菜",
+      "scene": "Wide horizontal THREE equal framed panels with large black labels A, B, C beneath their pictures. A: a smiling East Asian man in a green shirt holding an open laptop. B: a young man in a beanie taking a photo with a camera. C: a smiling middle-aged man with a towel on his shoulder chopping vegetables on a cutting board, cooking. Only C is cooking."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "A 你的小飞机能飞吗",
+      "scene": "Wide horizontal THREE equal framed panels with large black labels A, B, C beneath their pictures. A: a hand holding up a small white toy airplane. B: two hands holding a small model house. C: a hand pushing a small red toy car. Only A has a plane."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "B 十二点了，我去睡觉了",
+      "scene": "Wide horizontal THREE equal framed panels with large black labels A, B, C beneath their pictures. A: a ballerina in a white tutu with arms raised above her head. B: a tired woman at a table yawning widely with her hands on her cheeks. C: a young woman in a polka-dot apron drying a plate with a towel. Only B looks sleepy."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "C 她们在说什么",
+      "scene": "Wide horizontal THREE equal framed panels with large black labels A, B, C beneath their pictures. A: a young woman brushing her teeth. B: a woman looking down at a yellow and a green bell pepper in her hands. C: two schoolgirls sitting at classroom desks, one whispering into the other's ear. Only C shows two people talking."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "B 这是你爱吃的苹果",
+      "scene": "Wide horizontal THREE equal framed panels with large black labels A, B, C beneath their pictures. A: a smiling waitress carrying a tray with a burger and a drink. B: two hands holding a wooden bowl full of red apples. C: a woman volleyball player diving to hit a volleyball. Only B has apples."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 A · 12 F · 13 D · 14 E · 15 B",
+      "scene": "Tall 2-column by 3-row grid of SIX equal framed panels with no labels or letters, with small ivory gaps between panels (letters A–F are added afterwards, left to right, top to bottom). Top-left (A): a smiling girl sitting at a classroom desk with her arm raised high, holding a pencil, eager to answer. Top-right (B): a girl with braids looking closely at a world globe, pointing at it. Middle-left (C): a businesswoman and a businessman with a briefcase shaking hands, full bodies. Middle-right (D): a smiling young woman holding many colourful shopping bags. Bottom-left (E): a smiling father hugging his young son, both cheerful. Bottom-right (F): a man in a red sweater drinking hot tea from a glass cup."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✓ 椅子",
+      "scene": "A single comfortable upholstered armchair in mustard fabric, three-quarter view. No person."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✓ 想",
+      "scene": "A young woman resting her chin on her hand, looking up and to the side, deep in thought."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✕ 中午",
+      "scene": "A classic round twin-bell alarm clock on a bedside table, its hands clearly showing eight o'clock (hour hand on 8, minute hand on 12). Not noon."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✕ 少",
+      "scene": "A woven basket overflowing with lots of fruit: apples, oranges, bananas and grapes. Clearly full, many pieces."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✕ 学习",
+      "scene": "A man sound asleep in bed under a blanket, eyes closed, head on a pillow. No books, no desk."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 D · 27 B · 28 F · 29 A · 30 C · E example",
+      "scene": "Tall 2-column by 3-row grid of SIX equal framed panels with no labels or letters, with small ivory gaps between panels (letters A–F are added afterwards, left to right, top to bottom). Top-left (A): a woman pointing at a paper form on a desk while a man across the desk signs it with a pen. Top-right (B): a smiling East Asian female doctor in a white coat with a stethoscope, holding a green clipboard. Middle-left (C): a smiling man in a dark jacket talking on a mobile phone. Middle-right (D): a smiling woman sitting in the driver's seat of a small orange car, leaning on the open window. Bottom-left (E): a young East Asian woman with long hair reading a book. Bottom-right (F): a woman seen from behind sitting on a white sofa pointing a remote control at a TV."
+    }
+  ]
+}
