@@ -172,3 +172,22 @@ export const bookLessons = [
     ]),
   },
 ];
+
+// HSK 1 lessons carry no level; HSK 2 lessons (hsk2ConversationLessons.js) carry level 2.
+export const lessonLevel = lesson => Number(lesson?.level) || 1;
+export const byLevelAndNumber = (a, b) => lessonLevel(a) - lessonLevel(b) || Number(a.number) - Number(b.number);
+
+// Saved edits replace a built-in lesson with the same id; lessons created in the studio are added.
+export function mergeStoredLessons(builtIn, stored) {
+  return [
+    ...builtIn.map(item => stored.find(saved => saved.id === item.id) || item),
+    ...stored.filter(saved => !builtIn.some(item => item.id === saved.id)),
+  ].sort(byLevelAndNumber);
+}
+
+// Lessons grouped by HSK level, in order: [[1, [...]], [2, [...]]].
+export function groupByLevel(lessons) {
+  const groups = new Map();
+  for (const lesson of lessons) groups.set(lessonLevel(lesson), [...(groups.get(lessonLevel(lesson)) || []), lesson]);
+  return [...groups.entries()].sort(([a], [b]) => a - b);
+}

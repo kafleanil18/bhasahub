@@ -1,6 +1,7 @@
 import { recordStudioActivity } from './recordStudioActivity';
 import { useEffect, useRef, useState } from 'react';
-import { bookLessons } from './conversationLessons';
+import { bookLessons, groupByLevel, lessonLevel, mergeStoredLessons } from './conversationLessons';
+import { hsk2Lessons } from './hsk2ConversationLessons';
 import useChineseVoice from './useChineseVoice';
 import { pickConversationVoice } from './conversationVoice';
 import { checkNaturalVoice, naturalVoiceUrl } from './naturalVoice';
@@ -99,10 +100,13 @@ const lessons = [
     ],
   },
   ...bookLessons,
+  ...hsk2Lessons,
 ];
 
 const LAST_LESSON_KEY = 'conversation-last-lesson';
-const readLastLesson = () => { try { return localStorage.getItem(LAST_LESSON_KEY); } catch { return null; } };
+const readLastLesson = (key = LAST_LESSON_KEY) => { try { return localStorage.getItem(key); } catch { return null; } };
+// Each HSK level remembers its own last lesson, so switching levels returns to where you were.
+const levelLessonKey = level => `${LAST_LESSON_KEY}-hsk${level}`;
 const linesOf = lesson => lesson.exchanges.flatMap(exchange => exchange.turns.map((turn, index) => ({ ...turn, exchange, first: index === 0 })));
 
 function SpeakerIcon({ playing, size = 22 }) {
@@ -116,8 +120,11 @@ function ConversationPracticePage({ onBack }) {
   const [availableLessons, setAvailableLessons] = useState(lessons);
   const [selectedLessonId, setSelectedLessonId] = useState(() => readLastLesson() || lessons[0].id);
   const [step, setStep] = useState(-1); // -1 intro, 0..n-1 lines, n done
-  const [showPinyin, setShowPinyin] = useState(true);
-  const [showEnglish, setShowEnglish] = useState(true);
+  // Characters, pinyin and English can each be hidden, but one always stays on.
+  const [shown, setShown] = useState({ chinese: true, pinyin: true, english: true });
+  const onlyShown = key => shown[key] && Object.values(shown).filter(Boolean).length === 1;
+  const toggleShown = key => { if (!onlyShown(key)) setShown(current => ({ ...current, [key]: !current[key] })); };
+  const { chinese: showChinese, pinyin: showPinyin, english: showEnglish } = shown;
   const [playingKey, setPlayingKey] = useState('');
   const runRef = useRef(0);
   const touchRef = useRef(null);
@@ -133,23 +140,24 @@ function ConversationPracticePage({ onBack }) {
   useEffect(() => {
     apiFetch(`${window.API_BASE_URL}/api/settings`).then(response => response.json()).then(settings => {
       if (!Array.isArray(settings.conversationLessons)) return;
-      setAvailableLessons(current => {
-        const stored = settings.conversationLessons;
-        const merged = current.map(item => stored.find(saved => saved.id === item.id) || item);
-        return [...merged, ...stored.filter(saved => !current.some(item => item.id === saved.id))]
-          .sort((a, b) => Number(a.number) - Number(b.number));
-      });
+      setAvailableLessons(current => mergeStoredLessons(current, settings.conversationLessons));
     }).catch(() => {});
   }, []);
 
   const lesson = availableLessons.find(item => item.id === selectedLessonId) || availableLessons[0];
-  const lessonIndex = availableLessons.findIndex(item => item.id === lesson.id);
-  const nextLesson = availableLessons[lessonIndex + 1];
+  const level = lessonLevel(lesson);
+  const levels = groupByLevel(availableLessons);
+  const levelLessons = levels.find(([value]) => value === level)?.[1] || [lesson];
+  const nextLesson = levelLessons[levelLessons.findIndex(item => item.id === lesson.id) + 1];
   const lines = linesOf(lesson);
   const line = lines[step];
+  // Each exchange is shown whole, as a chat between A and B; the line being played is highlighted.
+  const exchangeStart = line ? lines.findIndex(item => item.exchange === line.exchange) : 0;
   const done = step >= lines.length;
 
   useEffect(() => { headingRef.current?.focus({ preventScroll: true }); }, [step, lesson.id]);
+  // Keep the highlighted line visible when a long exchange scrolls inside the card.
+  useEffect(() => { document.querySelector('.cp-turn.is-current')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [step, lesson.id]);
 
   const stop = () => { runRef.current++; window.speechSynthesis?.cancel(); audioRef.current?.pause(); audioRef.current = null; setPlayingKey(''); };
   // A line's own recording plays first. Without one (or if it can't load), the server voice reads
@@ -204,7 +212,18 @@ function ConversationPracticePage({ onBack }) {
   };
   const selectLesson = id => {
     stop(); setStep(-1); setSelectedLessonId(id); window.scrollTo({ top: 0, behavior: 'instant' });
-    try { localStorage.setItem(LAST_LESSON_KEY, id); } catch { /* Remembering the lesson is optional. */ }
+    const chosen = availableLessons.find(item => item.id === id);
+    try {
+      localStorage.setItem(LAST_LESSON_KEY, id);
+      if (chosen) localStorage.setItem(levelLessonKey(lessonLevel(chosen)), id);
+    } catch { /* Remembering the lesson is optional. */ }
+  };
+  const chooseLevel = value => {
+    if (value === level) return;
+    const group = levels.find(([candidate]) => candidate === value)?.[1] || [];
+    const remembered = readLastLesson(levelLessonKey(value));
+    const target = group.find(item => item.id === remembered) || group[0];
+    if (target) selectLesson(target.id);
   };
 
   useEffect(() => {
@@ -231,10 +250,13 @@ function ConversationPracticePage({ onBack }) {
   return (
     <main className="container conversation-page cp-page" aria-labelledby="cp-title">
       <div className="cp-topbar">
-        <button className="cp-back" type="button" onClick={onBack}>Practice studio</button>
-        <label className="cp-lesson-select"><span className="cp-visually-hidden">Choose lesson</span>
+        <button className="cp-back" type="button" onClick={onBack} aria-label="Practice studio"><span className="cp-back-arrow" aria-hidden="true">←</span><span className="cp-back-text" aria-hidden="true">Practice studio</span></button>
+        {levels.length > 1 && <div className="cp-level-switch" role="group" aria-label="HSK level">
+          {levels.map(([value]) => <button key={value} type="button" aria-pressed={value === level} onClick={() => chooseLevel(value)}>HSK {value}</button>)}
+        </div>}
+        <label className="cp-lesson-select"><span className="cp-visually-hidden">Choose lesson (HSK {level})</span>
           <select value={lesson.id} onChange={event => selectLesson(event.target.value)}>
-            {availableLessons.map(item => <option key={item.id} value={item.id}>Lesson {item.number}: {item.title}, {item.subtitle}</option>)}
+            {levelLessons.map(item => <option key={item.id} value={item.id}>Lesson {item.number}: {item.title}, {item.subtitle}</option>)}
           </select>
         </label>
       </div>
@@ -243,7 +265,7 @@ function ConversationPracticePage({ onBack }) {
         {step < 0 && <div className="cp-intro">
           <div className="cp-intro-image"><img src={lesson.image} alt={lesson.imageAlt} width="1672" height="942" /></div>
           <div className="cp-intro-body">
-            <p className="cp-eyebrow">Lesson {lesson.number}: {lesson.topic}</p>
+            <p className="cp-eyebrow">HSK {lessonLevel(lesson)} · Lesson {lesson.number}: {lesson.topic}</p>
             <h1 id="cp-title" ref={headingRef} tabIndex={-1}><span lang="zh-CN">{lesson.title}</span> <small>{lesson.subtitle}</small></h1>
             <p className="cp-intro-text">{lesson.intro}</p>
             <p className="cp-intro-meta"><span><Icon name="chat"/> {lines.length} lines</span><span>文 {lesson.words.length} words</span></p>
@@ -259,18 +281,28 @@ function ConversationPracticePage({ onBack }) {
           </div>
           <div className="cp-progress" aria-hidden="true"><i style={{ width: `${(step + 1) / lines.length * 100}%` }} /></div>
           <h1 id="cp-title" className="cp-visually-hidden" ref={headingRef} tabIndex={-1}>Line {step + 1} of {lines.length}: {line.exchange.title}</h1>
-          <div className={`cp-line speaker-${line.speaker.toLowerCase()}`} key={step}>
-            <span className="cp-speaker" aria-label={`Speaker ${line.speaker}`}>{line.speaker}</span>
-            {showPinyin && <p className="cp-pinyin" lang="zh-Latn">{line.pinyin}</p>}
-            <p className="cp-chinese" lang="zh-CN">{line.chinese}</p>
-            {showEnglish && <p className="cp-english">{line.english}</p>}
-            <button type="button" className={`cp-listen${playingKey === `line-${step}` ? ' is-playing' : ''}`} onClick={() => say(`line-${step}`, line.chinese, line.speaker, line.audioUrl)} aria-label={`Listen to ${line.pinyin}`}>
-              <SpeakerIcon playing={playingKey === `line-${step}`} size={26} /><span>{playingKey === `line-${step}` ? 'Playing…' : 'Listen'}</span>
-            </button>
-          </div>
+          <ol className="cp-cluster" key={line.exchange.number} aria-label={`Conversation ${line.exchange.number}: ${line.exchange.title}`}>
+            {line.exchange.turns.map((turn, offset) => {
+              const index = exchangeStart + offset;
+              const current = index === step;
+              const key = `line-${index}`;
+              return <li key={key} className={`cp-turn speaker-${turn.speaker.toLowerCase()}${current ? ' is-current' : ''}`} aria-current={current ? 'step' : undefined}>
+                <span className="cp-speaker" aria-label={`Speaker ${turn.speaker}`}>{turn.speaker}</span>
+                {/* The bubble is the play button: tapping a line plays it and makes it the current line. */}
+                <button type="button" className={`cp-bubble${playingKey === key ? ' is-playing' : ''}`} onClick={() => goTo(index)} aria-label={`Listen to ${turn.speaker}: ${turn.chinese} ${turn.pinyin}`}>
+                  {showPinyin && <span className="cp-pinyin" lang="zh-Latn">{turn.pinyin}</span>}
+                  {showChinese && <span className="cp-chinese" lang="zh-CN">{turn.chinese}</span>}
+                  {showEnglish && <span className="cp-english">{turn.english}</span>}
+                  <span className="cp-bubble-sound" aria-hidden="true"><SpeakerIcon playing={playingKey === key} size={16} /></span>
+                </button>
+              </li>;
+            })}
+          </ol>
           <div className="cp-toggles" role="group" aria-label="Display options">
-            <button type="button" aria-pressed={showPinyin} onClick={() => setShowPinyin(value => !value)}>Pinyin</button>
-            <button type="button" aria-pressed={showEnglish} onClick={() => setShowEnglish(value => !value)}>English</button>
+            {[['chinese', 'Characters'], ['pinyin', 'Pinyin'], ['english', 'English']].map(([key, label]) => (
+              <button key={key} type="button" aria-pressed={shown[key]} aria-disabled={onlyShown(key) || undefined}
+                title={onlyShown(key) ? 'Keep at least one of characters, pinyin or English on' : undefined} onClick={() => toggleShown(key)}>{label}</button>
+            ))}
           </div>
           <div className="cp-nav">
             <button type="button" className="cp-secondary" onClick={() => goTo(step - 1)}>Back</button>

@@ -34,11 +34,12 @@ test('a lesson plays one line at a time with the Google voice and ends with word
   await expect(page.getByText('2 / 6')).toBeVisible();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByText('3 / 6')).toBeVisible();
-  await expect(page.locator('.cp-chinese')).toHaveText('您好！');
+  await expect(page.locator('.cp-turn.is-current .cp-chinese')).toHaveText('您好！');
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page.getByText('2 / 6')).toBeVisible();
   await page.getByRole('button', { name: 'English' }).click();
   await expect(page.locator('.cp-english')).toHaveCount(0);
+  await expect(page.locator('.cp-turn')).toHaveCount(2); // the whole exchange, A and B, shows together
   for (let i = 0; i < 5; i++) await page.getByRole('button', { name: /^(Next|Finish)$/ }).click();
   await expect(page.getByRole('heading', { name: 'Nice work!' })).toBeVisible();
   await page.getByRole('button', { name: 'Listen to 你, nǐ: you (one person)' }).click();
@@ -132,4 +133,49 @@ test('on a small phone the intro fits, so Start needs no scrolling', async ({ pa
   await page.setViewportSize({ width: 320, height: 568 });
   await prepare(page, [['Google 普通话（中国大陆）', 'zh-CN']]);
   await expect(page.getByRole('button', { name: 'Start conversation' })).toBeInViewport({ ratio: 1 });
+});
+
+test('students switch between HSK 1 and HSK 2 conversations, and each level remembers its lesson', async ({ page }) => {
+  await prepare(page, [['Google 普通话（中国大陆）', 'zh-CN']]);
+  const levels = page.getByRole('group', { name: 'HSK level' });
+  const picker = page.getByRole('combobox', { name: 'Choose lesson' });
+  await expect(levels.getByRole('button', { name: 'HSK 1' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(picker.locator('option')).toHaveCount(15);
+  await picker.selectOption('lesson-6');
+
+  await levels.getByRole('button', { name: 'HSK 2' }).click();
+  await expect(levels.getByRole('button', { name: 'HSK 2' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(picker.locator('option')).toHaveCount(15);
+  await expect(page.getByText('HSK 2 · Lesson 01: Travel & favorites')).toBeVisible();
+  await picker.selectOption('hsk2-lesson-7');
+  await expect(page.getByRole('heading', { name: /你家离公司远吗/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Start conversation' }).click();
+  await expect(page.locator('.cp-turn.is-current .cp-chinese')).toHaveText('你家离公司远吗？');
+  await expect.poll(async () => (await spoken(page)).at(-1)?.text).toBe('你家离公司远吗？');
+
+  await levels.getByRole('button', { name: 'HSK 1' }).click();
+  await expect(picker).toHaveValue('lesson-6');
+  await levels.getByRole('button', { name: 'HSK 2' }).click();
+  await expect(picker).toHaveValue('hsk2-lesson-7');
+});
+
+test('characters, pinyin and English can each be hidden, but one always stays on', async ({ page }) => {
+  await prepare(page, [['Google 普通话（中国大陆）', 'zh-CN']]);
+  await page.getByRole('button', { name: 'Start conversation' }).click();
+  const current = page.locator('.cp-turn.is-current');
+  const toggle = name => page.getByRole('group', { name: 'Display options' }).getByRole('button', { name });
+  await toggle('Characters').click();
+  await expect(current.locator('.cp-chinese')).toHaveCount(0);
+  await expect(current.locator('.cp-pinyin')).toHaveText('Nǐ hǎo!');
+  await toggle('Pinyin').click();
+  await expect(current.locator('.cp-english')).toHaveText('Hello!');
+  await expect(toggle('English')).toHaveAttribute('aria-disabled', 'true');
+  await toggle('English').click({ force: true }); // the last item showing cannot be turned off
+  await expect(toggle('English')).toHaveAttribute('aria-pressed', 'true');
+  await expect(current.locator('.cp-english')).toHaveText('Hello!');
+  await toggle('Characters').click();
+  await toggle('English').click();
+  await expect(current.locator('.cp-english')).toHaveCount(0);
+  await expect(current.locator('.cp-chinese')).toHaveText('你好！');
+  await expect(toggle('Characters')).toHaveAttribute('aria-disabled', 'true');
 });

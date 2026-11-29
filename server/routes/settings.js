@@ -1,5 +1,6 @@
 const express = require('express');
 const SiteSettings = require('../models/SiteSettings');
+const { MAX_CONVERSATION_LESSONS, conversationLessonIdMatches } = require('../utils/conversationLessons');
 const { requireAuth, requireSuperAdmin } = require('../middleware/auth');
 const { logActivity } = require('../utils/auditLog');
 
@@ -25,12 +26,11 @@ router.put('/', requireAuth, requireSuperAdmin, async (req, res) => {
     const updateFields = {};
     if (req.body.welcomeVideoUrl !== undefined) updateFields.welcomeVideoUrl = req.body.welcomeVideoUrl;
     if (req.body.conversationLessons !== undefined) {
-      if (!Array.isArray(req.body.conversationLessons) || req.body.conversationLessons.length > 60) {
-        return res.status(400).json({ error: 'Conversation lessons must be a list of up to 60 lessons.' });
+      if (!Array.isArray(req.body.conversationLessons) || req.body.conversationLessons.length > MAX_CONVERSATION_LESSONS) {
+        return res.status(400).json({ error: `Conversation lessons must be a list of up to ${MAX_CONVERSATION_LESSONS} lessons.` });
       }
       const valid = req.body.conversationLessons.every(lesson =>
-        /^lesson-(?:[4-9]|[1-5]\d)$/.test(lesson?.id) &&
-        String(lesson.number).replace(/^0+/, '') === lesson.id.slice('lesson-'.length) &&
+        conversationLessonIdMatches(lesson) &&
         typeof lesson.title === 'string' && lesson.title.length <= 120 &&
         Array.isArray(lesson.exchanges) && lesson.exchanges.length <= 100 &&
         lesson.exchanges.every(exchange => Array.isArray(exchange.turns) && exchange.turns.length <= 20 &&

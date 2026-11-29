@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { bookLessons } from '../practice/conversationLessons';
+import { bookLessons, byLevelAndNumber, groupByLevel, lessonLevel, mergeStoredLessons } from '../practice/conversationLessons';
+import { hsk2Lessons } from '../practice/hsk2ConversationLessons';
 import SentenceRecorder from './SentenceRecorder';
 import { recordingExtension, MAX_RECORDING_BYTES } from './sentenceRecording';
 import { mediaUrl } from '../utils/mediaUrl';
@@ -10,12 +11,15 @@ import { apiFetch } from '../lib/apiClient';
 const API = `${window.API_BASE_URL}/api/settings`;
 const tokenHeaders = () => ({ 'Content-Type': 'application/json' });
 const clone = value => JSON.parse(JSON.stringify(value));
+const builtInLessons = [...bookLessons, ...hsk2Lessons];
+// Recording file names and recorder ids stay unique across levels.
+const lessonKey = lesson => (lessonLevel(lesson) === 1 ? lesson.number : `hsk${lessonLevel(lesson)}-${lesson.number}`);
 
 export default function ConversationManager({ onBack }) {
-  const [savedLessons, setSavedLessons] = useState(bookLessons);
-  const [selectedId, setSelectedId] = useState(bookLessons[0]?.id);
-  const [draft, setDraft] = useState(() => clone(bookLessons[0]));
-  const [baseline, setBaseline] = useState(() => clone(bookLessons[0]));
+  const [savedLessons, setSavedLessons] = useState(builtInLessons);
+  const [selectedId, setSelectedId] = useState(builtInLessons[0]?.id);
+  const [draft, setDraft] = useState(() => clone(builtInLessons[0]));
+  const [baseline, setBaseline] = useState(() => clone(builtInLessons[0]));
   const [isNewLesson, setIsNewLesson] = useState(false);
   const [loading, setLoading] = useState(true);
   useInitialLoad(loading, 'Loading conversation lessons…');
@@ -32,10 +36,7 @@ export default function ConversationManager({ onBack }) {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Could not load conversation lessons.');
       const stored = Array.isArray(data.conversationLessons) ? data.conversationLessons : [];
-      const merged = [
-        ...bookLessons.map(item => stored.find(saved => saved.id === item.id) || item),
-        ...stored.filter(saved => !bookLessons.some(item => item.id === saved.id)),
-      ].sort((a, b) => Number(a.number) - Number(b.number));
+      const merged = mergeStoredLessons(builtInLessons, stored);
       setSavedLessons(merged);
       const initial = clone(merged.find(item => item.id === selectedId) || merged[0]);
       setDraft(initial); setBaseline(clone(initial));
@@ -52,7 +53,8 @@ export default function ConversationManager({ onBack }) {
   };
   const createLesson = () => {
     if ((isNewLesson || JSON.stringify(draft) !== JSON.stringify(baseline)) && !window.confirm('Discard unsaved changes to this lesson?')) return;
-    const nextNumber = Math.max(15, ...savedLessons.map(item => Number(item.number) || 0)) + 1;
+    // New lessons extend HSK 1 (ids lesson-16 to lesson-59); HSK 2 has its fifteen built-in lessons.
+    const nextNumber = Math.max(15, ...savedLessons.filter(item => lessonLevel(item) === 1).map(item => Number(item.number) || 0)) + 1;
     if (nextNumber > 59) { setError('The conversation studio supports lessons up to 59.'); return; }
     undoStack.current = []; setUndoMessage('');
     const number = String(nextNumber).padStart(2, '0');
@@ -119,11 +121,11 @@ export default function ConversationManager({ onBack }) {
     try {
       const next = savedLessons.some(item => item.id === draft.id)
         ? savedLessons.map(item => item.id === draft.id ? draft : item)
-        : [...savedLessons, draft].sort((a, b) => Number(a.number) - Number(b.number));
+        : [...savedLessons, draft].sort(byLevelAndNumber);
       const response = await apiFetch(API, { method: 'PUT', headers: tokenHeaders(), body: JSON.stringify({ conversationLessons: next }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Could not save the lesson.');
-      setSavedLessons(next); setBaseline(clone(draft)); setIsNewLesson(false); setNotice(`Lesson ${draft.number} saved. Updates are now visible in Conversation Practice.`);
+      setSavedLessons(next); setBaseline(clone(draft)); setIsNewLesson(false); setNotice(`HSK ${lessonLevel(draft)} lesson ${draft.number} saved. Updates are now visible in Conversation Practice.`);
       undoStack.current = []; setUndoMessage('');
     } catch (err) { setError(err.message || 'Could not save the lesson.'); }
     finally { setSaving(false); }
@@ -133,7 +135,7 @@ export default function ConversationManager({ onBack }) {
     const { exchangeIndex, turnIndex } = recordingTurn;
     if (!recording?.size || recording.size > MAX_RECORDING_BYTES) throw new Error('Voice recordings must be smaller than 15 MB.');
     const form = new FormData();
-    form.append('file', recording, `conversation-${draft.number}-${exchangeIndex + 1}-${turnIndex + 1}.${recordingExtension(recording.type)}`);
+    form.append('file', recording, `conversation-${lessonKey(draft)}-${exchangeIndex + 1}-${turnIndex + 1}.${recordingExtension(recording.type)}`);
     const response = await apiFetch(`${window.API_BASE_URL}/api/upload`, { method: 'POST', body: form });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Could not save the voice recording.');
@@ -164,9 +166,9 @@ export default function ConversationManager({ onBack }) {
     <header className="conversation-manager-hero"><div><p className="conversation-manager-kicker">CONTENT WORKSPACE</p><h1>Conversation Studio</h1><p>Create a lesson, build the dialogue, then add voice recordings for students.</p></div><div className="conversation-manager-hero-actions"><button className="conversation-manager-new" type="button" onClick={createLesson}>＋ Create lesson</button><button className="conversation-manager-save" form="conversation-editor" disabled={saving}>{saving ? 'Saving…' : isNewLesson ? 'Publish lesson' : 'Save changes'}</button></div></header>
     {error && <p className="conversation-manager-message is-error" role="alert">{error}</p>}{notice && <p className="conversation-manager-message is-success" role="status">{notice}</p>}{undoMessage && <div className="conversation-undo-notice" role="status" aria-live="polite"><span>{undoMessage} <small>Press {isMac ? '⌘ Z' : 'Ctrl + Z'} to undo.</small></span><button type="button" onClick={undoDelete} disabled={!undoStack.current.length}>Undo</button></div>}
     <div className="conversation-manager-layout">
-      <nav className="conversation-manager-lessons" aria-label="Choose a lesson to edit"><div className="conversation-manager-lesson-head"><p>LESSON LIBRARY</p><h2>Your lessons <span>{savedLessons.length}</span></h2></div>{isNewLesson && <div className="conversation-library-draft"><span>{draft.number}</span><div><strong>New lesson</strong><small>Unsaved draft</small></div></div>}{savedLessons.map(item => <button key={item.id} className={selectedId === item.id ? 'is-selected' : ''} type="button" onClick={() => chooseLesson(item.id)}><span>{item.number}</span><strong>{item.title || 'Untitled lesson'}</strong><small>{item.subtitle || 'HSK 1 conversation'}</small></button>)}</nav>
+      <nav className="conversation-manager-lessons" aria-label="Choose a lesson to edit"><div className="conversation-manager-lesson-head"><p>LESSON LIBRARY</p><h2>Your lessons <span>{savedLessons.length}</span></h2></div>{isNewLesson && <div className="conversation-library-draft"><span>{draft.number}</span><div><strong>New lesson</strong><small>Unsaved draft</small></div></div>}{groupByLevel(savedLessons).map(([level, group]) => <div className="conversation-library-level" key={level} role="group" aria-label={`HSK ${level} lessons`}><p className="conversation-library-level-title">HSK {level} <span>{group.length}</span></p>{group.map(item => <button key={item.id} className={selectedId === item.id ? 'is-selected' : ''} type="button" onClick={() => chooseLesson(item.id)}><span>{item.number}</span><strong>{item.title || 'Untitled lesson'}</strong><small>{item.subtitle || `HSK ${level} conversation`}</small></button>)}</div>)}</nav>
       <form id="conversation-editor" className="conversation-editor" onSubmit={save}>
-        <section className="conversation-editor-section conversation-step"><div className="conversation-step-heading"><span>1</span><div><p>START WITH THE BASICS</p><h2>Lesson details</h2><small>Give students a clear name and topic for this conversation.</small></div><span className="conversation-lesson-badge">LESSON {draft.number}</span></div>
+        <section className="conversation-editor-section conversation-step"><div className="conversation-step-heading"><span>1</span><div><p>START WITH THE BASICS</p><h2>Lesson details</h2><small>Give students a clear name and topic for this conversation.</small></div><span className="conversation-lesson-badge">HSK {lessonLevel(draft)} · LESSON {draft.number}</span></div>
           <div className="conversation-editor-fields">
             {["title", "subtitle", "topic"].map((key, index) => { const label = ["Chinese lesson title", "English title", "Topic"][index]; const placeholder = ["例如：你叫什么名字", "For example: What’s your name?", "Introducing yourself"][index]; return <label key={key}>{label}<input placeholder={placeholder} value={draft[key] || ''} onChange={event => patchDraft({ [key]: event.target.value })}/>{index < 2 && <small>{index === 0 ? 'Main lesson title.' : 'Shown beside the Chinese title.'}</small>}</label>; })}
             <label className="is-wide">Student guidance<textarea rows="2" placeholder="A short note about what students will practice." value={draft.intro || ''} onChange={event => patchDraft({ intro: event.target.value })}/></label>
@@ -175,7 +177,7 @@ export default function ConversationManager({ onBack }) {
         </section>
         <section className="conversation-editor-section conversation-step"><div className="conversation-step-heading"><span>2</span><div><p>BUILD THE DIALOGUE</p><h2>What will they say?</h2><small>Add each line in Chinese, then pair it with pinyin and its meaning.</small></div></div>
           {draft.exchanges.map((exchange, exchangeIndex) => <article className={`conversation-edit-exchange is-${exchange.tone}`} key={`${exchange.number}-${exchangeIndex}`}><div className="conversation-edit-exchange-head"><div className="conversation-exchange-title"><span>CONVERSATION {String(exchangeIndex + 1).padStart(2, '0')}</span><label>Conversation title<input placeholder="Ask and answer a name" value={exchange.title} onChange={event => updateExchange(exchangeIndex, { title: event.target.value })}/></label></div><label className="conversation-accent-label">Palette<select aria-label="Conversation color palette" value={exchange.tone} onChange={event => updateExchange(exchangeIndex, { tone: event.target.value })}><option value="hello">Terracotta</option><option value="polite">Saffron</option><option value="sorry">Jade</option><option value="ocean">Slate blue</option><option value="plum">Mulberry</option></select></label><button type="button" className="conversation-remove" onClick={() => removeWithUndo('exchange', `conversation “${exchange.title || exchangeIndex + 1}”`, exchange, exchangeIndex)}>Remove</button></div>
-            {exchange.turns.map((turn, turnIndex) => <div className="conversation-edit-turn" key={`${turn.speaker}-${turnIndex}`}><div className="conversation-edit-turn-title">Turn {turnIndex + 1}<select aria-label="Speaker" value={turn.speaker} onChange={event => updateTurn(exchangeIndex, turnIndex, { speaker: event.target.value })}><option>A</option><option>B</option></select><button type="button" onClick={() => removeWithUndo('turn', `dialogue line ${turnIndex + 1}`, turn, turnIndex, exchangeIndex)}>Remove</button></div><div className="conversation-editor-fields"><label>Chinese characters<input value={turn.chinese} onChange={event => updateTurn(exchangeIndex, turnIndex, { chinese: event.target.value })}/></label><label>Pinyin<input value={turn.pinyin} onChange={event => updateTurn(exchangeIndex, turnIndex, { pinyin: event.target.value })}/></label><label className="is-wide">English meaning<input value={turn.english} onChange={event => updateTurn(exchangeIndex, turnIndex, { english: event.target.value })}/></label></div><div className="conversation-turn-voice"><div><strong>Voice recording</strong><span>{turn.audioUrl ? 'A saved voice will play for students.' : 'Add a teacher voice; Chinese speech is used until then.'}</span></div>{turn.audioUrl && <audio controls preload="none" src={mediaUrl(turn.audioUrl)} aria-label={`Voice recording for turn ${turnIndex + 1}`}/>}<button type="button" className="conversation-add-turn" disabled={Boolean(uploadingTurn) || Boolean(recordingTurn)} onClick={() => setRecordingTurn({ exchangeIndex, turnIndex, sentence: { id: `conversation-${draft.number}-${exchangeIndex}-${turnIndex}`, number: `${draft.number}.${exchangeIndex + 1}.${turnIndex + 1}`, tokens: [turn.chinese || '你好'], chinese: turn.chinese || '你好', english: turn.english || 'Conversation practice', audioUrl: turn.audioUrl || '' } })}>{turn.audioUrl ? 'Record again' : 'Record voice'}</button><label className="conversation-voice-upload">Upload audio<input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.webm" disabled={Boolean(uploadingTurn) || Boolean(recordingTurn)} onChange={event => { uploadVoiceFile(exchangeIndex, turnIndex, event.target.files?.[0]); event.target.value = ''; }}/></label>{uploadingTurn === `${exchangeIndex}-${turnIndex}` && <span role="status">Uploading…</span>}{turn.audioUrl && <button type="button" className="conversation-remove" onClick={() => updateTurn(exchangeIndex, turnIndex, { audioUrl: '' })}>Remove voice</button>}</div></div>)}
+            {exchange.turns.map((turn, turnIndex) => <div className="conversation-edit-turn" key={`${turn.speaker}-${turnIndex}`}><div className="conversation-edit-turn-title">Turn {turnIndex + 1}<select aria-label="Speaker" value={turn.speaker} onChange={event => updateTurn(exchangeIndex, turnIndex, { speaker: event.target.value })}><option>A</option><option>B</option></select><button type="button" onClick={() => removeWithUndo('turn', `dialogue line ${turnIndex + 1}`, turn, turnIndex, exchangeIndex)}>Remove</button></div><div className="conversation-editor-fields"><label>Chinese characters<input value={turn.chinese} onChange={event => updateTurn(exchangeIndex, turnIndex, { chinese: event.target.value })}/></label><label>Pinyin<input value={turn.pinyin} onChange={event => updateTurn(exchangeIndex, turnIndex, { pinyin: event.target.value })}/></label><label className="is-wide">English meaning<input value={turn.english} onChange={event => updateTurn(exchangeIndex, turnIndex, { english: event.target.value })}/></label></div><div className="conversation-turn-voice"><div><strong>Voice recording</strong><span>{turn.audioUrl ? 'A saved voice will play for students.' : 'Add a teacher voice; Chinese speech is used until then.'}</span></div>{turn.audioUrl && <audio controls preload="none" src={mediaUrl(turn.audioUrl)} aria-label={`Voice recording for turn ${turnIndex + 1}`}/>}<button type="button" className="conversation-add-turn" disabled={Boolean(uploadingTurn) || Boolean(recordingTurn)} onClick={() => setRecordingTurn({ exchangeIndex, turnIndex, sentence: { id: `conversation-${lessonKey(draft)}-${exchangeIndex}-${turnIndex}`, number: `${lessonKey(draft)}.${exchangeIndex + 1}.${turnIndex + 1}`, tokens: [turn.chinese || '你好'], chinese: turn.chinese || '你好', english: turn.english || 'Conversation practice', audioUrl: turn.audioUrl || '' } })}>{turn.audioUrl ? 'Record again' : 'Record voice'}</button><label className="conversation-voice-upload">Upload audio<input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.webm" disabled={Boolean(uploadingTurn) || Boolean(recordingTurn)} onChange={event => { uploadVoiceFile(exchangeIndex, turnIndex, event.target.files?.[0]); event.target.value = ''; }}/></label>{uploadingTurn === `${exchangeIndex}-${turnIndex}` && <span role="status">Uploading…</span>}{turn.audioUrl && <button type="button" className="conversation-remove" onClick={() => updateTurn(exchangeIndex, turnIndex, { audioUrl: '' })}>Remove voice</button>}</div></div>)}
             <button type="button" className="conversation-add-turn" onClick={() => updateExchange(exchangeIndex, { turns: [...exchange.turns, { speaker: exchange.turns.at(-1)?.speaker === 'A' ? 'B' : 'A', chinese: '', pinyin: '', english: '' }] })}>＋ Add dialogue turn</button>
           </article>)}
           <button type="button" className="conversation-add-exchange" onClick={() => patchDraft({ exchanges: [...draft.exchanges, { number: String(draft.exchanges.length + 1).padStart(2, '0'), title: '', tone: 'hello', turns: [{ speaker: 'A', chinese: '', pinyin: '', english: '' }, { speaker: 'B', chinese: '', pinyin: '', english: '' }] }] })}><span>＋</span><span><strong>Add another conversation</strong><small>Start a new short exchange in this lesson</small></span></button>

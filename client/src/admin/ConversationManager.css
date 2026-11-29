@@ -13,12 +13,12 @@
 .conversation-manager-lessons, .conversation-editor-section { padding: 20px; border: 1px solid #e6dcc6; border-radius: 13px; background: #fffdf8; }
 .conversation-manager-lessons { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; }
 .conversation-manager-lessons h2 { margin: 0 0 12px; font-size: 17px; }
-.conversation-manager-lessons > button { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 10px; width: 100%; padding: 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
-.conversation-manager-lessons > button + button { margin-top: 3px; }
-.conversation-manager-lessons > button.is-selected { border-color: #dfc78c; background: #fbf5e8; }
-.conversation-manager-lessons > button > span { grid-row: span 2; align-self: center; color: #a92316; font-size: 13px; font-weight: 800; }
-.conversation-manager-lessons > button strong { overflow: hidden; font-family: var(--font-chinese); font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
-.conversation-manager-lessons > button small { color: #70675b; font-size: 12px; }
+.conversation-library-level > button { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 10px; width: 100%; padding: 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.conversation-library-level > button + button { margin-top: 3px; }
+.conversation-library-level > button.is-selected { border-color: #dfc78c; background: #fbf5e8; }
+.conversation-library-level > button > span { grid-row: span 2; align-self: center; color: #a92316; font-size: 13px; font-weight: 800; }
+.conversation-library-level > button strong { overflow: hidden; font-family: var(--font-chinese); font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.conversation-library-level > button small { color: #70675b; font-size: 12px; }
 .conversation-editor { display: grid; gap: 18px; min-width: 0; }
 .conversation-editor-section { padding: 22px; }
 .conversation-editor-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
@@ -111,7 +111,7 @@
 :root.dark .conversation-editor-section,
 :root.dark .conversation-editor-footer { border-color: var(--cm-line); background: var(--cm-surface); color: var(--cm-ink); }
 :root.dark .conversation-manager-hero p:last-child,
-:root.dark .conversation-manager-lessons > button small,
+:root.dark .conversation-library-level > button small,
 :root.dark .conversation-editor-footer > span,
 :root.dark .conversation-step-heading small,
 :root.dark .conversation-library-draft small { color: var(--cm-muted); }
@@ -122,8 +122,8 @@
 :root.dark .conversation-library-draft strong { color: var(--cm-ink); }
 :root.dark .conversation-manager-lesson-head h2 span,
 :root.dark .conversation-step-heading > span:first-child { background: #393329; color: #e6c77e; }
-:root.dark .conversation-manager-lessons > button { color: var(--cm-ink); }
-:root.dark .conversation-manager-lessons > button.is-selected { border-color: #766644; background: #30291f; }
+:root.dark .conversation-library-level > button { color: var(--cm-ink); }
+:root.dark .conversation-library-level > button.is-selected { border-color: #766644; background: #30291f; }
 :root.dark .conversation-library-draft { border-color: #766644; background: #28231b; }
 :root.dark .conversation-manager-new,
 :root.dark .conversation-manager-lesson-head > button,
@@ -166,7 +166,13 @@
 .conversation-undo-notice small { margin-left: 6px; color: #756a58; }
 .conversation-undo-notice button { padding: 6px 12px; border: 1px solid #bda66e; border-radius: 7px; background: #fffdf8; color: #493c27; font: inherit; font-weight: 750; cursor: pointer; }
 .conversation-undo-notice button:disabled { opacity: .55; cursor: default; }
-@media (max-width: 950px) { .conversation-manager-layout { grid-template-columns: 1fr; } .conversation-manager-lessons { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: none; } .conversation-manager-lessons h2 { grid-column: 1 / -1; } .conversation-manager-lessons > button + button { margin-top: 0; } .conversation-word-edit-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 950px) { .conversation-manager-layout { grid-template-columns: 1fr; } .conversation-manager-lessons { position: static; max-height: none; } .conversation-library-level { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; } .conversation-library-level-title { grid-column: 1 / -1; } .conversation-library-level > button + button { margin-top: 0; } .conversation-word-edit-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 950px) { .conversation-manager-lesson-head { grid-column: 1 / -1; } }
 @media (max-width: 620px) { .conversation-manager { padding: 18px 14px 48px; } .conversation-manager-hero { align-items: flex-start; flex-direction: column; padding: 23px; } .conversation-manager-lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; } .conversation-manager-lesson-head { align-items: flex-start; } .conversation-editor-section { padding: 16px; } .conversation-editor-heading { align-items: flex-start; } .conversation-editor-heading h2 { font-size: 21px; } .conversation-editor-fields, .conversation-edit-exchange-head { grid-template-columns: 1fr; } .conversation-editor-fields label.is-wide { grid-column: auto; } .conversation-word-edit-row { grid-template-columns: 1fr; } .conversation-editor-footer { align-items: flex-start; flex-direction: column; } .conversation-turn-voice audio { width: 100%; } }
 @media (max-width: 620px) { .conversation-manager-hero-actions { width: 100%; justify-content: flex-start; } .conversation-manager-hero-actions > button { flex: 1 1 140px; } .conversation-manager-lessons { display: grid; } .conversation-step-heading { align-items: flex-start; } .conversation-step-heading h2 { font-size: 21px; } .conversation-step-heading .conversation-lesson-badge { margin-left: auto; } .conversation-step-heading > button { margin-left: 0; } .conversation-editor-section.conversation-step { padding: 17px; } .conversation-add-exchange { align-items: flex-start; } }
+.conversation-library-level + .conversation-library-level { margin-top: 14px; padding-top: 12px; border-top: 1px solid #eee3cc; }
+.conversation-library-level-title { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; padding: 0 10px; color: #70675b; font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+.conversation-library-level-title span { padding: 1px 7px; border-radius: 999px; background: #f3ead7; font-size: 11px; letter-spacing: 0; }
+:root.dark .conversation-library-level + .conversation-library-level { border-color: var(--cm-line); }
+:root.dark .conversation-library-level-title { color: var(--cm-ink); }
+:root.dark .conversation-library-level-title span { background: #30291f; }
