@@ -37,7 +37,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | H11220 | text PDF (clean cut-outs) | 0 / 17 |
 | H11222 | text PDF (clean cut-outs) | 0 / 17 |
 | H11223 | text PDF (clean cut-outs) | 0 / 17 |
-| H11224 | scan (grainy cut-outs) | 9 / 17 |
+| H11224 | scan (grainy cut-outs) | 10 / 17 |
 | H11225 | scan (grainy cut-outs) | 0 / 17 |
 | H11227 | scan (grainy cut-outs) | 0 / 17 |
 | H11329 | text PDF (clean cut-outs) | 0 / 17 |
@@ -300,7 +300,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | ☑ | `l2-7` | A: a man peeking out from behind a wall · B: a man covering his face · C: a woman reaching out her hand. | A correct (我在这儿, I’m here, peeking out). | A 我在这儿，看见了吗？ |
 | ☑ | `l2-8` | A: a man gesturing · B: a man clapping · C: a man covering his ears. | C correct (我不想听, I don’t want to listen). | C 我不想听。 |
 | ☑ | `l2-9` | A: a little girl · B: a teenage boy with a backpack · C: a small boy running. | C correct (儿子四岁, son is four): C must be a small boy, A a girl. | C 我儿子今年四岁。 |
-| ☐ | `l2-10` | A: a woman thinking beside a clock at about 4:50 · B: a clock at just after five · C: a woman holding a clock at about 4:05. | B correct (五点多, just after five): only B shows just after 5. | B 五点多了，他十分钟后能来吗？ |
+| ☑ | `l2-10` | A: a woman thinking beside a clock at about 4:50 · B: a clock at just after five · C: a woman holding a clock at about 4:05. | B correct (五点多, just after five): only B shows just after 5. | B 五点多了，他十分钟后能来吗？ |
 | ☐ | `l3-pictures` | A: a woman eating from a bowl with chopsticks · B: a woman on the phone with shopping bags · C: a man and a woman in suits shaking hands (example) · D: tea being poured from a teapot into a cup · E: a tabby cat · F: a mother hugging her baby. | Answers 11 A, 12 E, 13 B, 14 D, 15 F. | 11 A, 12 E, 13 B, 14 D, 15 F (C is the example) |
 | ☐ | `r1-21` | An open hand showing five fingers. | ✓ for 五 (five): exactly five fingers. | ✓ 五 |
 | ☐ | `r1-22` | A watermelon and a slice. | ✕ for 苹果 (apple). | ✕ 苹果 |
