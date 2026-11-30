@@ -29,3 +29,4 @@
 .course-mock-tests a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .course-mock-card a:focus-visible { outline-color: #742418; }
 @media (max-width: 560px) { .course-mock-tests { padding: 20px 16px; } }
+.course-mock-tests { scroll-margin-top: 120px; }

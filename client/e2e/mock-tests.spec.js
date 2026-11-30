@@ -127,3 +127,46 @@ test('other levels show their own mock tests, and nothing when they have none ye
   await expect(section).toContainText('3 questions');
   await expect(section.getByRole('link', { name: 'Start test' })).toHaveAttribute('href', '/tests/t2');
 });
+
+const manyHsk1Tests = Array.from({ length: 10 }, (_, index) => ({ _id: `t${index + 1}`, title: `HSK 1 practice test ${index + 1}`, level: 'HSK 1', questions: [{}] }));
+
+test('the course page shows five mock tests per page', async ({ page }) => {
+  await prepare(page, { access: 'plan', customTests: manyHsk1Tests });
+  await page.goto('/courses/c1');
+  const section = mockTests(page);
+  await expect(section).toContainText('12 papers');
+  await expect(section.getByRole('listitem')).toHaveCount(5);
+  const pager = section.getByRole('navigation', { name: 'HSK 1 mock test pages' });
+  await expect(pager).toContainText('Showing 1–5 of 12');
+  await expect(pager.getByRole('button', { name: 'Previous' })).toBeDisabled();
+  await expect(pager.getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
+  await pager.getByRole('button', { name: 'Next' }).click();
+  await expect(pager).toContainText('Showing 6–10 of 12');
+  await expect(section.getByRole('listitem').first()).toContainText('HSK 1 practice test 4');
+  await pager.getByRole('button', { name: 'Page 3' }).click();
+  await expect(section.getByRole('listitem')).toHaveCount(2);
+  await expect(pager).toContainText('Showing 11–12 of 12');
+  await expect(pager.getByRole('button', { name: 'Next' })).toBeDisabled();
+});
+
+test('a course with five mock tests or fewer has no page controls', async ({ page }) => {
+  await prepare(page, { access: 'plan' });
+  await page.goto('/courses/c1');
+  await expect(mockTests(page).getByRole('listitem')).toHaveCount(2);
+  await expect(mockTests(page).getByRole('navigation')).toHaveCount(0);
+});
+
+test('the mock tests page shows five tests per page and starts again at page 1 when a filter changes', async ({ page }) => {
+  await prepare(page, { access: 'plan', customTests: manyHsk1Tests });
+  await page.goto('/tests');
+  const pager = page.getByRole('navigation', { name: 'Mock test pages' });
+  await expect(pager).toContainText('Showing 1–5 of 12');
+  await expect(page.locator('.mock-test-card')).toHaveCount(3);
+  await pager.getByRole('button', { name: 'Page 3' }).click();
+  await expect(pager).toContainText('Showing 11–12 of 12');
+  await expect(page.locator('.mock-test-card')).toHaveCount(2);
+  await expect(page.getByText('HSK 1 practice test 10')).toBeVisible();
+  await page.getByRole('button', { name: 'HSK 1', exact: true }).click();
+  await expect(pager).toContainText('Showing 1–5 of 12');
+  await expect(pager.getByRole('button', { name: 'Page 1' })).toHaveAttribute('aria-current', 'page');
+});

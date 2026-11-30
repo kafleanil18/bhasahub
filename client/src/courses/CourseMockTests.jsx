@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
 import { isStaff, usePracticeAccess } from '../access/practiceAccess';
 import usePracticePapers from '../tests/hsk1/usePracticePapers';
 import { hskLevelNumber, paperLevel } from '../tests/mockTests';
 import { testPath } from '../navigation/paths';
+import MockTestPager, { useMockTestPage } from '../tests/MockTestPager';
 import { apiFetch } from '../lib/apiClient';
 import './CourseMockTests.css';
 
@@ -55,10 +56,12 @@ export default function CourseMockTests({ course, user }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ids]);
 
+  const paging = useMockTestPage(items, String(level));
+  const section = useRef(null);
   const loading = papersLoading || custom.loading;
   if (!level || (!loading && !items.length && !papersError)) return null;
 
-  return <section className="course-mock-tests" aria-labelledby="course-mock-tests-title">
+  return <section ref={section} className="course-mock-tests" aria-labelledby="course-mock-tests-title">
     <div className="course-mock-head">
       <div>
         <p className="course-mock-eyebrow">Ready for your HSK exam?</p>
@@ -71,7 +74,7 @@ export default function CourseMockTests({ course, user }) {
     {loading ? <p className="course-mock-status" role="status">Loading mock tests…</p>
       : papersError && !items.length ? <p className="course-mock-status" role="alert">{papersError}</p>
         : <ul className="course-mock-list">
-          {items.map(item => {
+          {paging.visible.map(item => {
             const open = allOpen || item.free;
             const done = completion[item.id] === true;
             return <li key={item.id} className={`course-mock-card${open ? '' : ' is-locked'}${done ? ' is-done' : ''}`}>
@@ -89,5 +92,6 @@ export default function CourseMockTests({ course, user }) {
             </li>;
           })}
         </ul>}
+    {!loading && <MockTestPager paging={paging} tone="light" label={`HSK ${level} mock test pages`} onChange={() => section.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })}/>}
   </section>;
 }

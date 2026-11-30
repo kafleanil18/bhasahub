@@ -1,5 +1,6 @@
 import usePracticePapers from './hsk1/usePracticePapers';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import MockTestPager, { useMockTestPage } from './MockTestPager';
 import { mediaUrl } from '../utils/mediaUrl';
 import FeaturedPaper from './hsk1/FeaturedPaper';
 import FreeAccessNote from '../access/FreeAccessNote';
@@ -105,11 +106,22 @@ function TestList({ onOpenTest, onBack, user }) {
     });
   }, [tests, levelFilter, completionFilter, completionByTest]);
   const filteredPracticePapers = useMemo(() => practicePapers.filter(paper => {
+    // Only papers that will show: staff preview hidden ones, students only see live ones. Deleted papers stay in Manage tests.
+    if (paper.deleted || (!isStaff && paper.published === false)) return false;
     const matchesLevel = levelFilter === 'All' || levelFilter === 'HSK 1';
     const completed = completionByTest[paper.id] === true;
     const matchesCompletion = completionFilter === 'all' || (completionFilter === 'completed' ? completed : completionByTest[paper.id] === false);
     return matchesLevel && matchesCompletion;
-  }), [practicePapers, levelFilter, completionFilter, completionByTest]);
+  }), [practicePapers, levelFilter, completionFilter, completionByTest, isStaff]);
+  // Practice papers first, then the custom tests, five to a page.
+  const allItems = useMemo(() => [
+    ...filteredPracticePapers.map(paper => ({ kind: 'paper', id: paper.id, paper })),
+    ...filteredTests.map(test => ({ kind: 'test', id: test._id, test })),
+  ], [filteredPracticePapers, filteredTests]);
+  const paging = useMockTestPage(allItems, `${levelFilter}|${completionFilter}`);
+  const pagePapers = paging.visible.filter(item => item.kind === 'paper').map(item => item.paper);
+  const pageTests = paging.visible.filter(item => item.kind === 'test').map(item => item.test);
+  const listTop = useRef(null);
 
   return (
     <section className="course-page container">
@@ -152,15 +164,16 @@ function TestList({ onOpenTest, onBack, user }) {
         </div>
       )}
 
+      <div ref={listTop} className="mock-test-list-top" aria-hidden="true"/>
       {completionError && <p role="status" className="test-progress-error">{completionError}</p>}
       {completionLoading && studentKey && !papersLoading && !loading && <p role="status" className="test-progress-loading">Checking your test progress…</p>}
       {!completionLoading && !completionError && filteredPracticePapers.length + filteredTests.length === 0 && <p className="courses-empty">{completionFilter === 'completed' ? 'No completed tests match this view.' : completionFilter === 'not-started' ? 'No tests are waiting to be started in this view.' : levelFilter !== 'All' ? `No ${levelFilter} tests are available yet.` : 'No mock tests are available yet.'}</p>}
 
-      {filteredPracticePapers.map(paper => <FeaturedPaper key={paper.id} paperId={paper.id} title={paper.title} code={paper.code} completed={completionByTest[paper.id]} locked={!unlocked && !paper.free} free={!!paper.free && !unlocked} onOpen={() => onOpenTest(paper.id)} onRetake={() => onOpenTest(paper.id)} showHidden={isStaff} />)}
+      {pagePapers.map(paper => <FeaturedPaper key={paper.id} paperId={paper.id} title={paper.title} code={paper.code} completed={completionByTest[paper.id]} locked={!unlocked && !paper.free} free={!!paper.free && !unlocked} onOpen={() => onOpenTest(paper.id)} onRetake={() => onOpenTest(paper.id)} showHidden={isStaff} />)}
 
       {loading && <p className="courses-empty">Loading tests...</p>}
       <div className="course-cards">
-        {filteredTests.map((t) => (
+        {pageTests.map((t) => (
           <div className={`course-card mock-test-card${completionByTest[t._id] === true ? ' is-completed' : ''}${!unlocked ? ' is-locked' : ''}`} key={t._id} role="button" tabIndex={0} aria-label={!unlocked ? `${t.title}, locked, request access to unlock` : `Open ${t.title}${completionByTest[t._id] === true ? ', completed' : ''}`} aria-disabled={!unlocked || undefined} onClick={() => { if (unlocked) onOpenTest(t._id); }} onKeyDown={event => { if ((event.key === 'Enter' || event.key === ' ') && unlocked) { event.preventDefault(); onOpenTest(t._id); } }}>
             {t.image ? (
               <img className="course-card-img" src={mediaUrl(t.image)} alt={t.title} />
@@ -184,6 +197,7 @@ function TestList({ onOpenTest, onBack, user }) {
           </div>
         ))}
       </div>
+      <MockTestPager paging={paging} onChange={() => listTop.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })}/>
     </section>
   );
 }
