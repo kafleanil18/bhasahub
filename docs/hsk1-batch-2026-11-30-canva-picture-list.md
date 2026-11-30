@@ -37,7 +37,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | H11220 | text PDF (clean cut-outs) | 0 / 17 |
 | H11222 | text PDF (clean cut-outs) | 0 / 17 |
 | H11223 | text PDF (clean cut-outs) | 0 / 17 |
-| H11224 | scan (grainy cut-outs) | 3 / 17 |
+| H11224 | scan (grainy cut-outs) | 4 / 17 |
 | H11225 | scan (grainy cut-outs) | 0 / 17 |
 | H11227 | scan (grainy cut-outs) | 0 / 17 |
 | H11329 | text PDF (clean cut-outs) | 0 / 17 |
@@ -294,7 +294,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | ☑ | `l1-1` | A woman wrapped up in a thick scarf, cold. | ✓ for 很冷 (very cold). | ✓ 很冷 |
 | ☑ | `l1-2` | A woman happily hugging a present. | ✕ for 不喜欢 (don’t like): she must look pleased. | ✕ 不喜欢 |
 | ☑ | `l1-3` | Four young people cheering with arms raised. | ✓ for 四个人 (four people): exactly four. | ✓ 四个人 |
-| ☐ | `l1-4` | A man asleep with his head on a desk. | ✕ for 在工作 (working). | ✕ 在工作 |
+| ☑ | `l1-4` | A man asleep with his head on a desk. | ✕ for 在工作 (working). | ✕ 在工作 |
 | ☐ | `l1-5` | A woman talking on a phone. | ✕ for 看电视 (watch TV): no TV. | ✕ 看电视 |
 | ☐ | `l2-6` | A: a woman touching her face · B: a woman with a laptop · C: a man holding an umbrella. | C correct (下雨了, it’s raining). | C 下雨了，现在回去？ |
 | ☐ | `l2-7` | A: a man peeking out from behind a wall · B: a man covering his face · C: a woman reaching out her hand. | A correct (我在这儿, I’m here, peeking out). | A 我在这儿，看见了吗？ |
