@@ -63,6 +63,80 @@ function AccuracyRows({ rows, labelKey }) {
   );
 }
 
+// Each lesson part keeps its own colour slot (vocabulary, grammar, conversation, then "Other"),
+// so a part never changes colour when another course has more or fewer parts.
+const PART_ORDER = ['vocabulary', 'grammar', 'conversation'];
+const PIE_RADIUS = 56;
+const PIE_RING = 22;
+const PIE_LENGTH = 2 * Math.PI * PIE_RADIUS;
+
+function courseSlices(categories) {
+  const known = PART_ORDER.map((name, slot) => ({ ...categories.find(row => row.category === name), slot }))
+    .filter(row => row.category);
+  const others = categories.filter(row => !PART_ORDER.includes(row.category));
+  if (others.length === 1) known.push({ ...others[0], slot: 3 });
+  else if (others.length > 1) known.push({ category: 'other', completed: others.reduce((sum, row) => sum + row.completed, 0), total: others.reduce((sum, row) => sum + row.total, 0), slot: 3 });
+  return known;
+}
+
+function CoursePie({ title, categories }) {
+  const [active, setActive] = useState(null);
+  const parts = courseSlices(categories);
+  const total = parts.reduce((sum, row) => sum + row.total, 0);
+  const completed = parts.reduce((sum, row) => sum + row.completed, 0);
+  const remaining = Math.max(total - completed, 0);
+  const percentOf = value => total ? Math.round(value / total * 100) : 0;
+  const slices = [
+    ...parts.map(row => ({ key: row.category, label: row.category, value: row.completed, detail: `${row.completed} of ${row.total} ${row.category} lessons completed`, className: `is-slot-${row.slot + 1}` })),
+    { key: 'remaining', label: 'Not completed yet', value: remaining, detail: `${remaining} of ${total} lessons still to complete`, className: 'is-remaining' },
+  ];
+  const drawn = slices.filter(slice => slice.value > 0);
+  const gap = drawn.length > 1 ? 2 : 0;
+  let start = 0;
+  const arcs = drawn.map(slice => {
+    const length = slice.value / total * PIE_LENGTH;
+    const arc = { ...slice, dash: `${Math.max(length - gap, 0.5)} ${PIE_LENGTH}`, offset: -start };
+    start += length;
+    return arc;
+  });
+  const shown = slices.find(slice => slice.key === active);
+  return <div className="analytics-course-pie">
+    <div className="analytics-course-pie-figure">
+      <svg viewBox="0 0 140 140" role="img" aria-label={`${title}: ${completed} of ${total} lessons completed, ${percentOf(completed)}%. ${parts.map(row => `${row.category} ${row.completed} of ${row.total}`).join(', ')}.`}>
+        <circle className="analytics-course-pie-track" cx="70" cy="70" r={PIE_RADIUS} strokeWidth={PIE_RING}/>
+        <g transform="rotate(-90 70 70)">
+          {arcs.map(arc => <circle
+            key={arc.key}
+            className={`analytics-course-pie-slice ${arc.className}${active && active !== arc.key ? ' is-dimmed' : ''}`}
+            cx="70" cy="70" r={PIE_RADIUS} strokeWidth={PIE_RING}
+            strokeDasharray={arc.dash} strokeDashoffset={arc.offset}
+            onMouseEnter={() => setActive(arc.key)} onMouseLeave={() => setActive(null)}
+          />)}
+        </g>
+      </svg>
+      <div className="analytics-course-pie-centre" aria-hidden="true">
+        {!shown ? <><strong>{percentOf(completed)}%</strong><span>complete</span></>
+          : shown.key === 'remaining' ? <><strong>{shown.value}</strong><span>lessons left</span></>
+            : <><strong>{shown.value}/{parts.find(row => row.category === shown.key).total}</strong><span className="is-part">{shown.label}</span></>}
+      </div>
+    </div>
+    <ul className="analytics-course-pie-legend">
+      {slices.map(slice => <li
+        key={slice.key}
+        className={active === slice.key ? 'is-active' : ''}
+        tabIndex={slice.value > 0 ? 0 : undefined}
+        onMouseEnter={() => slice.value > 0 && setActive(slice.key)} onMouseLeave={() => setActive(null)}
+        onFocus={() => slice.value > 0 && setActive(slice.key)} onBlur={() => setActive(null)}
+      >
+        <i className={`analytics-course-pie-swatch ${slice.className}`} aria-hidden="true"/>
+        <span className={`analytics-course-pie-name${slice.key === 'remaining' ? '' : ' is-part'}`}>{slice.label}</span>
+        <span className="analytics-course-pie-value">{slice.key === 'remaining' ? <>{slice.value} <small>left</small></> : <>{slice.value} <small>of {parts.find(row => row.category === slice.key).total}</small></>}</span>
+        <span className="analytics-visually-hidden">{slice.detail}</span>
+      </li>)}
+    </ul>
+  </div>;
+}
+
 function CourseLessonProgress({ rows }) {
   const courses = rows.reduce((groups, row) => {
     (groups[row.courseId] ||= { title: row.courseTitle, level: row.courseLevel, categories: [] }).categories.push(row);
@@ -75,15 +149,7 @@ function CourseLessonProgress({ rows }) {
         {Object.entries(courses).map(([courseId, course]) => (
           <article className="analytics-course-progress-card" key={courseId}>
             <div className="analytics-course-progress-title"><div><h3>{course.title}</h3><span>{course.level || 'Course progress'}</span></div><span className="analytics-course-progress-total">{course.categories.reduce((sum, row) => sum + row.completed, 0)}<small> complete</small></span></div>
-            <div className="analytics-category-progress-list">
-              {course.categories.map((row) => (
-                <div className="analytics-category-progress" key={`${courseId}-${row.category}`}>
-                  <div className="analytics-category-progress-label"><span>{row.category}</span><strong>{row.completed} <small>of {row.total}</small></strong></div>
-                  <progress value={row.completed} max={row.total || 1} aria-label={`${course.title} ${row.category}: ${row.completed} of ${row.total} lessons completed`}/>
-                  <span className="analytics-category-progress-percent">{row.percent}% complete</span>
-                </div>
-              ))}
-            </div>
+            <CoursePie title={course.title} categories={course.categories}/>
           </article>
         ))}
       </div>
@@ -94,7 +160,6 @@ function CourseLessonProgress({ rows }) {
 function ProgressAnalytics({ user, onBack }) {
   const [data, setData] = useState(null);
   const [activeTab, setActiveTab] = useState('');
-  const [hoveredBar, setHoveredBar] = useState(null);
   const [revealedWords, setRevealedWords] = useState({});
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -178,20 +243,6 @@ function ProgressAnalytics({ user, onBack }) {
     return <section className="course-page container analytics-page"><div className="analytics-state analytics-error-state" role="alert"><span className="analytics-state-mark" aria-hidden="true">!</span><h1>We couldn’t load your progress</h1><p>{error}</p><div><button className="btn-primary" onClick={() => setRefreshKey(value => value + 1)}>Try again</button><button className="btn-back-pill" onClick={onBack}>Back to dashboard</button></div></div></section>;
   }
 
-  // Custom SVG Chart calculations
-  const chartHeight = 180;
-  const chartWidth = 720;
-  const paddingLeft = 45;
-  const paddingRight = 20;
-  const paddingTop = 20;
-  const paddingBottom = 30;
-
-  const graphWidth = chartWidth - paddingLeft - paddingRight;
-  const graphHeight = chartHeight - paddingTop - paddingBottom;
-
-  const N = data.scoreTrend.length;
-  const barWidth = N > 0 ? Math.max(12, Math.min(42, (graphWidth / N) * 0.6)) : 0;
-
   const hasCourseData = data.accuracyByCourse && data.accuracyByCourse.length > 0;
   const hasLessonData = data.accuracyByLesson && data.accuracyByLesson.length > 0;
   const hasTestData = data.accuracyByTest && data.accuracyByTest.length > 0;
@@ -223,186 +274,17 @@ function ProgressAnalytics({ user, onBack }) {
 
       {error && <div className="analytics-inline-error" role="alert"><span>{error}</span><button className="listening-secondary" onClick={() => setRefreshKey(value => value + 1)}>Try again</button></div>}
 
-      {data.courseProgress?.length > 0 && <CourseLessonProgress rows={data.courseProgress} />}
-
-      <DailyReminderCard />
-
-      <StudioAnalytics activity={studioActivity} />
-
-      {/* SVG score trend chart */}
-      {data.scoreTrend.length > 0 && (
-        <div className="chart-card">
-          <div className="chart-header">
-              <h3 className="chart-title">Recent learning activity</h3>
-              <span className="analytics-subtitle" style={{ margin: 0 }}>Quiz and mock test scores, plus completed lessons, latest {N} events</span>
-          </div>
-          <div className="chart-container-relative">
-            <svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} className="chart-svg-main">
-              {/* Grid lines & axis labels */}
-              {[0, 25, 50, 75, 100].map((value) => {
-                const yVal = paddingTop + graphHeight - (value / 100) * graphHeight;
-                return (
-                  <g key={`grid-${value}`}>
-                    <line
-                      x1={paddingLeft}
-                      y1={yVal}
-                      x2={chartWidth - paddingRight}
-                      y2={yVal}
-                      className="chart-grid-line"
-                    />
-                    <text
-                      x={paddingLeft - 10}
-                      y={yVal + 4}
-                      textAnchor="end"
-                      className="chart-axis-text"
-                    >
-                      {value}%
-                    </text>
-                  </g>
-                );
-              })}
-
-              {/* Chart Bars */}
-              {data.scoreTrend.map((a, i) => {
-                const isLessonCompletion = a.type === 'lesson-completion';
-                const percent = Math.max(a.percent, 3);
-                const barHeightVal = isLessonCompletion ? 0 : (percent / 100) * graphHeight;
-                const xVal =
-                  paddingLeft +
-                  i * (graphWidth / N) +
-                  (graphWidth / N - barWidth) / 2;
-                const yVal = paddingTop + graphHeight - barHeightVal;
-                
-                let fill = isLessonCompletion ? 'var(--jade)' : 'var(--jade)';
-                if (a.percent < 50) fill = 'var(--seal)';
-                else if (a.percent < 75) fill = 'var(--gold)';
-
-                const isActive = hoveredBar && hoveredBar.index === i;
-
-                return (
-                  <g key={a.id || i}>
-                    {!isLessonCompletion && <rect
-                      x={xVal}
-                      y={yVal}
-                      width={barWidth}
-                      height={barHeightVal}
-                      rx="4"
-                      fill={fill}
-                      opacity={isActive ? 1 : 0.85}
-                      className={`chart-bar-rect ${isActive ? 'active' : ''}`}
-                    />}
-                    {isLessonCompletion && <g className="analytics-completion-marker" aria-hidden="true"><line x1={xVal + barWidth / 2} y1={paddingTop + graphHeight - 13} x2={xVal + barWidth / 2} y2={paddingTop + graphHeight} /><circle cx={xVal + barWidth / 2} cy={paddingTop + graphHeight - 13} r="5" /></g>}
-                    <rect
-                      x={paddingLeft + i * (graphWidth / N)}
-                      y={paddingTop}
-                      width={graphWidth / N}
-                      height={graphHeight}
-                      className="chart-bar-hover-zone"
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`${a.type === 'lesson-completion' ? `Completed ${a.category} lesson: ${a.label}` : `${a.type === 'hsk-mock-test' || a.type === 'test' ? 'Mock test' : 'Vocabulary quiz'}: ${a.score} of ${a.total}`} on ${new Date(a.date).toLocaleDateString()}`}
-                      onClick={() => setHoveredBar({ index: i, x: xVal + barWidth / 2, y: isLessonCompletion ? paddingTop + graphHeight - 13 : yVal, data: a })}
-                      onFocus={() => setHoveredBar({ index: i, x: xVal + barWidth / 2, y: isLessonCompletion ? paddingTop + graphHeight - 13 : yVal, data: a })}
-                      onBlur={() => setHoveredBar(null)}
-                      onMouseEnter={() => {
-                        setHoveredBar({
-                          index: i,
-                          x: xVal + barWidth / 2,
-                          y: isLessonCompletion ? paddingTop + graphHeight - 13 : yVal,
-                          data: a,
-                        });
-                      }}
-                      onMouseLeave={() => setHoveredBar(null)}
-                    />
-                  </g>
-                );
-              })}
-            </svg>
-
-            <div className="analytics-chart-legend" aria-label="Chart legend"><span><i className="analytics-legend-score"/>Assessment score</span><span><i className="analytics-legend-completion"/>Lesson completed</span></div>
-
-            {/* Custom Tooltip */}
-            {hoveredBar && (
-              <div
-                className="chart-tooltip-portal"
-                style={{
-                  left: `${(hoveredBar.x / chartWidth) * 100}%`,
-                  top: `${(hoveredBar.y / chartHeight) * 100}%`,
-                }}
-              >
-                <div className="chart-tooltip-title">
-                  <span>{hoveredBar.data.type === 'lesson-completion' ? 'Lesson completed' : hoveredBar.data.type === 'test' || hoveredBar.data.type === 'hsk-mock-test' ? 'Mock test' : 'Vocabulary quiz'}</span>
-                  {hoveredBar.data.type !== 'lesson-completion' && <span>{hoveredBar.data.percent}%</span>}
-                </div>
-                {hoveredBar.data.type !== 'lesson-completion' && <div className="chart-tooltip-row"><span>Score:</span><strong>{hoveredBar.data.score}/{hoveredBar.data.total}</strong></div>}
-                <div className="chart-tooltip-row">
-                  <span>{hoveredBar.data.type === 'lesson-completion' ? 'Lesson:' : 'Topic:'}</span>
-                  <span style={{ textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap', maxWidth: 130 }}>
-                    {hoveredBar.data.label || 'N/A'}
-                  </span>
-                </div>
-                {hoveredBar.data.type === 'lesson-completion' && <div className="chart-tooltip-row"><span>Type:</span><span>{hoveredBar.data.category}</span></div>}
-                {hoveredBar.data.type === 'lesson-completion' && hoveredBar.data.course && <div className="chart-tooltip-row"><span>Course:</span><span>{hoveredBar.data.course}</span></div>}
-                <div className="chart-tooltip-row">
-                  <span>Date:</span>
-                  <span>{new Date(hoveredBar.data.date).toLocaleDateString()}</span>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Tabs navigation for course/lesson/test breakdowns */}
-      {showTabs && (
-        <div className="analytics-section" style={{ marginTop: 40 }}>
-          <div className="tabs-navigation">
-            {hasCourseData && (
-              <button
-                className={`tab-btn-pill ${activeTab === 'courses' ? 'active' : ''}`}
-                onClick={() => setActiveTab('courses')}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 5 }}>
-                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-                </svg>
-                Course Progress
-              </button>
-            )}
-            {hasLessonData && (
-              <button
-                className={`tab-btn-pill ${activeTab === 'lessons' ? 'active' : ''}`}
-                onClick={() => setActiveTab('lessons')}
-              >
-                <Icon name="book"/> Lesson Performance
-              </button>
-            )}
-            {hasTestData && (
-              <button
-                className={`tab-btn-pill ${activeTab === 'tests' ? 'active' : ''}`}
-                onClick={() => setActiveTab('tests')}
-              >
-                <Icon name="target"/> Mock Tests
-              </button>
-            )}
-          </div>
-
-          <div className="tab-contents">
-            {activeTab === 'courses' && hasCourseData && (
-              <AccuracyRows rows={data.accuracyByCourse} labelKey="courseId" />
-            )}
-            {activeTab === 'lessons' && hasLessonData && (
-              <AccuracyRows rows={data.accuracyByLesson} labelKey="lessonId" />
-            )}
-            {activeTab === 'tests' && hasTestData && (
-              <AccuracyRows rows={data.accuracyByTest} labelKey="testId" />
-            )}
-          </div>
+      {data.totalAttempts === 0 && !data.completedLessons && !data.hasStudioActivity && (
+        <div className="analytics-first-step">
+          <span className="analytics-first-step-icon" aria-hidden="true"><Icon name="seedling"/></span>
+          <div><h2>Your learning record starts here</h2><p>Complete a lesson or a short vocabulary quiz and your progress will appear on this page.</p></div>
+          <button className="btn-primary" onClick={onBack}>Explore my courses</button>
         </div>
       )}
 
       {/* Smart Review Vocabulary Deck */}
       {data.weakestWords.length > 0 && (
-        <div className="analytics-section" style={{ marginTop: 44 }}>
+        <div className="analytics-section" style={{ margin: '28px 0' }}>
           <h3 className="analytics-heading" style={{ fontSize: '20px', fontFamily: 'var(--font-body)', marginBottom: 6 }}>
             <Icon name="cards"/> Vocabulary Focus Deck
           </h3>
@@ -471,13 +353,58 @@ function ProgressAnalytics({ user, onBack }) {
         </div>
       )}
 
-      {data.totalAttempts === 0 && !data.completedLessons && !data.hasStudioActivity && (
-        <div className="analytics-first-step">
-          <span className="analytics-first-step-icon" aria-hidden="true"><Icon name="seedling"/></span>
-          <div><h2>Your learning record starts here</h2><p>Complete a lesson or a short vocabulary quiz and your progress will appear on this page.</p></div>
-          <button className="btn-primary" onClick={onBack}>Explore my courses</button>
+      <DailyReminderCard />
+
+      {data.courseProgress?.length > 0 && <CourseLessonProgress rows={data.courseProgress} />}
+
+      {/* Tabs navigation for course/lesson/test breakdowns */}
+      {showTabs && (
+        <div className="analytics-section" style={{ marginTop: 40 }}>
+          <div className="tabs-navigation">
+            {hasCourseData && (
+              <button
+                className={`tab-btn-pill ${activeTab === 'courses' ? 'active' : ''}`}
+                onClick={() => setActiveTab('courses')}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: 5 }}>
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                Course Progress
+              </button>
+            )}
+            {hasLessonData && (
+              <button
+                className={`tab-btn-pill ${activeTab === 'lessons' ? 'active' : ''}`}
+                onClick={() => setActiveTab('lessons')}
+              >
+                <Icon name="book"/> Lesson Performance
+              </button>
+            )}
+            {hasTestData && (
+              <button
+                className={`tab-btn-pill ${activeTab === 'tests' ? 'active' : ''}`}
+                onClick={() => setActiveTab('tests')}
+              >
+                <Icon name="target"/> Mock Tests
+              </button>
+            )}
+          </div>
+
+          <div className="tab-contents">
+            {activeTab === 'courses' && hasCourseData && (
+              <AccuracyRows rows={data.accuracyByCourse} labelKey="courseId" />
+            )}
+            {activeTab === 'lessons' && hasLessonData && (
+              <AccuracyRows rows={data.accuracyByLesson} labelKey="lessonId" />
+            )}
+            {activeTab === 'tests' && hasTestData && (
+              <AccuracyRows rows={data.accuracyByTest} labelKey="testId" />
+            )}
+          </div>
         </div>
       )}
+
+      <StudioAnalytics activity={studioActivity} />
     </section>
   );
 }
