@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11227/ (from the H11227 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✕ 做菜",
+      "scene": "A woman holding a pile of folded towels. ✕ for 做菜 (cook): no food or kitchen."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✕ 爸爸和女儿",
+      "scene": "A father hugging his young son. ✕ for 爸爸和女儿 (dad and daughter): the child is clearly a boy."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✓ 我的杯子",
+      "scene": "A smiling woman in glasses holding a cup. ✓ for 我的杯子 (my cup)."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✕ 六点零五分",
+      "scene": "Hands holding a clock that shows about 12:25. ✕ for 六点零五分 (6:05): the clock must not show 6:05."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✓ 在开车",
+      "scene": "Hands on a car steering wheel. ✓ for 在开车 (driving)."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "C 老师，请喝茶。",
+      "scene": "A: a delivery man holding a paper · B: a woman holding out a banana · C: a hand holding a cup of tea. C correct (请喝茶, please have tea)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "C 这个电脑怎么样？",
+      "scene": "A: a bird perched on a finger · B: a man riding a bicycle · C: a couple sitting with a laptop. C correct (这个电脑, this computer)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "B 哪个字不会读？这个？",
+      "scene": "A: two boys laughing · B: a mother reading with her child · C: two girls hugging. B correct (哪个字不会读, which character can’t you read)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "B 桌子上有一个苹果。",
+      "scene": "A: a basket of eggs · B: a girl at a table with one apple · C: a glass of milk on a checked cloth. B correct (桌子上有一个苹果, an apple on the table)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "A 他和同学在家看电视。",
+      "scene": "A: a group of friends cheering in front of a TV · B: a boy jumping with a basketball · C: a teacher with students in a classroom. A correct (在家看电视, watching TV at home)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 F, 12 A, 13 B, 14 D, 15 E (C is the example)",
+      "scene": "A: a basket of fruit · B: a pot of rice with a spoon · C: a man and a woman in suits shaking hands (example) · D: a woman holding up a dress · E: two people carrying a big box · F: a young man on the phone. Answers 11 F, 12 A, 13 B, 14 D, 15 E."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✕ 水",
+      "scene": "A slice of bread. ✕ for 水 (water)."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✕ 热",
+      "scene": "A woman wrapped up in a knitted scarf and mittens. ✕ for 热 (hot): must look cold."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✓ 学生",
+      "scene": "A boy with a school backpack. ✓ for 学生 (student)."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✓ 吃",
+      "scene": "A woman eating. ✓ for 吃 (eat)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✓ 睡觉",
+      "scene": "A man asleep on a sofa. ✓ for 睡觉 (sleep)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 C, 27 A, 28 F, 29 B, 30 D (E is the example)",
+      "scene": "A: a cat lying down · B: a mother and a little girl waving · C: a worried man with his hands clasped · D: a woman with many shopping bags · E: a young woman reading a book (example) · F: two people sheltering from heavy rain under a jacket. Answers 26 C, 27 A, 28 F, 29 B, 30 D."
+    }
+  ]
+}

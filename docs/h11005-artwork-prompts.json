@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11005/ (from the H11005 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✓ 一块儿苹果",
+      "scene": "Half a green apple, cut side showing. ✓ for 一块儿苹果 (a piece of apple)."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✓ 写字",
+      "scene": "A businesswoman writing in a notebook. ✓ for 写字 (write)."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✕ 开出租车",
+      "scene": "A young man in a helmet riding a motorbike. ✕ for 开出租车 (drive a taxi): a motorbike, no car or taxi."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✕ 做饭",
+      "scene": "A woman taking laundry out of a washing machine. ✕ for 做饭 (cook): laundry, no food."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✕ 没关系",
+      "scene": "A smiling man giving a thumbs-up. ✕ for 没关系 (it doesn’t matter)."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "A 她喜欢上午喝杯茶。",
+      "scene": "A: a woman sipping from a mug · B: a girl stretching cross-legged · C: a woman eating a burger. A correct (喝杯茶, a cup of tea)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "A 狗狗，你看电脑里是什么？",
+      "scene": "A: a girl with a puppy using a laptop · B: a woman walking a dog · C: a dog looking out of a car window. A correct (dog and computer)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "B 我今年十六岁了。",
+      "scene": "A: a small boy · B: a teenage schoolgirl with a bag and books · C: an elderly man in a cap. B correct (十六岁, sixteen years old)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "B 这是小猫爱吃的东西。",
+      "scene": "A: a bowl of rice with chopsticks · B: several fish · C: a basket of fruit. B correct (what kittens love to eat: fish)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "C 这些书你都读了吗？",
+      "scene": "A: a man in a suit holding a mobile phone · B: a hand holding out a wrapped gift · C: a woman carrying a pile of books. C correct (这些书, these books)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 A, 12 B, 13 D, 14 E, 15 F (C is the example)",
+      "scene": "A: a woman looking through binoculars · B: a woman delighted by a bunch of roses from a man · C: a man and a woman in suits shaking hands (example) · D: a sporty woman checking her watch · E: a stressed man holding two phones · F: a man and a woman looking at a document with a model house. Answers 11 A, 12 B, 13 D, 14 E, 15 F."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✕ 先生",
+      "scene": "A smiling young woman. ✕ for 先生 (Mr): clearly a woman."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✕ 坐",
+      "scene": "A man standing and stretching one arm up. ✕ for 坐 (sit): standing."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✓ 喝",
+      "scene": "A woman drinking a glass of water. ✓ for 喝 (drink)."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✓ 衣服",
+      "scene": "A striped shirt. ✓ for 衣服 (clothes)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✓ 请",
+      "scene": "A woman in a red qipao making a welcoming gesture. ✓ for 请 (please / invite)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 B, 27 A, 28 F, 29 C, 30 D (E is the example)",
+      "scene": "A: a wooden table with two chairs · B: a woman yawning · C: a wall clock at just after ten · D: a hand holding out a phone receiver · E: a young woman reading a book (example) · F: a glum young man resting his chin on his hand. Answers 26 B, 27 A, 28 F, 29 C, 30 D; clock just after 10."
+    }
+  ]
+}

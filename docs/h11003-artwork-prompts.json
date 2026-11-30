@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11003/ (from the H11003 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✕ 太热了",
+      "scene": "A girl in a woolly hat and thick scarf covering her face, cold. ✕ for 太热了 (too hot): must look cold, not hot."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✓ 三个杯子",
+      "scene": "Three cups of coffee. ✓ for 三个杯子 (three cups): exactly three cups."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✓ 读书",
+      "scene": "A father and young son reading a book together. ✓ for 读书 (read a book)."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✕ 吃菜",
+      "scene": "A woman drinking from a water bottle. ✕ for 吃菜 (eat food): drinking only."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✕ 在医院",
+      "scene": "Three students at a desk in a library. ✕ for 在医院 (at the hospital): a library, nothing medical."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "C 我会做饭。",
+      "scene": "A: a woman eating a meal · B: a man choosing between two ties · C: a woman in an apron chopping vegetables. C correct (我会做饭, I can cook)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "A 你好，这个电视多少钱？",
+      "scene": "A: a flat-screen TV · B: a washing machine · C: an open fridge. A correct (电视, TV)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "C 他妈妈是医生。",
+      "scene": "A: a businesswoman at a laptop in front of a world map · B: a male doctor looking at an X-ray · C: a female doctor with a stethoscope. C correct (他妈妈是医生, his mother is a doctor): B must be a man."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "B 我今天开车回家。",
+      "scene": "A: a businesswoman walking · B: a woman driving a car · C: two girls riding bicycles. B correct (开车回家, drive home)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "C 这个衣服太小了。",
+      "scene": "A: two women with shopping bags · B: a small boy in an oversized shirt and tie · C: a man holding up a tiny T-shirt. C correct (衣服太小了, clothes too small)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 E, 12 F, 13 A, 14 B, 15 D (C is the example)",
+      "scene": "A: a woman writing characters in a squared exercise book · B: a woman asleep at an office desk, another standing over her · C: a man and a woman in suits shaking hands (example) · D: a hand holding a coin · E: dead trees in a dry desert · F: two people waving goodbye. Answers 11 E, 12 F, 13 A, 14 B, 15 D."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✕ 听",
+      "scene": "A woman reading a newspaper. ✕ for 听 (listen): no headphones or music."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✓ 米饭",
+      "scene": "A bowl of rice with chopsticks. ✓ for 米饭 (rice)."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✓ 高兴",
+      "scene": "A smiling girl resting her chin on her hands. ✓ for 高兴 (happy)."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✓ 九点",
+      "scene": "A wall clock showing nine o’clock. ✓ for 九点 (nine o’clock): hands at 9:00."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✕ 学习",
+      "scene": "A child asleep in bed hugging a teddy bear. ✕ for 学习 (study): sleeping, no books."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 B, 27 A, 28 F, 29 C, 30 D (E is the example)",
+      "scene": "A: a basket full of red apples · B: a woman on the phone at her desk · C: a mother and daughter laughing in a cinema · D: a woman inviting someone to sit at a table · E: a young woman reading a book (example) · F: two women with shopping bags in a street, one pointing ahead. Answers 26 B, 27 A, 28 F, 29 C, 30 D."
+    }
+  ]
+}

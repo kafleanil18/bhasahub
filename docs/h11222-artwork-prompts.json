@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11222/ (from the H11222 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✓ 三本",
+      "scene": "Three hardback books standing up. ✓ for 三本 (three books): exactly three."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✕ 吃米饭",
+      "scene": "A boy drinking from a glass. ✕ for 吃米饭 (eat rice)."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✓ 打电话",
+      "scene": "A girl talking on a mobile phone. ✓ for 打电话 (phone call)."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✕ 不想听",
+      "scene": "A girl covering her eyes with her hands. ✕ for 不想听 (don’t want to listen): eyes covered, ears free."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✓ 在学习",
+      "scene": "A girl writing in a notebook over open books. ✓ for 在学习 (studying)."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "C 你看，这儿少一个零。",
+      "scene": "A: a woman listening to headphones · B: a man with a briefcase waving · C: two colleagues checking a document together. C correct (少一个零, a zero missing)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "C 太多了，我不想吃这么多。",
+      "scene": "A: a woman eating yoghurt · B: a woman eating a small snack · C: a woman facing a huge plate of food. C correct (太多了, too much food)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "B 能听见我说话吗？",
+      "scene": "A: a boy smelling a flower · B: two girls talking through a tin-can telephone · C: a boy making a frame with his fingers. B correct (能听见我说话吗, can you hear me)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "B 没关系，哪个字不会写？",
+      "scene": "A: a sporty young man with a basketball · B: a mother helping her daughter write · C: two girls singing karaoke. B correct (哪个字不会写, which character can’t you write)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "C 苹果在桌子上。",
+      "scene": "A: three eggs · B: a watermelon and a slice · C: apples and a basket on a table. C correct (苹果在桌子上, apples on the table)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 D, 12 F, 13 E, 14 A, 15 B (C is the example)",
+      "scene": "A: a man pointing ahead with a woman beside him · B: a girl at a desk raising her hand · C: a man and a woman in suits shaking hands (example) · D: a smiling man holding out a phone receiver · E: a shopping trolley full of groceries · F: a woman holding up clothes for a man in a shop. Answers 11 D, 12 F, 13 E, 14 A, 15 B."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✕ 高兴",
+      "scene": "A woman holding her head with a headache. ✕ for 高兴 (happy)."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✓ 猫",
+      "scene": "A fluffy white cat. ✓ for 猫 (cat)."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✕ 先生",
+      "scene": "A smiling young woman in glasses. ✕ for 先生 (Mr): clearly a woman."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✕ 中午",
+      "scene": "A clock showing nine o’clock. ✕ for 中午 (noon): clock at 9:00, not 12:00."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✓ 看",
+      "scene": "A businesswoman looking through binoculars. ✓ for 看 (look)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 F, 27 D, 28 C, 29 B, 30 A (E is the example)",
+      "scene": "A: a smiling male doctor · B: a woman yawning · C: a woman holding a clock at 10:10 · D: a small present stacked on top of a big one · E: a young woman reading a book (example) · F: a man waving from a car window. Answers 26 F, 27 D, 28 C, 29 B, 30 A; clock 10:10."
+    }
+  ]
+}

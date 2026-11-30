@@ -84,7 +84,7 @@ Students choose the female or male voice with the switch on each page, and the c
 - H11226 is free for every signed-in student. The other papers need approved access.
 - Superadmins can edit, soft-delete and restore any paper, and upload new pictures.
 - **Print / save result** prints only the score card.
-- Details: [hsk1-test-portal.md](hsk1-test-portal.md). To add a paper, follow [adding-hsk-mock-test.md](adding-hsk-mock-test.md). Per-paper notes: [h11226](hsk1-test-portal.md), [h10901](h10901-test-portal.md), [h11221](h11221-test-portal.md), [h11112](h11112-test-portal.md).
+- Details: [hsk1-test-portal.md](hsk1-test-portal.md). To add a paper, follow [adding-hsk-mock-test.md](adding-hsk-mock-test.md). Per-paper notes: [h11226](hsk1-test-portal.md), [h10901](h10901-test-portal.md), [h11221](h11221-test-portal.md), [h11112](h11112-test-portal.md), [H11009–H11552](hsk1-papers-h11009-h11332-h11440-h11552.md), [the 18 papers added 30 Nov 2026](hsk1-papers-batch-2026-11-30.md). Pictures still to redraw with Canva: [worklist](hsk1-batch-2026-11-30-canva-picture-list.md).
 
 ### Courses
 - HSK courses with lessons, vocabulary, slides and quizzes.

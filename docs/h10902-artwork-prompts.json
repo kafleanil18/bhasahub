@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h10902/ (from the H10902 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✕ 她的猫",
+      "scene": "A girl lying on the floor, stroking a sleeping pug dog. ✕ for 她的猫 (her cat): keep it clearly a dog, no cat."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✕ 吃东西",
+      "scene": "A young woman drinking water from a plastic bottle. ✕ for 吃东西 (eat something): drinking only, no food."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✕ 在商店里",
+      "scene": "A female and a male doctor in white coats looking at an X-ray; she holds a clipboard. ✕ for 在商店里 (in a shop): a hospital scene, not a shop."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✓ 再见",
+      "scene": "An older couple and a young man waving goodbye to each other. ✓ for 再见 (goodbye)."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✓ 请喝茶",
+      "scene": "A clay teapot beside a small cup of tea. ✓ for 请喝茶 (please have tea)."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "B 儿子爱吃米饭。",
+      "scene": "A: two cupcakes · B: a bowl of white rice with chopsticks · C: a plate of noodles on a fork. B correct (儿子爱吃米饭, son loves rice)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "A 我喜欢这个电脑。",
+      "scene": "A: a man in a suit holding an open laptop · B: a woman holding a digital camera · C: a hand using a stylus on a mobile phone. A correct (这个电脑, this computer)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "C 我看见她买衣服了。",
+      "scene": "A: a woman reading a newspaper and eating · B: a man cooking at a stove · C: a woman walking with shopping bags. C correct (买衣服, buying clothes)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "A 苹果在桌子上。",
+      "scene": "A: a bowl of apples on a table · B: one apple on a wooden chair · C: a cup of coffee in front of orange folders. A correct (苹果在桌子上, apples on the table)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "B 北京一年中有三个月很冷。",
+      "scene": "A: a woman shading her eyes from the sun in a summer top · B: a child in a fur hat and winter coat eating candied fruit · C: two young people taking a selfie. B correct (Beijing is cold): B must look clearly wintry."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 E, 12 F, 13 D, 14 B, 15 A (C is the example)",
+      "scene": "A: a clock showing 10:10 between a fork and a knife · B: a young businesswoman with arms folded · C: a man and a woman in suits shaking hands (example) · D: a girl hugging a big golden dog next to a man · E: hands holding a basket of fruit · F: a man and a woman chatting with drinks. Answers 11 E, 12 F, 13 D, 14 B, 15 A; clock must read 10:10."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✕ 水",
+      "scene": "A tall glass of milk. ✕ for 水 (water): must be clearly milk, not water."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✓ 读",
+      "scene": "A little girl sitting and reading an open book. ✓ for 读 (read)."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✕ 工作",
+      "scene": "Children in snow clothes sliding on a snow tube, arms spread. ✕ for 工作 (work): playing, nobody working."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✓ 睡觉",
+      "scene": "A girl asleep with her head on her arms. ✓ for 睡觉 (sleep)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✓ 椅子",
+      "scene": "A wooden chair. ✓ for 椅子 (chair)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 A, 27 B, 28 C, 29 D, 30 F (E is the example)",
+      "scene": "A: a row of nail-polish bottles · B: two girls at a desk, one puzzled over homework · C: a man on the phone with a plane flying overhead · D: a man loosening his tie and fanning himself with paper in the heat · E: a young woman reading a book (example) · F: a mother feeding her little girl with chopsticks. Answers 26 A, 27 B, 28 C, 29 D, 30 F."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11113/ (from the H11113 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✓ 不想听",
+      "scene": "A young man covering his ears with his hands. ✓ for 不想听 (don’t want to listen)."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✕ 坐飞机",
+      "scene": "A smiling girl driving a car. ✕ for 坐飞机 (take a plane): a car, no plane."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✕ 一杯茶",
+      "scene": "A bottle of red wine. ✕ for 一杯茶 (a cup of tea): no tea or cup."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✓ 很多水果",
+      "scene": "A big pile of mixed fruit. ✓ for 很多水果 (lots of fruit)."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✓ 在睡觉",
+      "scene": "A woman asleep on a sofa. ✓ for 在睡觉 (sleeping)."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "A 我女儿喜欢吃米饭。",
+      "scene": "A: a girl eating a bowl of rice · B: a boy biting an apple · C: a woman drinking milk. A correct (女儿喜欢吃米饭, daughter likes rice)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "C 现在是上午八点五十七分。",
+      "scene": "A: a clock at about 11:58 · B: a clock at about 5:00 · C: a clock at 8:57. C correct (八点五十七分, 8:57): only C shows 8:57."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "C 你看见没有？在那儿。",
+      "scene": "A: a mother and daughter touching foreheads · B: a girl covering her dad’s eyes · C: a woman with a bicycle pointing into the distance. C correct (在那儿, over there)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "B 她在打电话呢。",
+      "scene": "A: a girl leaning on a pile of books · B: a woman on the phone at her desk · C: a woman typing on a laptop. B correct (打电话, on the phone)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "A 昨天中午我去商店买衣服了。",
+      "scene": "A: a woman with shopping bags · B: a man holding a mop · C: a woman singing into a microphone. A correct (买衣服, clothes shopping)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 B, 12 D, 13 E, 14 F, 15 A (C is the example)",
+      "scene": "A: a finger pointing at a laptop screen · B: a woman drawing with a glass of drink beside her · C: a man and a woman in suits shaking hands (example) · D: a man bundled up in a heavy winter coat · E: a woman with three dogs · F: a receptionist handing a phone to a colleague. Answers 11 B, 12 D, 13 E, 14 F, 15 A."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✕ 请",
+      "scene": "A businessman shrugging with open hands. ✕ for 请 (please / invite): not a welcoming gesture."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✕ 学习",
+      "scene": "A girl smiling over a birthday cake with candles. ✕ for 学习 (study): a party, no books."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✓ 椅子",
+      "scene": "A dining chair. ✓ for 椅子 (chair)."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✓ 读",
+      "scene": "A woman reading a book. ✓ for 读 (read)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✕ 不客气",
+      "scene": "A man at a laptop clutching his head in frustration. ✕ for 不客气 (you’re welcome)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 B, 27 D, 28 C, 29 F, 30 A (E is the example)",
+      "scene": "A: a man carrying a pile of files · B: a June calendar beside a person’s face · C: a couple looking at a photo album · D: a girl counting coins on a table · E: a young woman reading a book (example) · F: two people calling out on the Great Wall. Answers 26 B, 27 D, 28 C, 29 F, 30 A; calendar must show June."
+    }
+  ]
+}

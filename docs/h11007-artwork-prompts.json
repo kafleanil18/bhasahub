@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11007/ (from the H11007 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✓ 买东西",
+      "scene": "A woman’s legs with lots of shopping bags. ✓ for 买东西 (go shopping)."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✕ 很多椅子",
+      "scene": "A single office chair. ✕ for 很多椅子 (many chairs): only one chair."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✕ 在开车",
+      "scene": "Two men playing basketball. ✕ for 在开车 (driving): no car."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✓ 没有字",
+      "scene": "A girl holding up a blank notebook page. ✓ for 没有字 (no words): the page must be blank."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✕ 我的衣服",
+      "scene": "A pair of leather shoes. ✕ for 我的衣服 (my clothes): shoes only."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "A 你的杯子很漂亮。",
+      "scene": "A: hands holding a blue cup and saucer · B: clothes on a washing line · C: two girls holding light bulbs. A correct (杯子, cup)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "C 他在打电话。",
+      "scene": "A: a young man singing into a microphone · B: a young man listening to headphones · C: a man in a suit on a mobile phone. C correct (打电话, on the phone)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "B 你看，这里多写了个零。",
+      "scene": "A: a girl asleep on her arms · B: a man and a woman checking a sheet of paper · C: two call-centre workers with headsets. B correct (多写了个零, an extra zero written)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "A 她现在在出租车上。",
+      "scene": "A: a woman looking out of a yellow taxi · B: a businesswoman pulling a suitcase · C: a girl riding a bicycle. A correct (在出租车上, in a taxi)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "B 你想看哪本书？",
+      "scene": "A: a girl folding clothes · B: a woman choosing a book from a shelf · C: a couple lying on a bed watching TV. B correct (哪本书, which book)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 B, 12 F, 13 E, 14 A, 15 D (C is the example)",
+      "scene": "A: a woman on the phone under an umbrella · B: a woman picking apples at a stall · C: a man and a woman in suits shaking hands (example) · D: a man and a woman talking over papers at a table · E: two women with a map, one pointing · F: a man relaxing on a sofa with a laptop. Answers 11 B, 12 F, 13 E, 14 A, 15 D."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✓ 二",
+      "scene": "Two tomatoes on the vine. ✓ for 二 (two): exactly two."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✕ 读",
+      "scene": "A man cupping his hand to his ear. ✕ for 读 (read): listening, no book."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✕ 狗",
+      "scene": "A grey tabby cat. ✕ for 狗 (dog): clearly a cat."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✓ 先生",
+      "scene": "A young man in a suit and tie. ✓ for 先生 (Mr)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✓ 写",
+      "scene": "A hand writing on a clipboard with a pen. ✓ for 写 (write)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 F, 27 D, 28 A, 29 C, 30 B (E is the example)",
+      "scene": "A: a woman holding a wrapped present to her ear · B: a plate of roast meat with dipping sauce · C: a bowl of rice with chopsticks · D: a group of smiling students · E: a young woman reading a book (example) · F: a businessman on the phone. Answers 26 F, 27 D, 28 A, 29 C, 30 B."
+    }
+  ]
+}

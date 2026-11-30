@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11330/ (from the H11330 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✕ 四岁",
+      "scene": "A smiling young man with arms folded. ✕ for 四岁 (four years old): clearly an adult."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✓ 写字",
+      "scene": "A hand writing on paper with a pen. ✓ for 写字 (write)."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✓ 很冷",
+      "scene": "A girl in a woolly hat and mittens, cold. ✓ for 很冷 (very cold)."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✕ 吃米饭",
+      "scene": "A bunch of bananas. ✕ for 吃米饭 (eat rice)."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✓ 没有钱",
+      "scene": "Hands holding open an empty wallet. ✓ for 没有钱 (no money): the wallet must be empty."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "A 谢谢你请我喝茶。",
+      "scene": "A: a girl in a woolly hat drinking from a cup · B: a girl with a camera · C: a girl with a backpack shading her eyes. A correct (喝茶, drink tea)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "A 那是王小姐的狗。",
+      "scene": "A: a puppy on a cushion · B: a chick · C: a kitten in a basket. A correct (狗, dog)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "B 他在学习开车。",
+      "scene": "A: a man riding a bicycle · B: a man driving a car · C: a young man dribbling a basketball. B correct (学习开车, learning to drive)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "C 这些东西都是你买的？",
+      "scene": "A: two girls whispering · B: three colleagues toasting · C: a woman carrying lots of shopping bags. C correct (这些东西都是你买的, did you buy all these things)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "C 喂，我十五分钟后回去。",
+      "scene": "A: a girl covering a man’s eyes · B: a woman with a TV remote · C: a woman on the phone. C correct (喂, on the phone)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 F, 12 B, 13 A, 14 D, 15 E (C is the example)",
+      "scene": "A: a slice of cake being served onto a plate · B: five folding chairs in a row · C: a man and a woman in suits shaking hands (example) · D: a man standing with a suitcase · E: a couple, the woman pointing upwards · F: a woman trying out laptops in a shop. Answers 11 F, 12 B, 13 A, 14 D, 15 E; B must have five chairs."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✕ 她",
+      "scene": "A young man giving a thumbs-up. ✕ for 她 (she): clearly a man."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✓ 听",
+      "scene": "A woman listening to headphones. ✓ for 听 (listen)."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✕ 衣服",
+      "scene": "A pair of leather shoes. ✕ for 衣服 (clothes): shoes only."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✕ 对不起",
+      "scene": "A father and daughter waving. ✕ for 对不起 (sorry)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✓ 坐",
+      "scene": "A businessman sitting in an office chair reading a newspaper. ✓ for 坐 (sit)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 B, 27 D, 28 A, 29 F, 30 C (E is the example)",
+      "scene": "A: a boy peeking out from behind a tree · B: a couple preparing vegetables · C: a visitor bringing flowers to a patient in bed · D: a woman yawning · E: a young woman reading a book (example) · F: a businessman checking his watch. Answers 26 B, 27 D, 28 A, 29 F, 30 C."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11331/ (from the H11331 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✕ 老师和学生",
+      "scene": "A mother holding her baby. ✕ for 老师和学生 (teacher and student): a family scene, no classroom."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✓ 请坐",
+      "scene": "A man pulling out a chair for a woman at a table. ✓ for 请坐 (please sit down)."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✓ 不想听",
+      "scene": "A man with his fingers in his ears. ✓ for 不想听 (don’t want to listen)."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✓ 三个小狗",
+      "scene": "Three puppies. ✓ for 三个小狗 (three puppies): exactly three."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✕ 在商店",
+      "scene": "A girl studying at a desk with books. ✕ for 在商店 (in a shop)."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "C 小王说九号坐飞机来。",
+      "scene": "A: a bicycle · B: a boat with people on deck · C: a plane. C correct (坐飞机, by plane)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "A 不客气，来，喝杯热水。",
+      "scene": "A: a glass of water · B: a plate of biscuits · C: a bottle of juice. A correct (喝杯热水, a glass of hot water)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "B 他怎么不高兴？",
+      "scene": "A: a man gesturing politely · B: a glum young man · C: a man cheering. B correct (不高兴, unhappy)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "B 我看见你的名字了。",
+      "scene": "A: a businesswoman shaking hands with a man with a suitcase · B: a girl pointing at a notice board · C: two men toasting. B correct (看见你的名字, I can see your name)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "C 我们四个是好朋友。",
+      "scene": "A: two colleagues with briefcases · B: three girls in winter hats · C: four friends gathered round a laptop. C correct (我们四个, the four of us): C must have exactly four people, A and B not four."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 B, 12 E, 13 A, 14 F, 15 D (C is the example)",
+      "scene": "A: a woman with a green umbrella and scarf · B: a girl eating an apple · C: a man and a woman in suits shaking hands (example) · D: a woman yawning · E: a man checking his watch · F: a man waving from the driver’s seat of a car. Answers 11 B, 12 E, 13 A, 14 F, 15 D."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✕ 下",
+      "scene": "A mother and son, the mother pointing up. ✕ for 下 (down): pointing up."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✕ 再见",
+      "scene": "A man in a suit with arms folded. ✕ for 再见 (goodbye): not waving."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✓ 七",
+      "scene": "Seven tomatoes. ✓ for 七 (seven): exactly seven."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✓ 医生",
+      "scene": "A woman doctor in a mask with a stethoscope. ✓ for 医生 (doctor)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✕ 工作",
+      "scene": "A woman asleep in bed. ✕ for 工作 (work)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 B, 27 D, 28 F, 29 A, 30 C (E is the example)",
+      "scene": "A: a teacher helping a boy read · B: a man on the phone · C: a mother and son lifting the lid of a red pot · D: a crowd of people queuing · E: a young woman reading a book (example) · F: a man taking a photo with a camera. Answers 26 B, 27 D, 28 F, 29 A, 30 C."
+    }
+  ]
+}

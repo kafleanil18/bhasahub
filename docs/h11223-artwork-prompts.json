@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11223/ (from the H11223 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✕ 写字",
+      "scene": "A girl listening to headphones. ✕ for 写字 (write): no pen or paper."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✓ 三块儿",
+      "scene": "Three slices of cake. ✓ for 三块儿 (three pieces): exactly three."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✕ 十二点四十五",
+      "scene": "An alarm clock showing about twelve o’clock. ✕ for 十二点四十五 (12:45): the clock must not show 12:45."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✓ 不想看",
+      "scene": "A girl covering her eyes with her hands. ✓ for 不想看 (don’t want to look)."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✕ 在饭馆儿",
+      "scene": "A woman lifting two dumbbells. ✕ for 在饭馆儿 (at a restaurant): a gym scene."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "B 我朋友是医生。",
+      "scene": "A: a call-centre worker with a headset · B: a doctor in a mask and white coat · C: a waitress with a bottle on a tray. B correct (医生, doctor)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "A 电脑怎么了？",
+      "scene": "A: a man frowning at a laptop · B: hands opening a red purse · C: a businessman checking his watch. A correct (电脑怎么了, what’s wrong with the computer)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "C 我现在去吃饭，再见。",
+      "scene": "A: a woman with a finger to her lips · B: a businesswoman giving a thumbs-up · C: a girl with a backpack waving goodbye. C correct (再见, goodbye)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "C 你的猫在上面。",
+      "scene": "A: two colleagues reading a folder · B: a man clapping · C: a woman pointing upwards. C correct (在上面, up there)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "C 打电话的那个人你认识吗？",
+      "scene": "A: a young man shooting a basketball · B: a woman carrying a basket of towels · C: a woman on the phone. C correct (打电话, on the phone)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 F, 12 D, 13 A, 14 B, 15 E (C is the example)",
+      "scene": "A: a girl biting an apple · B: a man and a woman walking with a suitcase · C: a man and a woman in suits shaking hands (example) · D: a woman opening a small present · E: a woman chopping vegetables · F: a boy and a girl talking through a tin-can telephone. Answers 11 F, 12 D, 13 A, 14 B, 15 E."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✓ 喝",
+      "scene": "A woman drinking from a bottle. ✓ for 喝 (drink)."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✕ 椅子",
+      "scene": "A bicycle. ✕ for 椅子 (chair)."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✓ 衣服",
+      "scene": "A pile of folded shirts. ✓ for 衣服 (clothes)."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✕ 说话",
+      "scene": "A woman asleep on a pillow. ✕ for 说话 (speak)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✓ 狗",
+      "scene": "A small terrier dog. ✓ for 狗 (dog)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 B, 27 F, 28 D, 29 C, 30 A (E is the example)",
+      "scene": "A: a woman on the phone in her car · B: a woman signing a delivery man’s clipboard · C: a young couple, the man pointing ahead · D: a girl eating from a rice bowl with chopsticks · E: a young woman reading a book (example) · F: three women holding up shopping bags. Answers 26 B, 27 F, 28 D, 29 C, 30 A."
+    }
+  ]
+}

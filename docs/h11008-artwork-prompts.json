@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11008/ (from the H11008 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✕ 不客气",
+      "scene": "A girl covering her eyes with both hands. ✕ for 不客气 (you’re welcome)."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✓ 大叫",
+      "scene": "A man shouting through a megaphone at a woman. ✓ for 大叫 (shout)."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✕ 吃菜",
+      "scene": "A woman eating a red apple. ✕ for 吃菜 (eat dishes): fruit, no cooked food."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✓ 在上面",
+      "scene": "A woman pointing upwards. ✓ for 在上面 (up there)."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✓ 不喜欢",
+      "scene": "A woman turning away from a bowl of food a man offers her. ✓ for 不喜欢 (don’t like)."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "A 她们在睡觉。",
+      "scene": "A: two girls asleep side by side · B: two women walking and chatting · C: two girls lying on the floor smiling. A correct (她们在睡觉, they are sleeping)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "C 听见他说话了吗？",
+      "scene": "A: a man looking through a telescope · B: a woman covering one eye · C: a woman listening to a pregnant woman’s belly. C correct (听见他说话, hear him talking)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "C 那儿有五个人。",
+      "scene": "A: three people cheering · B: a group of four friends · C: five people holding up blank signs. C correct (五个人, five people): only C has five people."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "A 太少了，多来一些。",
+      "scene": "A: wine being poured into a glass · B: a hand holding car keys · C: someone kneeling to close a full suitcase. A correct (多来一些, pour some more)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "B 没关系，医生说没关系。",
+      "scene": "A: a young man listening to headphones · B: a woman smiling on the phone · C: a woman watering tulips. B correct (医生说没关系, the doctor says it’s fine, on the phone)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 F, 12 E, 13 D, 14 B, 15 A (C is the example)",
+      "scene": "A: a businesswoman on the phone checking her watch · B: a man drinking a glass of water · C: a man and a woman in suits shaking hands (example) · D: four pieces of citrus fruit stacked · E: a woman cupping her ear · F: two colleagues at their laptops. Answers 11 F, 12 E, 13 D, 14 B, 15 A; D must have four fruits."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✓ 请",
+      "scene": "A woman in a qipao making a welcoming gesture. ✓ for 请 (please / invite)."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✕ 儿子",
+      "scene": "A little girl in a red padded jacket. ✕ for 儿子 (son): clearly a girl."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✕ 出租车",
+      "scene": "A racing bicycle. ✕ for 出租车 (taxi)."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✓ 说话",
+      "scene": "A young man whispering into a woman’s ear. ✓ for 说话 (speak)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✕ 再见",
+      "scene": "A man making an OK sign. ✕ for 再见 (goodbye): not waving."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 C, 27 D, 28 B, 29 F, 30 A (E is the example)",
+      "scene": "A: a child in a pilot’s helmet holding a model plane · B: a woman looking back over her shoulder · C: a hand washing rice in a bowl · D: a man pointing at a colleague’s laptop screen · E: a young woman reading a book (example) · F: a puppy with its head inside a cardboard box. Answers 26 C, 27 D, 28 B, 29 F, 30 A."
+    }
+  ]
+}

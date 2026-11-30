@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11329/ (from the H11329 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✓ 看不见",
+      "scene": "A woman covering her eyes with one hand. ✓ for 看不见 (can’t see)."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✕ 一个电脑",
+      "scene": "A pocket watch on a strap. ✕ for 一个电脑 (a computer)."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✕ 读书",
+      "scene": "A girl dancing with headphones on. ✕ for 读书 (read): no book."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✕ 桌子和椅子",
+      "scene": "A single wooden chair. ✕ for 桌子和椅子 (table and chairs): no table."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✓ 在上面",
+      "scene": "A woman pointing upwards with two men looking up. ✓ for 在上面 (up there)."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "C 不客气，喜欢吗？",
+      "scene": "A: two boys playing basketball · B: a man and a woman standing back to back, arms folded · C: a woman opening a present. C correct (喜欢吗, do you like it — a gift)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "B 你能听见我说话吗？",
+      "scene": "A: a man handing a woman a card · B: a girl calling out with her hands round her mouth · C: a hostess gesturing the way. B correct (能听见我说话吗, can you hear me)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "C 你前面有几个人？",
+      "scene": "A: a couple dancing · B: a couple on a sofa · C: a long queue of people. C correct (前面有几个人, how many people in front)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "A 他在睡觉呢。",
+      "scene": "A: a boy asleep in bed · B: a toddler with a laptop · C: a boy reading a book. A correct (他在睡觉, he is sleeping)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "B 今天中午我们吃米饭。",
+      "scene": "A: a bottle of milk and biscuits · B: a bowl of rice · C: a pile of mixed fruit. B correct (米饭, rice)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 B, 12 E, 13 F, 14 A, 15 D (C is the example)",
+      "scene": "A: a hand signing a document · B: a golden dog · C: a man and a woman in suits shaking hands (example) · D: a woman driving a car · E: a man cooking with a pan · F: a couple taking photos on holiday. Answers 11 B, 12 E, 13 F, 14 A, 15 D."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✕ 四",
+      "scene": "Three bananas. ✕ for 四 (four): exactly three."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✓ 猫",
+      "scene": "A tabby kitten. ✓ for 猫 (cat)."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✓ 多",
+      "scene": "A boy cheering behind a big pile of presents. ✓ for 多 (many)."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✓ 喝",
+      "scene": "A woman drinking from a bottle. ✓ for 喝 (drink)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✕ 出租车",
+      "scene": "A man in a shirt and tie riding a bicycle. ✕ for 出租车 (taxi)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 D, 27 B, 28 F, 29 A, 30 C (E is the example)",
+      "scene": "A: hands taking money from a purse · B: a woman on the phone · C: a woman shivering under a green umbrella · D: a mother watching her son write · E: a young woman reading a book (example) · F: a man trying on a jacket. Answers 26 D, 27 B, 28 F, 29 A, 30 C."
+    }
+  ]
+}

@@ -122,7 +122,7 @@ function TestRoute({ user, onHome }) {
   const preview = params.get('preview') === '1' && ['admin', 'superadmin'].includes(user?.role);
   const onBack = () => navigate(preview ? '/admin/tests' : '/tests');
   if (!testId) return <TestList user={user} onOpenTest={id => navigate(testPath(id))} onBack={onHome} />;
-  const paper = ['h11226', 'h10901', 'h11556', 'h11221', 'h11112', 'h11009', 'h11332', 'h11440', 'h11552'].includes(testId) || /^paper-[a-f0-9]{24}$/.test(testId);
+  const paper = ['h11226', 'h10901', 'h11556', 'h11221', 'h11112', 'h11009', 'h11332', 'h11440', 'h11552', 'h10902', 'h11003', 'h11004', 'h11005', 'h11006', 'h11007', 'h11008', 'h11113', 'h11220', 'h11222', 'h11223', 'h11224', 'h11225', 'h11227', 'h11329', 'h11330', 'h11331', 'h11451'].includes(testId) || /^paper-[a-f0-9]{24}$/.test(testId);
   return paper ? <HskPortal key={testId} paperId={testId} user={user} onBack={onBack} /> : <TestTaker key={testId} testId={testId} onBack={onBack} />;
 }
 

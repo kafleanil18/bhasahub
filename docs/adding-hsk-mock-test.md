@@ -1,6 +1,6 @@
 # Adding a new HSK 1 mock test
 
-Use this checklist for every new paper so it matches the existing bundled tests (H11226, H10901, H11556, H11221, H11112, H11009, H11332, H11440, H11552). Use H11112 as the template: copy its files and change the content.
+Use this checklist for every new paper so it matches the existing bundled tests (H11226, H10901, H11556, H11221, H11112, H11009, H11332, H11440, H11552, and the 18 papers listed in [hsk1-papers-batch-2026-11-30.md](hsk1-papers-batch-2026-11-30.md)). Use H11112 as the template: copy its files and change the content.
 
 Replace `HXXXXX` and `hxxxxx` below with the paper code, for example `H11112` and `h11112`.
 

@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11224/ (from the H11224 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✓ 很冷",
+      "scene": "A woman wrapped up in a thick scarf, cold. ✓ for 很冷 (very cold)."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✕ 不喜欢",
+      "scene": "A woman happily hugging a present. ✕ for 不喜欢 (don’t like): she must look pleased."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✓ 四个人",
+      "scene": "Four young people cheering with arms raised. ✓ for 四个人 (four people): exactly four."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✕ 在工作",
+      "scene": "A man asleep with his head on a desk. ✕ for 在工作 (working)."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✕ 看电视",
+      "scene": "A woman talking on a phone. ✕ for 看电视 (watch TV): no TV."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "C 下雨了，现在回去？",
+      "scene": "A: a woman touching her face · B: a woman with a laptop · C: a man holding an umbrella. C correct (下雨了, it’s raining)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "A 我在这儿，看见了吗？",
+      "scene": "A: a man peeking out from behind a wall · B: a man covering his face · C: a woman reaching out her hand. A correct (我在这儿, I’m here, peeking out)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "C 我不想听。",
+      "scene": "A: a man gesturing · B: a man clapping · C: a man covering his ears. C correct (我不想听, I don’t want to listen)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "C 我儿子今年四岁。",
+      "scene": "A: a little girl · B: a teenage boy with a backpack · C: a small boy running. C correct (儿子四岁, son is four): C must be a small boy, A a girl."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "B 五点多了，他十分钟后能来吗？",
+      "scene": "A: a woman thinking beside a clock at about 4:50 · B: a clock at just after five · C: a woman holding a clock at about 4:05. B correct (五点多, just after five): only B shows just after 5."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 A, 12 E, 13 B, 14 D, 15 F (C is the example)",
+      "scene": "A: a woman eating from a bowl with chopsticks · B: a woman on the phone with shopping bags · C: a man and a woman in suits shaking hands (example) · D: tea being poured from a teapot into a cup · E: a tabby cat · F: a mother hugging her baby. Answers 11 A, 12 E, 13 B, 14 D, 15 F."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✓ 五",
+      "scene": "An open hand showing five fingers. ✓ for 五 (five): exactly five fingers."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✕ 苹果",
+      "scene": "A watermelon and a slice. ✕ for 苹果 (apple)."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✓ 坐",
+      "scene": "A woman sitting on an office chair. ✓ for 坐 (sit)."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✕ 电脑",
+      "scene": "Two eggs. ✕ for 电脑 (computer)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✓ 好",
+      "scene": "A man giving a thumbs-up. ✓ for 好 (good)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 F, 27 A, 28 D, 29 C, 30 B (E is the example)",
+      "scene": "A: a woman looking out of a car window · B: a woman looking into her purse · C: fruit piled on a table · D: someone holding a box of puppies · E: a young woman reading a book (example) · F: a woman signing papers at a desk with a man. Answers 26 F, 27 A, 28 D, 29 C, 30 B."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11225/ (from the H11225 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✕ 吃苹果",
+      "scene": "A girl eating a slice of watermelon. ✕ for 吃苹果 (eat an apple): watermelon, no apple."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✕ 九岁",
+      "scene": "A young man in a jacket. ✕ for 九岁 (nine years old): clearly an adult."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✕ 很多桌子",
+      "scene": "A single office chair. ✕ for 很多桌子 (many tables)."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✓ 我的狗",
+      "scene": "A small fluffy dog. ✓ for 我的狗 (my dog)."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✓ 在睡觉",
+      "scene": "A boy asleep with his head on the table. ✓ for 在睡觉 (sleeping)."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "A 请在这儿写你的名字。",
+      "scene": "A: a hand writing on a form · B: two girls arguing · C: a man painting a wall. A correct (写你的名字, write your name)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "A 她在商店买衣服。",
+      "scene": "A: a woman holding up clothes in a shop · B: a man running · C: a woman singing into a microphone. A correct (买衣服, buying clothes)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "C 爸，我去学校了，再见。",
+      "scene": "A: a couple looking at a phone · B: a boy eating at a table · C: a boy with a school backpack. C correct (去学校, off to school)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "B 这个杯子十块钱。",
+      "scene": "A: an alarm clock · B: a mug · C: a pile of coloured pencils. B correct (杯子, cup)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "C 我们中午做什么菜？",
+      "scene": "A: a couple taking a selfie · B: two girls whispering · C: a couple in the kitchen with vegetables. C correct (做什么菜, what to cook)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 B, 12 E, 13 D, 14 A, 15 F (C is the example)",
+      "scene": "A: a woman doctor with a stethoscope · B: a woman under an umbrella waving down a taxi · C: a man and a woman in suits shaking hands (example) · D: a man on the phone · E: a woman holding an open book · F: a couple standing beside a car. Answers 11 B, 12 E, 13 D, 14 A, 15 F."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✕ 读",
+      "scene": "A girl wearing a headset. ✕ for 读 (read): no book."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✓ 电话",
+      "scene": "A desk telephone. ✓ for 电话 (telephone)."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✕ 茶",
+      "scene": "A bunch of bananas. ✕ for 茶 (tea)."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✓ 三",
+      "scene": "Three young people standing together. ✓ for 三 (three): exactly three people."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✓ 那儿",
+      "scene": "A girl pointing into the distance beside a man with a backpack. ✓ for 那儿 (over there)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 F, 27 C, 28 B, 29 D, 30 A (E is the example)",
+      "scene": "A: a businessman checking his watch · B: a bowl of rice · C: hands holding a wrapped present · D: a girl straining to hear · E: a young woman reading a book (example) · F: a boy holding a TV remote. Answers 26 F, 27 C, 28 B, 29 D, 30 A."
+    }
+  ]
+}

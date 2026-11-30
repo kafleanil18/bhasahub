@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11006/ (from the H11006 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✕ 对不起",
+      "scene": "A young man in a suit making an OK sign. ✕ for 对不起 (sorry)."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✕ 很热",
+      "scene": "A woman in a coat and scarf hugging herself in the cold. ✕ for 很热 (very hot): must look cold."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✓ 一个杯子",
+      "scene": "A single lidded blue-and-white teacup on a saucer. ✓ for 一个杯子 (one cup): exactly one."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✕ 吃米饭",
+      "scene": "A woman biting into a red apple. ✕ for 吃米饭 (eat rice): no rice."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✓ 看不见",
+      "scene": "A man covering his eyes with both hands. ✓ for 看不见 (can’t see)."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "A 小狗住在那里面。",
+      "scene": "A: a dog kennel · B: hands holding a bird’s nest with eggs · C: a goldfish bowl. A correct (小狗住在那里面, the puppy lives in there)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "C 喂，十分钟后见。",
+      "scene": "A: a woman pointing a TV remote · B: a woman writing at a desk · C: a woman talking on a mobile phone. C correct (喂, hello on the phone)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "B 女儿爱吃我做的菜。",
+      "scene": "A: a girl biting a chocolate bar · B: a plate of cooked meat and vegetables · C: a boy holding a plate of biscuits. B correct (我做的菜, food I cooked)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "C 你喜欢哪块儿？",
+      "scene": "A: a woman holding up two pairs of shoes · B: a couple holding up a house key · C: a woman holding two cakes. C correct (哪块儿, which piece)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "A 读什么呢？吃点儿东西？",
+      "scene": "A: a man reading at a table with a glass of juice while a woman leans over him · B: a man looking through binoculars · C: a man feeding a woman with a spoon. A correct (reading and something to eat)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 E, 12 D, 13 A, 14 F, 15 B (C is the example)",
+      "scene": "A: a woman in sunglasses holding out a glass of water · B: a man pointing something out to a woman beside a house · C: a man and a woman in suits shaking hands (example) · D: a laptop on a desk with books and a cup · E: a woman choosing from a clothes rail · F: a man driving a car with passengers. Answers 11 E, 12 D, 13 A, 14 F, 15 B."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✓ 高兴",
+      "scene": "A laughing teenage girl. ✓ for 高兴 (happy)."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✕ 下午",
+      "scene": "A man holding a clock in front of his face. ✕ for 下午 (afternoon): in the new picture show clearly a morning scene, such as sunrise with a clock at 7:00."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✓ 猫",
+      "scene": "Two tabby kittens in a basket. ✓ for 猫 (cat)."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✓ 医生",
+      "scene": "A woman doctor with a stethoscope. ✓ for 医生 (doctor)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✕ 睡觉",
+      "scene": "A businessman on the phone giving a thumbs-up. ✕ for 睡觉 (sleep): awake and talking."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 D, 27 C, 28 B, 29 F, 30 A (E is the example)",
+      "scene": "A: a high-speed train at a platform · B: a woman calling out with her hands round her mouth · C: a boy stuck on his homework with his mother · D: a woman with shopping bags checking her watch · E: a young woman reading a book (example) · F: a couple with luggage at an open front door. Answers 26 D, 27 C, 28 B, 29 F, 30 A."
+    }
+  ]
+}

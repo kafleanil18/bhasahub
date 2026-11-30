@@ -1,0 +1,114 @@
+{
+  "style": "HSK 1 exam illustration for a Chinese learning app. Warm editorial illustration with crisp readable shapes, soft ivory background with subtle paper texture, natural faces and hands, restrained coral, teal and mustard accents. No watermark, no logos, no question number, no Chinese text, no answer hints, no checkmarks or crosses. Match the described action exactly; no unrelated props.",
+  "generator": "Canva generate-image, wrapped in a Canva design and exported as JPEG (quality 90) at 900 px wide for single pictures, 1400 px for A/B/C strips and 1200 px for A–F boards.",
+  "reused": {
+    "l1-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "l2-example": "Copied from client/public/hsk1/h11112/ (identical example).",
+    "r1-example": "Copied from client/public/hsk1/h11112/ (identical example)."
+  },
+  "source": "Scenes describe the cut-outs in client/public/hsk1/h11451/ (from the H11451 booklet).",
+  "assets": [
+    {
+      "name": "l1-1",
+      "aspect": "4:3",
+      "answer": "✓ 写字",
+      "scene": "A hand writing on a clipboard. ✓ for 写字 (write)."
+    },
+    {
+      "name": "l1-2",
+      "aspect": "4:3",
+      "answer": "✕ 爸爸和女儿",
+      "scene": "A mother hugging her young son. ✕ for 爸爸和女儿 (dad and daughter): mother and son."
+    },
+    {
+      "name": "l1-3",
+      "aspect": "4:3",
+      "answer": "✓ 不想听",
+      "scene": "A boy in glasses covering his ears. ✓ for 不想听 (don’t want to listen)."
+    },
+    {
+      "name": "l1-4",
+      "aspect": "4:3",
+      "answer": "✓ 很冷",
+      "scene": "A woman in a woolly hat and thick scarf. ✓ for 很冷 (very cold)."
+    },
+    {
+      "name": "l1-5",
+      "aspect": "4:3",
+      "answer": "✕ 在学习",
+      "scene": "A person asleep on a pillow. ✕ for 在学习 (studying)."
+    },
+    {
+      "name": "l2-6",
+      "aspect": "2:1 strip",
+      "answer": "A 这个衣服太漂亮了。",
+      "scene": "A: a woman holding up a dress · B: a girl tipping a hat · C: a woman looking at a high-heeled shoe. A correct (衣服太漂亮了, the dress is so pretty)."
+    },
+    {
+      "name": "l2-7",
+      "aspect": "2:1 strip",
+      "answer": "C 医生，我好多了。",
+      "scene": "A: a mother and daughter at a piano · B: a family with a shopping trolley · C: a doctor with a patient in bed. C correct (医生，我好多了, doctor, I’m better)."
+    },
+    {
+      "name": "l2-8",
+      "aspect": "2:1 strip",
+      "answer": "B 我去工作了，再见！",
+      "scene": "A: hands handing over a present · B: a man with a briefcase waving goodbye · C: a student raising her hand in class. B correct (去工作了，再见, off to work, bye)."
+    },
+    {
+      "name": "l2-9",
+      "aspect": "2:1 strip",
+      "answer": "C 水太热了，我不想喝。",
+      "scene": "A: a man eating rice · B: a woman eating · C: a glass of water. C correct (水太热了, the water is too hot)."
+    },
+    {
+      "name": "l2-10",
+      "aspect": "2:1 strip",
+      "answer": "B 看，小猫在里面呢！",
+      "scene": "A: a girl holding a goldfish bowl · B: a cat in a box · C: a man with a horse. B correct (小猫在里面, kitten inside)."
+    },
+    {
+      "name": "l3-pictures",
+      "aspect": "3:4 board",
+      "answer": "11 B, 12 F, 13 D, 14 A, 15 E (C is the example)",
+      "scene": "A: a mother crouching beside her small son with a school bag · B: a hand holding a teacup · C: a man and a woman in suits shaking hands (example) · D: a girl on the phone · E: books on a table · F: a couple sharing a meal. Answers (worked out) 11 B, 12 F, 13 D, 14 A, 15 E."
+    },
+    {
+      "name": "r1-21",
+      "aspect": "4:3",
+      "answer": "✕ 茶",
+      "scene": "A hand holding a small ball. ✕ for 茶 (tea)."
+    },
+    {
+      "name": "r1-22",
+      "aspect": "4:3",
+      "answer": "✓ 五",
+      "scene": "Five crayons. ✓ for 五 (five): exactly five."
+    },
+    {
+      "name": "r1-23",
+      "aspect": "4:3",
+      "answer": "✕ 坐",
+      "scene": "A young man standing in a shirt and tie. ✕ for 坐 (sit): standing."
+    },
+    {
+      "name": "r1-24",
+      "aspect": "4:3",
+      "answer": "✕ 下",
+      "scene": "A woman pointing up. ✕ for 下 (down)."
+    },
+    {
+      "name": "r1-25",
+      "aspect": "4:3",
+      "answer": "✓ 她们",
+      "scene": "Two women with shopping bags. ✓ for 她们 (they, women)."
+    },
+    {
+      "name": "r2-pictures",
+      "aspect": "3:4 board",
+      "answer": "26 F, 27 A, 28 C, 29 B, 30 D (E is the example)",
+      "scene": "A: an office chair · B: a woman lowering an umbrella · C: a woman preparing food · D: a man weighing fruit on a scale · E: a young woman reading a book (example) · F: a woman hugging a big dog. Answers (worked out) 26 F, 27 A, 28 C, 29 B, 30 D."
+    }
+  ]
+}
