@@ -37,7 +37,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | H11220 | text PDF (clean cut-outs) | 0 / 17 |
 | H11222 | text PDF (clean cut-outs) | 0 / 17 |
 | H11223 | text PDF (clean cut-outs) | 0 / 17 |
-| H11224 | scan (grainy cut-outs) | 5 / 17 |
+| H11224 | scan (grainy cut-outs) | 6 / 17 |
 | H11225 | scan (grainy cut-outs) | 0 / 17 |
 | H11227 | scan (grainy cut-outs) | 0 / 17 |
 | H11329 | text PDF (clean cut-outs) | 0 / 17 |
@@ -296,7 +296,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | ☑ | `l1-3` | Four young people cheering with arms raised. | ✓ for 四个人 (four people): exactly four. | ✓ 四个人 |
 | ☑ | `l1-4` | A man asleep with his head on a desk. | ✕ for 在工作 (working). | ✕ 在工作 |
 | ☑ | `l1-5` | A woman talking on a phone. | ✕ for 看电视 (watch TV): no TV. | ✕ 看电视 |
-| ☐ | `l2-6` | A: a woman touching her face · B: a woman with a laptop · C: a man holding an umbrella. | C correct (下雨了, it’s raining). | C 下雨了，现在回去？ |
+| ☑ | `l2-6` | A: a woman touching her face · B: a woman with a laptop · C: a man holding an umbrella. | C correct (下雨了, it’s raining). | C 下雨了，现在回去？ |
 | ☐ | `l2-7` | A: a man peeking out from behind a wall · B: a man covering his face · C: a woman reaching out her hand. | A correct (我在这儿, I’m here, peeking out). | A 我在这儿，看见了吗？ |
 | ☐ | `l2-8` | A: a man gesturing · B: a man clapping · C: a man covering his ears. | C correct (我不想听, I don’t want to listen). | C 我不想听。 |
 | ☐ | `l2-9` | A: a little girl · B: a teenage boy with a backpack · C: a small boy running. | C correct (儿子四岁, son is four): C must be a small boy, A a girl. | C 我儿子今年四岁。 |
