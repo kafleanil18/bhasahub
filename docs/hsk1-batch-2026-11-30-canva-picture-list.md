@@ -38,7 +38,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | H11222 | text PDF (clean cut-outs) | 0 / 17 |
 | H11223 | text PDF (clean cut-outs) | 0 / 17 |
 | H11224 | scan (grainy cut-outs) | 17 / 17 |
-| H11225 | scan (grainy cut-outs) | 5 / 17 |
+| H11225 | scan (grainy cut-outs) | 6 / 17 |
 | H11227 | scan (grainy cut-outs) | 0 / 17 |
 | H11329 | text PDF (clean cut-outs) | 0 / 17 |
 | H11330 | text PDF (clean cut-outs) | 0 / 17 |
@@ -318,7 +318,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | ☑ | `l1-3` | A single office chair. | ✕ for 很多桌子 (many tables). | ✕ 很多桌子 |
 | ☑ | `l1-4` | A small fluffy dog. | ✓ for 我的狗 (my dog). | ✓ 我的狗 |
 | ☑ | `l1-5` | A boy asleep with his head on the table. | ✓ for 在睡觉 (sleeping). | ✓ 在睡觉 |
-| ☐ | `l2-6` | A: a hand writing on a form · B: two girls arguing · C: a man painting a wall. | A correct (写你的名字, write your name). | A 请在这儿写你的名字。 |
+| ☑ | `l2-6` | A: a hand writing on a form · B: two girls arguing · C: a man painting a wall. | A correct (写你的名字, write your name). | A 请在这儿写你的名字。 |
 | ☐ | `l2-7` | A: a woman holding up clothes in a shop · B: a man running · C: a woman singing into a microphone. | A correct (买衣服, buying clothes). | A 她在商店买衣服。 |
 | ☐ | `l2-8` | A: a couple looking at a phone · B: a boy eating at a table · C: a boy with a school backpack. | C correct (去学校, off to school). | C 爸，我去学校了，再见。 |
 | ☐ | `l2-9` | A: an alarm clock · B: a mug · C: a pile of coloured pencils. | B correct (杯子, cup). | B 这个杯子十块钱。 |
