@@ -39,7 +39,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | H11223 | text PDF (clean cut-outs) | 0 / 17 |
 | H11224 | scan (grainy cut-outs) | 17 / 17 |
 | H11225 | scan (grainy cut-outs) | 17 / 17 |
-| H11227 | scan (grainy cut-outs) | 3 / 17 |
+| H11227 | scan (grainy cut-outs) | 4 / 17 |
 | H11329 | text PDF (clean cut-outs) | 0 / 17 |
 | H11330 | text PDF (clean cut-outs) | 0 / 17 |
 | H11331 | text PDF (clean cut-outs) | 0 / 17 |
@@ -338,7 +338,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | ☑ | `l1-1` | A woman holding a pile of folded towels. | ✕ for 做菜 (cook): no food or kitchen. | ✕ 做菜 |
 | ☑ | `l1-2` | A father hugging his young son. | ✕ for 爸爸和女儿 (dad and daughter): the child is clearly a boy. | ✕ 爸爸和女儿 |
 | ☑ | `l1-3` | A smiling woman in glasses holding a cup. | ✓ for 我的杯子 (my cup). | ✓ 我的杯子 |
-| ☐ | `l1-4` | Hands holding a clock that shows about 12:25. | ✕ for 六点零五分 (6:05): the clock must not show 6:05. | ✕ 六点零五分 |
+| ☑ | `l1-4` | Hands holding a clock that shows about 12:25. | ✕ for 六点零五分 (6:05): the clock must not show 6:05. | ✕ 六点零五分 |
 | ☐ | `l1-5` | Hands on a car steering wheel. | ✓ for 在开车 (driving). | ✓ 在开车 |
 | ☐ | `l2-6` | A: a delivery man holding a paper · B: a woman holding out a banana · C: a hand holding a cup of tea. | C correct (请喝茶, please have tea). | C 老师，请喝茶。 |
 | ☐ | `l2-7` | A: a bird perched on a finger · B: a man riding a bicycle · C: a couple sitting with a laptop. | C correct (这个电脑, this computer). | C 这个电脑怎么样？ |
