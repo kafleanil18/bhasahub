@@ -38,7 +38,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | H11222 | text PDF (clean cut-outs) | 0 / 17 |
 | H11223 | text PDF (clean cut-outs) | 0 / 17 |
 | H11224 | scan (grainy cut-outs) | 17 / 17 |
-| H11225 | scan (grainy cut-outs) | 13 / 17 |
+| H11225 | scan (grainy cut-outs) | 14 / 17 |
 | H11227 | scan (grainy cut-outs) | 0 / 17 |
 | H11329 | text PDF (clean cut-outs) | 0 / 17 |
 | H11330 | text PDF (clean cut-outs) | 0 / 17 |
@@ -326,7 +326,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | ☑ | `l3-pictures` | A: a woman doctor with a stethoscope · B: a woman under an umbrella waving down a taxi · C: a man and a woman in suits shaking hands (example) · D: a man on the phone · E: a woman holding an open book · F: a couple standing beside a car. | Answers 11 B, 12 E, 13 D, 14 A, 15 F. | 11 B, 12 E, 13 D, 14 A, 15 F (C is the example) |
 | ☑ | `r1-21` | A girl wearing a headset. | ✕ for 读 (read): no book. | ✕ 读 |
 | ☑ | `r1-22` | A desk telephone. | ✓ for 电话 (telephone). | ✓ 电话 |
-| ☐ | `r1-23` | A bunch of bananas. | ✕ for 茶 (tea). | ✕ 茶 |
+| ☑ | `r1-23` | A bunch of bananas. | ✕ for 茶 (tea). | ✕ 茶 |
 | ☐ | `r1-24` | Three young people standing together. | ✓ for 三 (three): exactly three people. | ✓ 三 |
 | ☐ | `r1-25` | A girl pointing into the distance beside a man with a backpack. | ✓ for 那儿 (over there). | ✓ 那儿 |
 | ☐ | `r2-pictures` | A: a businessman checking his watch · B: a bowl of rice · C: hands holding a wrapped present · D: a girl straining to hear · E: a young woman reading a book (example) · F: a boy holding a TV remote. | Answers 26 F, 27 C, 28 B, 29 D, 30 A. | 26 F, 27 C, 28 B, 29 D, 30 A (E is the example) |
