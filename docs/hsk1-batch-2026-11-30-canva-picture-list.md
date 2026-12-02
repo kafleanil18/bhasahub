@@ -38,7 +38,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | H11222 | text PDF (clean cut-outs) | 0 / 17 |
 | H11223 | text PDF (clean cut-outs) | 0 / 17 |
 | H11224 | scan (grainy cut-outs) | 17 / 17 |
-| H11225 | scan (grainy cut-outs) | 10 / 17 |
+| H11225 | scan (grainy cut-outs) | 11 / 17 |
 | H11227 | scan (grainy cut-outs) | 0 / 17 |
 | H11329 | text PDF (clean cut-outs) | 0 / 17 |
 | H11330 | text PDF (clean cut-outs) | 0 / 17 |
@@ -324,7 +324,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | ☑ | `l2-9` | A: an alarm clock · B: a mug · C: a pile of coloured pencils. | B correct (杯子, cup). | B 这个杯子十块钱。 |
 | ☑ | `l2-10` | A: a couple taking a selfie · B: two girls whispering · C: a couple in the kitchen with vegetables. | C correct (做什么菜, what to cook). | C 我们中午做什么菜？ |
 | ☐ | `l3-pictures` | A: a woman doctor with a stethoscope · B: a woman under an umbrella waving down a taxi · C: a man and a woman in suits shaking hands (example) · D: a man on the phone · E: a woman holding an open book · F: a couple standing beside a car. | Answers 11 B, 12 E, 13 D, 14 A, 15 F. | 11 B, 12 E, 13 D, 14 A, 15 F (C is the example) |
-| ☐ | `r1-21` | A girl wearing a headset. | ✕ for 读 (read): no book. | ✕ 读 |
+| ☑ | `r1-21` | A girl wearing a headset. | ✕ for 读 (read): no book. | ✕ 读 |
 | ☐ | `r1-22` | A desk telephone. | ✓ for 电话 (telephone). | ✓ 电话 |
 | ☐ | `r1-23` | A bunch of bananas. | ✕ for 茶 (tea). | ✕ 茶 |
 | ☐ | `r1-24` | Three young people standing together. | ✓ for 三 (three): exactly three people. | ✓ 三 |
