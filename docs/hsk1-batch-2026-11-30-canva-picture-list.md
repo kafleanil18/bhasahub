@@ -38,7 +38,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | H11222 | text PDF (clean cut-outs) | 0 / 17 |
 | H11223 | text PDF (clean cut-outs) | 0 / 17 |
 | H11224 | scan (grainy cut-outs) | 17 / 17 |
-| H11225 | scan (grainy cut-outs) | 0 / 17 |
+| H11225 | scan (grainy cut-outs) | 1 / 17 |
 | H11227 | scan (grainy cut-outs) | 0 / 17 |
 | H11329 | text PDF (clean cut-outs) | 0 / 17 |
 | H11330 | text PDF (clean cut-outs) | 0 / 17 |
@@ -313,7 +313,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 
 | Done | Picture | What the cut-out shows | Must get right | Answer |
 |---|---|---|---|---|
-| ☐ | `l1-1` | A girl eating a slice of watermelon. | ✕ for 吃苹果 (eat an apple): watermelon, no apple. | ✕ 吃苹果 |
+| ☑ | `l1-1` | A girl eating a slice of watermelon. | ✕ for 吃苹果 (eat an apple): watermelon, no apple. | ✕ 吃苹果 |
 | ☐ | `l1-2` | A young man in a jacket. | ✕ for 九岁 (nine years old): clearly an adult. | ✕ 九岁 |
 | ☐ | `l1-3` | A single office chair. | ✕ for 很多桌子 (many tables). | ✕ 很多桌子 |
 | ☐ | `l1-4` | A small fluffy dog. | ✓ for 我的狗 (my dog). | ✓ 我的狗 |
