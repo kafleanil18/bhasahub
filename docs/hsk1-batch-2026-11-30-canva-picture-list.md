@@ -37,7 +37,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | H11220 | text PDF (clean cut-outs) | 0 / 17 |
 | H11222 | text PDF (clean cut-outs) | 0 / 17 |
 | H11223 | text PDF (clean cut-outs) | 0 / 17 |
-| H11224 | scan (grainy cut-outs) | 16 / 17 |
+| H11224 | scan (grainy cut-outs) | 17 / 17 |
 | H11225 | scan (grainy cut-outs) | 0 / 17 |
 | H11227 | scan (grainy cut-outs) | 0 / 17 |
 | H11329 | text PDF (clean cut-outs) | 0 / 17 |
@@ -307,7 +307,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | ☑ | `r1-23` | A woman sitting on an office chair. | ✓ for 坐 (sit). | ✓ 坐 |
 | ☑ | `r1-24` | Two eggs. | ✕ for 电脑 (computer). | ✕ 电脑 |
 | ☑ | `r1-25` | A man giving a thumbs-up. | ✓ for 好 (good). | ✓ 好 |
-| ☐ | `r2-pictures` | A: a woman looking out of a car window · B: a woman looking into her purse · C: fruit piled on a table · D: someone holding a box of puppies · E: a young woman reading a book (example) · F: a woman signing papers at a desk with a man. | Answers 26 F, 27 A, 28 D, 29 C, 30 B. | 26 F, 27 A, 28 D, 29 C, 30 B (E is the example) |
+| ☑ | `r2-pictures` | A: a woman looking out of a car window · B: a woman looking into her purse · C: fruit piled on a table · D: someone holding a box of puppies · E: a young woman reading a book (example) · F: a woman signing papers at a desk with a man. | Answers 26 F, 27 A, 28 D, 29 C, 30 B. | 26 F, 27 A, 28 D, 29 C, 30 B (E is the example) |
 
 ## H11225 (scanned booklet)
 
