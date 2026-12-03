@@ -39,7 +39,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | H11223 | text PDF (clean cut-outs) | 0 / 17 |
 | H11224 | scan (grainy cut-outs) | 17 / 17 |
 | H11225 | scan (grainy cut-outs) | 17 / 17 |
-| H11227 | scan (grainy cut-outs) | 9 / 17 |
+| H11227 | scan (grainy cut-outs) | 10 / 17 |
 | H11329 | text PDF (clean cut-outs) | 0 / 17 |
 | H11330 | text PDF (clean cut-outs) | 0 / 17 |
 | H11331 | text PDF (clean cut-outs) | 0 / 17 |
@@ -344,7 +344,7 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | ☑ | `l2-7` | A: a bird perched on a finger · B: a man riding a bicycle · C: a couple sitting with a laptop. | C correct (这个电脑, this computer). | C 这个电脑怎么样？ |
 | ☑ | `l2-8` | A: two boys laughing · B: a mother reading with her child · C: two girls hugging. | B correct (哪个字不会读, which character can’t you read). | B 哪个字不会读？这个？ |
 | ☑ | `l2-9` | A: a basket of eggs · B: a girl at a table with one apple · C: a glass of milk on a checked cloth. | B correct (桌子上有一个苹果, an apple on the table). | B 桌子上有一个苹果。 |
-| ☐ | `l2-10` | A: a group of friends cheering in front of a TV · B: a boy jumping with a basketball · C: a teacher with students in a classroom. | A correct (在家看电视, watching TV at home). | A 他和同学在家看电视。 |
+| ☑ | `l2-10` | A: a group of friends cheering in front of a TV · B: a boy jumping with a basketball · C: a teacher with students in a classroom. | A correct (在家看电视, watching TV at home). | A 他和同学在家看电视。 |
 | ☐ | `l3-pictures` | A: a basket of fruit · B: a pot of rice with a spoon · C: a man and a woman in suits shaking hands (example) · D: a woman holding up a dress · E: two people carrying a big box · F: a young man on the phone. | Answers 11 F, 12 A, 13 B, 14 D, 15 E. | 11 F, 12 A, 13 B, 14 D, 15 E (C is the example) |
 | ☐ | `r1-21` | A slice of bread. | ✕ for 水 (water). | ✕ 水 |
 | ☐ | `r1-22` | A woman wrapped up in a knitted scarf and mittens. | ✕ for 热 (hot): must look cold. | ✕ 热 |
