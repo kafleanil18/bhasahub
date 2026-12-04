@@ -6,13 +6,13 @@
 .brand-art[data-tone="dark"] .brand-art-dark,
 :root.dark .brand-art[data-tone="auto"] .brand-art-dark { display: block; }
 .site-header .brand-logo { padding-block: 0; }
-.site-header .brand-logo .brand-art { width: 180px; }
-.home-footer .logo .brand-art { width: 250px; }
-.signin-page .login-brand .brand-art { width: 220px; }
-.login-welcome-content > .brand-art { width: min(320px, 100%); margin-bottom: 20px; }
-.admin-sidebar-head .brand-art { width: 175px; margin-bottom: 12px; }
+.site-header .brand-logo .brand-art { width: 210px; }
+.home-footer .logo .brand-art { width: 285px; }
+.signin-page .login-brand .brand-art { width: 255px; }
+.login-welcome-content > .brand-art { width: min(365px, 100%); margin-bottom: 20px; }
+.admin-sidebar-head .brand-art { width: 200px; margin-bottom: 12px; }
 @media (max-width: 600px) {
-  .site-header .brand-logo .brand-art { width: 150px; }
-  .signin-page .login-brand .brand-art { width: 180px; }
-  .home-footer .logo .brand-art { width: 220px; }
+  .site-header .brand-logo .brand-art { width: 172px; }
+  .signin-page .login-brand .brand-art { width: 205px; }
+  .home-footer .logo .brand-art { width: 250px; }
 }
