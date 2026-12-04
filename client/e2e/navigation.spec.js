@@ -43,7 +43,7 @@ test('public navigation supports Back, Forward, and refresh', async ({ page }) =
   await expect(page.getByRole('heading', { name: /Mandarin Pinyin Chart/ })).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole('heading', { name: /A Complete Mandarin/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /From your first tone/ })).toBeVisible();
   await page.goForward();
   await expect(page).toHaveURL(/\/practice\/pinyin$/);
 });
@@ -155,7 +155,7 @@ test('logging out prevents browser Back from reopening protected pages', async (
   await page.goto('/progress');
   await expect(page).toHaveURL(/\/sign-in\?next=/);
   await page.goBack();
-  await expect(page.getByRole('heading', { name: /A Complete Mandarin/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /From your first tone/ })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
 });
