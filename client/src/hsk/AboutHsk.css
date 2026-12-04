@@ -35,9 +35,9 @@
 }
 
 #root .hsk-page h1, #root .hsk-page h2 {
-  font-family: 'Fraunces', Georgia, serif !important;
+  font-family: 'Newsreader', Georgia, serif !important;
   font-weight: 550;
-  letter-spacing: -.035em;
+  letter-spacing: -.02em;
   line-height: 1.13;
 }
 
