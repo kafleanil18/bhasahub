@@ -24,6 +24,11 @@ export default function HomeHero({ onContinueLearning, onPinyinPractice, user, h
           {/* The header links to the HSK courses and practice studio sections, so the hero doesn't repeat them. */}
           <div className="home-hero-actions">{!teaching && <button className="home-hero-primary" onClick={startLearning}>{user ? hasStartedCourse ? 'Continue learning' : 'Start learning' : 'Pinyin practice'}</button>}{user && <a className="home-hero-secondary" href="#practice-studio">Choose a practice</a>}</div>
           <p className="home-hero-note">{teaching ? 'Your courses. Your classroom. Your teaching studio.' : user ? 'Your courses. Your pace. Your next conversation.' : 'No account needed for pinyin practice.'}</p>
+          {!user && <ul className="home-hero-trust">
+            <li>Native audio on every word</li>
+            <li>HSK-aligned path, 1 to 4</li>
+            <li>Full timed mock tests</li>
+          </ul>}
         </div>
         <div className="home-hero-artwork">
           <div className="home-hero-landscape"><img src="/images/chinese-ink-landscape.jpg" width="1200" height="800" alt="" aria-hidden="true" decoding="async" fetchPriority="high"/></div>
