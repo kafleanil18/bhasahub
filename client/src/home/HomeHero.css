@@ -32,15 +32,24 @@
 .home-hero.is-logged-out .home-hero-primary { box-sizing: border-box; min-height: 56px; padding: 10px 32px; justify-content: center; text-align: center; font-size: 14px; line-height: 1.4; }
 .home-hero.is-logged-out .home-hero-primary:hover { filter: brightness(.94); }
 
-/* Practice studio: plain cards on one neutral surface; red is kept for the mock tests and hover. */
-.home-page .home-practice-directory { position: relative; z-index: 1; padding-block: 40px 48px; scroll-margin-top: 96px; background: var(--paper); border-radius: 24px 24px 0 0; box-shadow: 0 -16px 40px rgba(42, 35, 32, .12); }
+/* Practice studio: each tool gets its own two-tone glass gradient mixed from the
+   brand palette (seal red, gold, jade) plus two added accents (teal, violet), so the
+   grid reads as a set of distinct, vibrant tools instead of one flat neutral surface. */
+.home-page .home-practice-directory { position: relative; z-index: 1; padding-block: 40px 48px; scroll-margin-top: 96px; background: var(--paper); border-radius: 24px 24px 0 0; box-shadow: 0 -16px 40px rgba(42, 35, 32, .12); --studio-teal: #2b8084; --studio-violet: #7d4f93; }
 #root .home-page .home-practice-directory .hero-practice-tools { padding: 0; border: 0; background: none; box-shadow: none; }
 .home-page .home-practice-directory .hero-practice-heading { margin-bottom: 20px; }
 .home-page .home-practice-directory .hero-practice-tools h2 { max-width: none; font-size: clamp(28px, 3vw, 36px); }
 .home-page .home-practice-directory .hero-practice-intro { max-width: none; margin-bottom: 24px; font-size: 15px; line-height: 1.7; }
 .home-page .home-practice-directory .hero-practice-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.home-page .home-practice-directory .hero-practice-link { --studio-surface: var(--accent-red); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-height: 236px; padding: 24px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: none; animation: none; transition: transform .2s ease, border-color .2s ease, opacity .6s ease; }
-.home-page .home-practice-directory .hero-practice-link:is(:hover, :focus-visible) { border-color: var(--studio-surface); transform: translateY(-2px); box-shadow: none; }
+.home-page .home-practice-directory .hero-practice-link { --studio-surface: var(--accent-red); --studio-surface-2: var(--gold); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-height: 236px; padding: 24px 20px; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(135deg, color-mix(in srgb, var(--studio-surface) 9%, var(--card)), color-mix(in srgb, var(--studio-surface-2) 13%, var(--card))); color: var(--ink); box-shadow: none; animation: none; transition: transform .2s ease, border-color .2s ease, background .3s ease, opacity .6s ease; }
+.home-page .home-practice-directory .hero-practice-trace { --studio-surface: var(--gold); --studio-surface-2: var(--accent-red); }
+.home-page .home-practice-directory .hero-practice-listening { --studio-surface: var(--jade); --studio-surface-2: var(--studio-teal); }
+.home-page .home-practice-directory .hero-practice-sentences { --studio-surface: var(--jade); --studio-surface-2: var(--gold); }
+.home-page .home-practice-directory .hero-practice-measures { --studio-surface: var(--studio-teal); --studio-surface-2: var(--studio-violet); }
+.home-page .home-practice-directory .hero-practice-numbers { --studio-surface: var(--gold); --studio-surface-2: var(--studio-violet); }
+.home-page .home-practice-directory .hero-practice-dictation { --studio-surface: var(--accent-red); --studio-surface-2: var(--studio-teal); }
+.home-page .home-practice-directory .hero-practice-conversation { --studio-surface: var(--jade); --studio-surface-2: var(--studio-violet); }
+.home-page .home-practice-directory .hero-practice-link:is(:hover, :focus-visible) { border-color: var(--studio-surface); transform: translateY(-2px); background: linear-gradient(135deg, color-mix(in srgb, var(--studio-surface) 20%, var(--card)), color-mix(in srgb, var(--studio-surface-2) 26%, var(--card))); }
 .home-page .home-practice-directory .hero-practice-link:focus-visible { outline: 3px solid var(--seal); outline-offset: 3px; }
 .home-page .home-practice-directory .hero-practice-glyph { width: 72px; height: 76px; margin: 0; flex-shrink: 0; border: 0; border-radius: 8px; background: #ffffff25; color: var(--ink); font-size: 48px; }
 .home-page .home-practice-directory .hero-practice-glyph svg { width: 54px; height: 54px; }
@@ -113,12 +122,12 @@
 /* Practice cards: a red-tinted icon tile, the tool's Chinese character as a faint watermark,
    and on hover the tile fills red and flips to that character. */
 .home-page .home-practice-directory .hero-practice-link:not(.hero-practice-tests) { position: relative; overflow: hidden; isolation: isolate; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, opacity .6s ease; }
-.home-page .home-practice-directory .hero-practice-link:not(.hero-practice-tests)::after { content: attr(data-char); position: absolute; right: -6px; bottom: -22px; z-index: -1; display: block; color: var(--accent-red-text); font: 400 128px/1 'Noto Serif SC', serif; opacity: .06; pointer-events: none; transition: opacity .25s ease, transform .35s ease; }
-.home-page .home-practice-directory .hero-practice-link:not(.hero-practice-tests):is(:hover, :focus-visible) { box-shadow: 0 14px 32px color-mix(in srgb, var(--accent-red) 12%, transparent); }
-.home-page .home-practice-directory .hero-practice-link:not(.hero-practice-tests):is(:hover, :focus-visible)::after { opacity: .11; transform: translateY(-4px); }
-.home-page .home-practice-directory .hero-practice-link:not(.hero-practice-tests) .hero-practice-glyph { width: 60px; height: 60px; border-radius: 14px; background: color-mix(in srgb, var(--accent-red-text) 9%, var(--card)); color: var(--accent-red-text); font-size: 30px; transition: background .25s ease, color .25s ease; }
+.home-page .home-practice-directory .hero-practice-link:not(.hero-practice-tests)::after { content: attr(data-char); position: absolute; right: -6px; bottom: -22px; z-index: -1; display: block; color: var(--studio-surface); font: 400 128px/1 'Noto Serif SC', serif; opacity: .08; pointer-events: none; transition: opacity .25s ease, transform .35s ease; }
+.home-page .home-practice-directory .hero-practice-link:not(.hero-practice-tests):is(:hover, :focus-visible) { box-shadow: 0 14px 32px color-mix(in srgb, var(--studio-surface) 30%, transparent); }
+.home-page .home-practice-directory .hero-practice-link:not(.hero-practice-tests):is(:hover, :focus-visible)::after { opacity: .14; transform: translateY(-4px); }
+.home-page .home-practice-directory .hero-practice-link:not(.hero-practice-tests) .hero-practice-glyph { width: 60px; height: 60px; border-radius: 14px; background: color-mix(in srgb, var(--studio-surface) 14%, var(--card)); color: var(--studio-surface); font-size: 30px; transition: background .25s ease, color .25s ease; }
 .home-page .home-practice-directory .hero-practice-link:not(.hero-practice-tests) .hero-practice-glyph svg { width: 30px; height: 30px; }
-.home-page .home-practice-directory .hero-practice-link:not(.hero-practice-tests):is(:hover, :focus-visible) .hero-practice-glyph { background: var(--accent-red); color: #fff; }
+.home-page .home-practice-directory .hero-practice-link:not(.hero-practice-tests):is(:hover, :focus-visible) .hero-practice-glyph { background: var(--studio-surface); color: #fff; }
 .home-page .home-practice-directory .hero-practice-link.is-locked:not(.hero-practice-tests) .hero-practice-arrow { color: var(--mist); }
 @media (prefers-reduced-motion: reduce) { .home-page .home-practice-directory .hero-practice-link::after { transition: none; } }
 

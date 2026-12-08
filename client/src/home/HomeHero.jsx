@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import PracticeStudio from './PracticeStudio';
+import TonePairsPreview from './TonePairsPreview';
 import CharacterRain from './CharacterRain';
 import './HomeHero.css';
 
@@ -54,5 +55,6 @@ export default function HomeHero({ onContinueLearning, onPinyinPractice, user, h
     </section>
     <div className="home-hero-spacer" style={heroHeight ? { height: heroHeight } : undefined} />
     <div id="practice-studio" className="container home-practice-directory"><PracticeStudio user={user} onOpenPractice={onOpenPractice}/></div>
+    <TonePairsPreview user={user} />
   </>;
 }

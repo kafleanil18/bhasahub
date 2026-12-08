@@ -2,7 +2,12 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { mediaUrl } from '../utils/mediaUrl';
 import { apiFetch } from '../lib/apiClient';
 import { toneRuleNote } from './tonePairs';
-import { PlayButton } from './ToneVisuals';
+import { PlayButton, ToneContour } from './ToneVisuals';
+// Shared with TonePractice: the --tone-1..4 colors, .tone-contour / .tone-play styling, and the
+// .sentence-* text classes used in the header and word list all live here, not in this file's own
+// CSS — needed even when this component is embedded outside the tone practice page (e.g. the home page).
+import './SentencePractice.css';
+import './TonePractice.css';
 import './TonePairsExplore.css';
 
 const ROWS = [1, 2, 3, 4];
@@ -75,9 +80,18 @@ function WordCard({ pair, speaker }) {
   </li>;
 }
 
-export default function TonePairsExplore({ onBack, speaker }) {
+export default function TonePairsExplore({ onBack, speaker, title = 'Tone pairs', intro = 'Two-syllable tone combos — tap a cell to explore words.' }) {
   const { pairs, error, loading } = useExplorePairs();
   const [selected, setSelected] = useState(null);
+  const rootRef = useRef(null);
+
+  // Clicking anywhere outside the chart (but not the word list it opens) collapses it.
+  useEffect(() => {
+    if (!selected) return undefined;
+    const handlePointerDown = event => { if (!rootRef.current?.contains(event.target)) setSelected(null); };
+    document.addEventListener('mousedown', handlePointerDown);
+    return () => document.removeEventListener('mousedown', handlePointerDown);
+  }, [selected]);
 
   const byCell = useMemo(() => {
     const map = new Map();
@@ -91,12 +105,12 @@ export default function TonePairsExplore({ onBack, speaker }) {
 
   const selectedWords = selected ? (byCell.get(cellKey(selected.row, selected.col)) || []) : [];
 
-  return <section className="tone-pairs-explore" aria-labelledby="tone-pairs-explore-title">
-    <div className="tone-pairs-explore-header">
-      <button type="button" className="sentence-secondary" onClick={onBack}>← Back to tone practice</button>
-      <h2 id="tone-pairs-explore-title">Tone pairs</h2>
-      <p className="sentence-muted">Two-syllable tone combos — tap a cell to explore words.</p>
-    </div>
+  return <section ref={rootRef} className="tone-pairs-explore" aria-labelledby={title ? 'tone-pairs-explore-title' : undefined}>
+    {(onBack || title || intro) && <div className="tone-pairs-explore-header">
+      {onBack && <button type="button" className="sentence-secondary" onClick={onBack}>← Back to tone practice</button>}
+      {title && <h2 id="tone-pairs-explore-title">{title}</h2>}
+      {intro && <p className="sentence-muted">{intro}</p>}
+    </div>}
 
     {loading && <p className="sentence-muted">Loading tone pairs…</p>}
     {error && <p className="tone-alert" role="alert">{error}</p>}
@@ -105,9 +119,15 @@ export default function TonePairsExplore({ onBack, speaker }) {
       <div className="tone-pairs-grid-scroll">
         <div className="tone-pairs-grid" role="grid" aria-label="Tone pair combinations">
           <div className="tone-pairs-grid-corner" role="presentation" />
-          {COLS.map(col => <div key={`head-${col}`} className="tone-pairs-grid-head" data-tone={col === 'neutral' ? undefined : col}>{TONE_LABEL[col]}</div>)}
+          {COLS.map(col => <div key={`head-${col}`} className="tone-pairs-grid-head" data-tone={col === 'neutral' ? undefined : col}>
+            <ToneContour tone={col === 'neutral' ? undefined : col} size={30} />
+            <span>{TONE_LABEL[col]}</span>
+          </div>)}
           {ROWS.map(row => <Fragment key={`row-${row}`}>
-            <div className="tone-pairs-grid-head tone-pairs-grid-rowhead" data-tone={row}>{TONE_LABEL[row]}</div>
+            <div className="tone-pairs-grid-head tone-pairs-grid-rowhead" data-tone={row}>
+              <ToneContour tone={row} size={30} />
+              <span>{TONE_LABEL[row]}</span>
+            </div>
             {COLS.map(col => {
               const words = byCell.get(cellKey(row, col)) || [];
               const sandhi = words.some(pair => pair.tones.some((tone, index) => tone !== pair.writtenTones[index]));
@@ -117,6 +137,7 @@ export default function TonePairsExplore({ onBack, speaker }) {
                 type="button"
                 role="gridcell"
                 className={`tone-pair-cell${isSelected ? ' is-selected' : ''}${!words.length ? ' is-empty' : ''}`}
+                style={{ '--cell-row': `var(--tone-${row})`, '--cell-col': col === 'neutral' ? 'var(--mist)' : `var(--tone-${col})` }}
                 aria-pressed={isSelected}
                 aria-label={`${TONE_LABEL[row]} plus ${TONE_LABEL[col]}, ${words.length} ${words.length === 1 ? 'word' : 'words'}`}
                 onClick={() => setSelected(isSelected ? null : { row, col })}
