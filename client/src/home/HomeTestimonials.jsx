@@ -1,11 +1,13 @@
 import { mediaUrl } from '../utils/mediaUrl';
+import useScrollReveal from '../hooks/useScrollReveal';
 
 // At most three reviews, side by side. With none yet, only signed-in learners see the section, to write the first one.
 export default function HomeTestimonials({ loaded = true, setShowTestimonial, testimonials, user }) {
   if (loaded && !testimonials.length && !user) return null;
 
+  const revealRef = useScrollReveal();
   return (
-    <section className="worlds">
+    <section ref={revealRef} className="worlds reveal">
             <div className="container">
               <div className="section-header-center">
                 <p className="home-section-kicker">Student reviews</p>
