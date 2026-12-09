@@ -1,6 +1,25 @@
 /* Same stacking treatment as .home-practice-directory: the hero above is position:fixed, so this
    section needs its own positioned, opaque layer or the hero paints over it regardless of scroll. */
-.tone-pairs-preview { position: relative; z-index: 1; padding-block: 48px 56px; background: var(--paper); }
+.tone-pairs-preview { position: relative; z-index: 1; overflow: hidden; padding-block: 48px 56px; background: var(--paper); }
+
+/* A slow wash of all four tone colors drifts behind the section, instead of flat white — low
+   opacity so the card and text stay fully readable on top of it. */
+.tone-pairs-preview::before {
+  content: ''; position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+  background: linear-gradient(115deg,
+    color-mix(in srgb, var(--tone-1) 9%, transparent),
+    color-mix(in srgb, var(--tone-2) 9%, transparent) 30%,
+    color-mix(in srgb, var(--tone-3) 9%, transparent) 55%,
+    color-mix(in srgb, var(--tone-4) 9%, transparent) 75%,
+    color-mix(in srgb, var(--tone-1) 9%, transparent));
+  background-size: 400% 400%;
+  animation: tone-wash 22s ease-in-out infinite;
+}
+@keyframes tone-wash {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { .tone-pairs-preview::before { animation: none; } }
 
 /* Collapsed state reads as an inviting card (not plain centered text), so it's obviously tappable
    and hints at the colorful chart inside even before it opens. */
