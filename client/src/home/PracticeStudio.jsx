@@ -4,6 +4,7 @@ import PracticeToolIcon from './PracticeToolIcon';
 import { practiceTools } from './practiceTools';
 import { useShowsFreeMockTest } from '../tests/useShowsFreeMockTest';
 import { useFreePaper } from '../tests/useFreePaper';
+import useScrollReveal from '../hooks/useScrollReveal';
 
 function LockIcon() {
   return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>;
@@ -23,8 +24,9 @@ export default function PracticeStudio({ user, onOpenPractice }) {
   // Guests are asked to sign in on the way and land on the free paper afterwards.
   const freePaper = useFreePaper();
   const open = id => id === 'tests' ? navigate(freePaper.path) : onOpenPractice(id);
+  const revealRef = useScrollReveal();
   return (
-<section className="hero-practice-tools" aria-label="Practice studio">
+<section ref={revealRef} className="hero-practice-tools reveal" aria-label="Practice studio">
   <div className="hero-practice-heading"><h2 className="hero-practice-title">Your practice studio</h2></div>
   <div className="hero-practice-list">
     {tools.map(([id, title, description]) => {

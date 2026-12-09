@@ -37,8 +37,8 @@ self.addEventListener('push', event => {
   try { data = event.data ? event.data.json() : {} } catch { data = { body: event.data?.text() } }
   event.waitUntil(self.registration.showNotification(data.title || 'Time for Chinese practice', {
     body: data.body || 'A few minutes of practice keeps your Chinese growing.',
-    icon: '/pwa/icon-192.png?v=xiao-logo-2',
-    badge: '/pwa/icon-192.png?v=xiao-logo-2',
+    icon: '/pwa/icon-192.png?v=xiao-logo-3',
+    badge: '/pwa/icon-192.png?v=xiao-logo-3',
     tag: data.tag || 'daily-practice',
     renotify: false,
     data: { url: typeof data.url === 'string' && data.url.startsWith('/') && !data.url.startsWith('//') ? data.url : '/' },

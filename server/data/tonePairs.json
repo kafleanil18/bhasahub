@@ -1271,6 +1271,1837 @@
       ],
       "english": "together",
       "rule": "yi"
+    },
+    {
+      "id": "yi-sheng",
+      "hanzi": "医生",
+      "syllables": [
+        "yi",
+        "sheng"
+      ],
+      "pinyin": "yī shēng",
+      "tones": [
+        1,
+        1
+      ],
+      "writtenTones": [
+        1,
+        1
+      ],
+      "english": "doctor",
+      "rule": null
+    },
+    {
+      "id": "gong-zi",
+      "hanzi": "工资",
+      "syllables": [
+        "gong",
+        "zi"
+      ],
+      "pinyin": "gōng zī",
+      "tones": [
+        1,
+        1
+      ],
+      "writtenTones": [
+        1,
+        1
+      ],
+      "english": "wage; salary",
+      "rule": null
+    },
+    {
+      "id": "gong-si",
+      "hanzi": "公司",
+      "syllables": [
+        "gong",
+        "si"
+      ],
+      "pinyin": "gōng sī",
+      "tones": [
+        1,
+        1
+      ],
+      "writtenTones": [
+        1,
+        1
+      ],
+      "english": "company",
+      "rule": null
+    },
+    {
+      "id": "chun-tian",
+      "hanzi": "春天",
+      "syllables": [
+        "chun",
+        "tian"
+      ],
+      "pinyin": "chūn tiān",
+      "tones": [
+        1,
+        1
+      ],
+      "writtenTones": [
+        1,
+        1
+      ],
+      "english": "spring (season)",
+      "rule": null
+    },
+    {
+      "id": "zhong-wen",
+      "hanzi": "中文",
+      "syllables": [
+        "zhong",
+        "wen"
+      ],
+      "pinyin": "zhōng wén",
+      "tones": [
+        1,
+        2
+      ],
+      "writtenTones": [
+        1,
+        2
+      ],
+      "english": "Chinese (language)",
+      "rule": null
+    },
+    {
+      "id": "gong-yuan",
+      "hanzi": "公园",
+      "syllables": [
+        "gong",
+        "yuan"
+      ],
+      "pinyin": "gōng yuán",
+      "tones": [
+        1,
+        2
+      ],
+      "writtenTones": [
+        1,
+        2
+      ],
+      "english": "park",
+      "rule": null
+    },
+    {
+      "id": "gong-ren",
+      "hanzi": "工人",
+      "syllables": [
+        "gong",
+        "ren"
+      ],
+      "pinyin": "gōng rén",
+      "tones": [
+        1,
+        2
+      ],
+      "writtenTones": [
+        1,
+        2
+      ],
+      "english": "worker",
+      "rule": null
+    },
+    {
+      "id": "kai-men",
+      "hanzi": "开门",
+      "syllables": [
+        "kai",
+        "men"
+      ],
+      "pinyin": "kāi mén",
+      "tones": [
+        1,
+        2
+      ],
+      "writtenTones": [
+        1,
+        2
+      ],
+      "english": "to open the door",
+      "rule": null
+    },
+    {
+      "id": "gong-li",
+      "hanzi": "公里",
+      "syllables": [
+        "gong",
+        "li"
+      ],
+      "pinyin": "gōng lǐ",
+      "tones": [
+        1,
+        3
+      ],
+      "writtenTones": [
+        1,
+        3
+      ],
+      "english": "kilometer",
+      "rule": null
+    },
+    {
+      "id": "gong-chang",
+      "hanzi": "工厂",
+      "syllables": [
+        "gong",
+        "chang"
+      ],
+      "pinyin": "gōng chǎng",
+      "tones": [
+        1,
+        3
+      ],
+      "writtenTones": [
+        1,
+        3
+      ],
+      "english": "factory",
+      "rule": null
+    },
+    {
+      "id": "fa-zhan",
+      "hanzi": "发展",
+      "syllables": [
+        "fa",
+        "zhan"
+      ],
+      "pinyin": "fā zhǎn",
+      "tones": [
+        1,
+        3
+      ],
+      "writtenTones": [
+        1,
+        3
+      ],
+      "english": "to develop",
+      "rule": null
+    },
+    {
+      "id": "xi-wang",
+      "hanzi": "希望",
+      "syllables": [
+        "xi",
+        "wang"
+      ],
+      "pinyin": "xī wàng",
+      "tones": [
+        1,
+        4
+      ],
+      "writtenTones": [
+        1,
+        4
+      ],
+      "english": "to hope; hope",
+      "rule": null
+    },
+    {
+      "id": "yin-yue",
+      "hanzi": "音乐",
+      "syllables": [
+        "yin",
+        "yue"
+      ],
+      "pinyin": "yīn yuè",
+      "tones": [
+        1,
+        4
+      ],
+      "writtenTones": [
+        1,
+        4
+      ],
+      "english": "music",
+      "rule": null
+    },
+    {
+      "id": "zhi-dao",
+      "hanzi": "知道",
+      "syllables": [
+        "zhi",
+        "dao"
+      ],
+      "pinyin": "zhī dào",
+      "tones": [
+        1,
+        4
+      ],
+      "writtenTones": [
+        1,
+        4
+      ],
+      "english": "to know",
+      "rule": null
+    },
+    {
+      "id": "fang-jian",
+      "hanzi": "房间",
+      "syllables": [
+        "fang",
+        "jian"
+      ],
+      "pinyin": "fáng jiān",
+      "tones": [
+        2,
+        1
+      ],
+      "writtenTones": [
+        2,
+        1
+      ],
+      "english": "room",
+      "rule": null
+    },
+    {
+      "id": "guo-jia",
+      "hanzi": "国家",
+      "syllables": [
+        "guo",
+        "jia"
+      ],
+      "pinyin": "guó jiā",
+      "tones": [
+        2,
+        1
+      ],
+      "writtenTones": [
+        2,
+        1
+      ],
+      "english": "country; nation",
+      "rule": null
+    },
+    {
+      "id": "hui-jia",
+      "hanzi": "回家",
+      "syllables": [
+        "hui",
+        "jia"
+      ],
+      "pinyin": "huí jiā",
+      "tones": [
+        2,
+        1
+      ],
+      "writtenTones": [
+        2,
+        1
+      ],
+      "english": "to go home",
+      "rule": null
+    },
+    {
+      "id": "wen-zhang",
+      "hanzi": "文章",
+      "syllables": [
+        "wen",
+        "zhang"
+      ],
+      "pinyin": "wén zhāng",
+      "tones": [
+        2,
+        1
+      ],
+      "writtenTones": [
+        2,
+        1
+      ],
+      "english": "article; essay",
+      "rule": null
+    },
+    {
+      "id": "wan-cheng",
+      "hanzi": "完成",
+      "syllables": [
+        "wan",
+        "cheng"
+      ],
+      "pinyin": "wán chéng",
+      "tones": [
+        2,
+        2
+      ],
+      "writtenTones": [
+        2,
+        2
+      ],
+      "english": "to complete",
+      "rule": null
+    },
+    {
+      "id": "yuan-lai",
+      "hanzi": "原来",
+      "syllables": [
+        "yuan",
+        "lai"
+      ],
+      "pinyin": "yuán lái",
+      "tones": [
+        2,
+        2
+      ],
+      "writtenTones": [
+        2,
+        2
+      ],
+      "english": "originally; it turns out",
+      "rule": null
+    },
+    {
+      "id": "lan-qiu",
+      "hanzi": "篮球",
+      "syllables": [
+        "lan",
+        "qiu"
+      ],
+      "pinyin": "lán qiú",
+      "tones": [
+        2,
+        2
+      ],
+      "writtenTones": [
+        2,
+        2
+      ],
+      "english": "basketball",
+      "rule": null
+    },
+    {
+      "id": "pi-jiu",
+      "hanzi": "啤酒",
+      "syllables": [
+        "pi",
+        "jiu"
+      ],
+      "pinyin": "pí jiǔ",
+      "tones": [
+        2,
+        3
+      ],
+      "writtenTones": [
+        2,
+        3
+      ],
+      "english": "beer",
+      "rule": null
+    },
+    {
+      "id": "you-yong",
+      "hanzi": "游泳",
+      "syllables": [
+        "you",
+        "yong"
+      ],
+      "pinyin": "yóu yǒng",
+      "tones": [
+        2,
+        3
+      ],
+      "writtenTones": [
+        2,
+        3
+      ],
+      "english": "to swim",
+      "rule": null
+    },
+    {
+      "id": "jie-mu",
+      "hanzi": "节目",
+      "syllables": [
+        "jie",
+        "mu"
+      ],
+      "pinyin": "jié mù",
+      "tones": [
+        2,
+        4
+      ],
+      "writtenTones": [
+        2,
+        4
+      ],
+      "english": "program; show",
+      "rule": null
+    },
+    {
+      "id": "wen-hua",
+      "hanzi": "文化",
+      "syllables": [
+        "wen",
+        "hua"
+      ],
+      "pinyin": "wén huà",
+      "tones": [
+        2,
+        4
+      ],
+      "writtenTones": [
+        2,
+        4
+      ],
+      "english": "culture",
+      "rule": null
+    },
+    {
+      "id": "xiao-xin",
+      "hanzi": "小心",
+      "syllables": [
+        "xiao",
+        "xin"
+      ],
+      "pinyin": "xiǎo xīn",
+      "tones": [
+        3,
+        1
+      ],
+      "writtenTones": [
+        3,
+        1
+      ],
+      "english": "to be careful",
+      "rule": null
+    },
+    {
+      "id": "shou-ji",
+      "hanzi": "手机",
+      "syllables": [
+        "shou",
+        "ji"
+      ],
+      "pinyin": "shǒu jī",
+      "tones": [
+        3,
+        1
+      ],
+      "writtenTones": [
+        3,
+        1
+      ],
+      "english": "cellphone",
+      "rule": null
+    },
+    {
+      "id": "fen-si",
+      "hanzi": "粉丝",
+      "syllables": [
+        "fen",
+        "si"
+      ],
+      "pinyin": "fěn sī",
+      "tones": [
+        3,
+        1
+      ],
+      "writtenTones": [
+        3,
+        1
+      ],
+      "english": "fan (of a celebrity)",
+      "rule": null
+    },
+    {
+      "id": "dao-you",
+      "hanzi": "导游",
+      "syllables": [
+        "dao",
+        "you"
+      ],
+      "pinyin": "dǎo yóu",
+      "tones": [
+        3,
+        2
+      ],
+      "writtenTones": [
+        3,
+        2
+      ],
+      "english": "tour guide",
+      "rule": null
+    },
+    {
+      "id": "yu-yan",
+      "hanzi": "语言",
+      "syllables": [
+        "yu",
+        "yan"
+      ],
+      "pinyin": "yǔ yán",
+      "tones": [
+        3,
+        2
+      ],
+      "writtenTones": [
+        3,
+        2
+      ],
+      "english": "language",
+      "rule": null
+    },
+    {
+      "id": "lao-ren",
+      "hanzi": "老人",
+      "syllables": [
+        "lao",
+        "ren"
+      ],
+      "pinyin": "lǎo rén",
+      "tones": [
+        3,
+        2
+      ],
+      "writtenTones": [
+        3,
+        2
+      ],
+      "english": "elderly person",
+      "rule": null
+    },
+    {
+      "id": "mei-hao",
+      "hanzi": "美好",
+      "syllables": [
+        "mei",
+        "hao"
+      ],
+      "pinyin": "méi hǎo",
+      "tones": [
+        2,
+        3
+      ],
+      "writtenTones": [
+        3,
+        3
+      ],
+      "english": "wonderful",
+      "rule": "third",
+      "writtenPinyin": "měi hǎo"
+    },
+    {
+      "id": "you-hao",
+      "hanzi": "友好",
+      "syllables": [
+        "you",
+        "hao"
+      ],
+      "pinyin": "yóu hǎo",
+      "tones": [
+        2,
+        3
+      ],
+      "writtenTones": [
+        3,
+        3
+      ],
+      "english": "friendly",
+      "rule": "third",
+      "writtenPinyin": "yǒu hǎo"
+    },
+    {
+      "id": "xie-xin",
+      "hanzi": "写信",
+      "syllables": [
+        "xie",
+        "xin"
+      ],
+      "pinyin": "xiě xìn",
+      "tones": [
+        3,
+        4
+      ],
+      "writtenTones": [
+        3,
+        4
+      ],
+      "english": "to write a letter",
+      "rule": null
+    },
+    {
+      "id": "mei-li",
+      "hanzi": "美丽",
+      "syllables": [
+        "mei",
+        "li"
+      ],
+      "pinyin": "měi lì",
+      "tones": [
+        3,
+        4
+      ],
+      "writtenTones": [
+        3,
+        4
+      ],
+      "english": "beautiful",
+      "rule": null
+    },
+    {
+      "id": "you-yi",
+      "hanzi": "友谊",
+      "syllables": [
+        "you",
+        "yi"
+      ],
+      "pinyin": "yǒu yì",
+      "tones": [
+        3,
+        4
+      ],
+      "writtenTones": [
+        3,
+        4
+      ],
+      "english": "friendship",
+      "rule": null
+    },
+    {
+      "id": "da-jia",
+      "hanzi": "大家",
+      "syllables": [
+        "da",
+        "jia"
+      ],
+      "pinyin": "dà jiā",
+      "tones": [
+        4,
+        1
+      ],
+      "writtenTones": [
+        4,
+        1
+      ],
+      "english": "everyone",
+      "rule": null
+    },
+    {
+      "id": "da-ge",
+      "hanzi": "大哥",
+      "syllables": [
+        "da",
+        "ge"
+      ],
+      "pinyin": "dà gē",
+      "tones": [
+        4,
+        1
+      ],
+      "writtenTones": [
+        4,
+        1
+      ],
+      "english": "older brother",
+      "rule": null
+    },
+    {
+      "id": "dian-deng",
+      "hanzi": "电灯",
+      "syllables": [
+        "dian",
+        "deng"
+      ],
+      "pinyin": "diàn dēng",
+      "tones": [
+        4,
+        1
+      ],
+      "writtenTones": [
+        4,
+        1
+      ],
+      "english": "electric lamp",
+      "rule": null
+    },
+    {
+      "id": "shang-xue",
+      "hanzi": "上学",
+      "syllables": [
+        "shang",
+        "xue"
+      ],
+      "pinyin": "shàng xué",
+      "tones": [
+        4,
+        2
+      ],
+      "writtenTones": [
+        4,
+        2
+      ],
+      "english": "to go to school",
+      "rule": null
+    },
+    {
+      "id": "jiao-xue",
+      "hanzi": "教学",
+      "syllables": [
+        "jiao",
+        "xue"
+      ],
+      "pinyin": "jiào xué",
+      "tones": [
+        4,
+        2
+      ],
+      "writtenTones": [
+        4,
+        2
+      ],
+      "english": "teaching",
+      "rule": null
+    },
+    {
+      "id": "hou-lai",
+      "hanzi": "后来",
+      "syllables": [
+        "hou",
+        "lai"
+      ],
+      "pinyin": "hòu lái",
+      "tones": [
+        4,
+        2
+      ],
+      "writtenTones": [
+        4,
+        2
+      ],
+      "english": "afterwards",
+      "rule": null
+    },
+    {
+      "id": "dian-ying",
+      "hanzi": "电影",
+      "syllables": [
+        "dian",
+        "ying"
+      ],
+      "pinyin": "diàn yǐng",
+      "tones": [
+        4,
+        3
+      ],
+      "writtenTones": [
+        4,
+        3
+      ],
+      "english": "movie",
+      "rule": null
+    },
+    {
+      "id": "fan-guan",
+      "hanzi": "饭馆",
+      "syllables": [
+        "fan",
+        "guan"
+      ],
+      "pinyin": "fàn guǎn",
+      "tones": [
+        4,
+        3
+      ],
+      "writtenTones": [
+        4,
+        3
+      ],
+      "english": "restaurant",
+      "rule": null
+    },
+    {
+      "id": "tiao-wu",
+      "hanzi": "跳舞",
+      "syllables": [
+        "tiao",
+        "wu"
+      ],
+      "pinyin": "tiào wǔ",
+      "tones": [
+        4,
+        3
+      ],
+      "writtenTones": [
+        4,
+        3
+      ],
+      "english": "to dance",
+      "rule": null
+    },
+    {
+      "id": "bu-cuo",
+      "hanzi": "不错",
+      "syllables": [
+        "bu",
+        "cuo"
+      ],
+      "pinyin": "bú cuò",
+      "tones": [
+        2,
+        4
+      ],
+      "writtenTones": [
+        4,
+        4
+      ],
+      "english": "pretty good; not bad",
+      "rule": "bu",
+      "writtenPinyin": "bù cuò"
+    },
+    {
+      "id": "bu-pa",
+      "hanzi": "不怕",
+      "syllables": [
+        "bu",
+        "pa"
+      ],
+      "pinyin": "bú pà",
+      "tones": [
+        2,
+        4
+      ],
+      "writtenTones": [
+        4,
+        4
+      ],
+      "english": "not afraid",
+      "rule": "bu",
+      "writtenPinyin": "bù pà"
+    },
+    {
+      "id": "shui-jiao",
+      "hanzi": "睡觉",
+      "syllables": [
+        "shui",
+        "jiao"
+      ],
+      "pinyin": "shuì jiào",
+      "tones": [
+        4,
+        4
+      ],
+      "writtenTones": [
+        4,
+        4
+      ],
+      "english": "to sleep",
+      "rule": null
+    },
+    {
+      "hanzi": "周三",
+      "syllables": [
+        "zhou",
+        "san"
+      ],
+      "tones": [
+        1,
+        1
+      ],
+      "writtenTones": [
+        1,
+        1
+      ],
+      "english": "Wednesday",
+      "rule": null,
+      "id": "zhou-san",
+      "pinyin": "zhōu sān"
+    },
+    {
+      "hanzi": "乌龟",
+      "syllables": [
+        "wu",
+        "gui"
+      ],
+      "tones": [
+        1,
+        1
+      ],
+      "writtenTones": [
+        1,
+        1
+      ],
+      "english": "turtle",
+      "rule": null,
+      "id": "wu-gui",
+      "pinyin": "wū guī"
+    },
+    {
+      "hanzi": "书包",
+      "syllables": [
+        "shu",
+        "bao"
+      ],
+      "tones": [
+        1,
+        1
+      ],
+      "writtenTones": [
+        1,
+        1
+      ],
+      "english": "schoolbag",
+      "rule": null,
+      "id": "shu-bao",
+      "pinyin": "shū bāo"
+    },
+    {
+      "hanzi": "新鲜",
+      "syllables": [
+        "xin",
+        "xian"
+      ],
+      "tones": [
+        1,
+        1
+      ],
+      "writtenTones": [
+        1,
+        1
+      ],
+      "english": "fresh",
+      "rule": null,
+      "id": "xin-xian",
+      "pinyin": "xīn xiān"
+    },
+    {
+      "hanzi": "工程",
+      "syllables": [
+        "gong",
+        "cheng"
+      ],
+      "tones": [
+        1,
+        2
+      ],
+      "writtenTones": [
+        1,
+        2
+      ],
+      "english": "engineering",
+      "rule": null,
+      "id": "gong-cheng",
+      "pinyin": "gōng chéng"
+    },
+    {
+      "hanzi": "当然",
+      "syllables": [
+        "dang",
+        "ran"
+      ],
+      "tones": [
+        1,
+        2
+      ],
+      "writtenTones": [
+        1,
+        2
+      ],
+      "english": "of course",
+      "rule": null,
+      "id": "dang-ran",
+      "pinyin": "dāng rán"
+    },
+    {
+      "hanzi": "新闻",
+      "syllables": [
+        "xin",
+        "wen"
+      ],
+      "tones": [
+        1,
+        2
+      ],
+      "writtenTones": [
+        1,
+        2
+      ],
+      "english": "news",
+      "rule": null,
+      "id": "xin-wen",
+      "pinyin": "xīn wén"
+    },
+    {
+      "hanzi": "经理",
+      "syllables": [
+        "jing",
+        "li"
+      ],
+      "tones": [
+        1,
+        3
+      ],
+      "writtenTones": [
+        1,
+        3
+      ],
+      "english": "manager",
+      "rule": null,
+      "id": "jing-li",
+      "pinyin": "jīng lǐ"
+    },
+    {
+      "hanzi": "开口",
+      "syllables": [
+        "kai",
+        "kou"
+      ],
+      "tones": [
+        1,
+        3
+      ],
+      "writtenTones": [
+        1,
+        3
+      ],
+      "english": "to speak up",
+      "rule": null,
+      "id": "kai-kou",
+      "pinyin": "kāi kǒu"
+    },
+    {
+      "hanzi": "身体",
+      "syllables": [
+        "shen",
+        "ti"
+      ],
+      "tones": [
+        1,
+        3
+      ],
+      "writtenTones": [
+        1,
+        3
+      ],
+      "english": "body",
+      "rule": null,
+      "id": "shen-ti",
+      "pinyin": "shēn tǐ"
+    },
+    {
+      "hanzi": "心脏",
+      "syllables": [
+        "xin",
+        "zang"
+      ],
+      "tones": [
+        1,
+        4
+      ],
+      "writtenTones": [
+        1,
+        4
+      ],
+      "english": "heart (organ)",
+      "rule": null,
+      "id": "xin-zang",
+      "pinyin": "xīn zàng"
+    },
+    {
+      "hanzi": "工业",
+      "syllables": [
+        "gong",
+        "ye"
+      ],
+      "tones": [
+        1,
+        4
+      ],
+      "writtenTones": [
+        1,
+        4
+      ],
+      "english": "industry",
+      "rule": null,
+      "id": "gong-ye",
+      "pinyin": "gōng yè"
+    },
+    {
+      "hanzi": "发现",
+      "syllables": [
+        "fa",
+        "xian"
+      ],
+      "tones": [
+        1,
+        4
+      ],
+      "writtenTones": [
+        1,
+        4
+      ],
+      "english": "to discover",
+      "rule": null,
+      "id": "fa-xian",
+      "pinyin": "fā xiàn"
+    },
+    {
+      "hanzi": "皮肤",
+      "syllables": [
+        "pi",
+        "fu"
+      ],
+      "tones": [
+        2,
+        1
+      ],
+      "writtenTones": [
+        2,
+        1
+      ],
+      "english": "skin",
+      "rule": null,
+      "id": "pi-fu",
+      "pinyin": "pí fū"
+    },
+    {
+      "hanzi": "时间",
+      "syllables": [
+        "shi",
+        "jian"
+      ],
+      "tones": [
+        2,
+        1
+      ],
+      "writtenTones": [
+        2,
+        1
+      ],
+      "english": "time",
+      "rule": null,
+      "id": "shi-jian",
+      "pinyin": "shí jiān"
+    },
+    {
+      "hanzi": "房东",
+      "syllables": [
+        "fang",
+        "dong"
+      ],
+      "tones": [
+        2,
+        1
+      ],
+      "writtenTones": [
+        2,
+        1
+      ],
+      "english": "landlord",
+      "rule": null,
+      "id": "fang-dong",
+      "pinyin": "fáng dōng"
+    },
+    {
+      "hanzi": "皮鞋",
+      "syllables": [
+        "pi",
+        "xie"
+      ],
+      "tones": [
+        2,
+        2
+      ],
+      "writtenTones": [
+        2,
+        2
+      ],
+      "english": "shoes",
+      "rule": null,
+      "id": "pi-xie",
+      "pinyin": "pí xié"
+    },
+    {
+      "hanzi": "回来",
+      "syllables": [
+        "hui",
+        "lai"
+      ],
+      "tones": [
+        2,
+        2
+      ],
+      "writtenTones": [
+        2,
+        2
+      ],
+      "english": "to come back",
+      "rule": null,
+      "id": "hui-lai",
+      "pinyin": "huí lái"
+    },
+    {
+      "hanzi": "邮局",
+      "syllables": [
+        "you",
+        "ju"
+      ],
+      "tones": [
+        2,
+        2
+      ],
+      "writtenTones": [
+        2,
+        2
+      ],
+      "english": "post office",
+      "rule": null,
+      "id": "you-ju",
+      "pinyin": "yóu jú"
+    },
+    {
+      "hanzi": "还好",
+      "syllables": [
+        "hai",
+        "hao"
+      ],
+      "tones": [
+        2,
+        3
+      ],
+      "writtenTones": [
+        2,
+        3
+      ],
+      "english": "fortunately",
+      "rule": null,
+      "id": "hai-hao",
+      "pinyin": "hái hǎo"
+    },
+    {
+      "hanzi": "读者",
+      "syllables": [
+        "du",
+        "zhe"
+      ],
+      "tones": [
+        2,
+        3
+      ],
+      "writtenTones": [
+        2,
+        3
+      ],
+      "english": "reader",
+      "rule": null,
+      "id": "du-zhe",
+      "pinyin": "dú zhě"
+    },
+    {
+      "hanzi": "牛仔",
+      "syllables": [
+        "niu",
+        "zai"
+      ],
+      "tones": [
+        2,
+        3
+      ],
+      "writtenTones": [
+        2,
+        3
+      ],
+      "english": "cowboy; denim",
+      "rule": null,
+      "id": "niu-zai",
+      "pinyin": "niú zǎi"
+    },
+    {
+      "hanzi": "棉被",
+      "syllables": [
+        "mian",
+        "bei"
+      ],
+      "tones": [
+        2,
+        4
+      ],
+      "writtenTones": [
+        2,
+        4
+      ],
+      "english": "quilt",
+      "rule": null,
+      "id": "mian-bei",
+      "pinyin": "mián bèi"
+    },
+    {
+      "hanzi": "皮带",
+      "syllables": [
+        "pi",
+        "dai"
+      ],
+      "tones": [
+        2,
+        4
+      ],
+      "writtenTones": [
+        2,
+        4
+      ],
+      "english": "belt",
+      "rule": null,
+      "id": "pi-dai",
+      "pinyin": "pí dài"
+    },
+    {
+      "hanzi": "邮票",
+      "syllables": [
+        "you",
+        "piao"
+      ],
+      "tones": [
+        2,
+        4
+      ],
+      "writtenTones": [
+        2,
+        4
+      ],
+      "english": "stamp",
+      "rule": null,
+      "id": "you-piao",
+      "pinyin": "yóu piào"
+    },
+    {
+      "hanzi": "手工",
+      "syllables": [
+        "shou",
+        "gong"
+      ],
+      "tones": [
+        3,
+        1
+      ],
+      "writtenTones": [
+        3,
+        1
+      ],
+      "english": "handicraft",
+      "rule": null,
+      "id": "shou-gong",
+      "pinyin": "shǒu gōng"
+    },
+    {
+      "hanzi": "保安",
+      "syllables": [
+        "bao",
+        "an"
+      ],
+      "tones": [
+        3,
+        1
+      ],
+      "writtenTones": [
+        3,
+        1
+      ],
+      "english": "security guard",
+      "rule": null,
+      "id": "bao-an",
+      "pinyin": "bǎo ān"
+    },
+    {
+      "hanzi": "考生",
+      "syllables": [
+        "kao",
+        "sheng"
+      ],
+      "tones": [
+        3,
+        1
+      ],
+      "writtenTones": [
+        3,
+        1
+      ],
+      "english": "exam candidate",
+      "rule": null,
+      "id": "kao-sheng",
+      "pinyin": "kǎo shēng"
+    },
+    {
+      "hanzi": "法国",
+      "syllables": [
+        "fa",
+        "guo"
+      ],
+      "tones": [
+        3,
+        2
+      ],
+      "writtenTones": [
+        3,
+        2
+      ],
+      "english": "France",
+      "rule": null,
+      "id": "fa-guo",
+      "pinyin": "fǎ guó"
+    },
+    {
+      "hanzi": "组员",
+      "syllables": [
+        "zu",
+        "yuan"
+      ],
+      "tones": [
+        3,
+        2
+      ],
+      "writtenTones": [
+        3,
+        2
+      ],
+      "english": "team member",
+      "rule": null,
+      "id": "zu-yuan",
+      "pinyin": "zǔ yuán"
+    },
+    {
+      "hanzi": "粉红",
+      "syllables": [
+        "fen",
+        "hong"
+      ],
+      "tones": [
+        3,
+        2
+      ],
+      "writtenTones": [
+        3,
+        2
+      ],
+      "english": "pink",
+      "rule": null,
+      "id": "fen-hong",
+      "pinyin": "fěn hóng"
+    },
+    {
+      "hanzi": "理想",
+      "syllables": [
+        "li",
+        "xiang"
+      ],
+      "tones": [
+        2,
+        3
+      ],
+      "writtenTones": [
+        3,
+        3
+      ],
+      "english": "ideal",
+      "rule": "third",
+      "id": "li-xiang",
+      "pinyin": "lí xiǎng",
+      "writtenPinyin": "lǐ xiǎng"
+    },
+    {
+      "hanzi": "导演",
+      "syllables": [
+        "dao",
+        "yan"
+      ],
+      "tones": [
+        2,
+        3
+      ],
+      "writtenTones": [
+        3,
+        3
+      ],
+      "english": "director (film)",
+      "rule": "third",
+      "id": "dao-yan",
+      "pinyin": "dáo yǎn",
+      "writtenPinyin": "dǎo yǎn"
+    },
+    {
+      "hanzi": "美术",
+      "syllables": [
+        "mei",
+        "shu"
+      ],
+      "tones": [
+        3,
+        4
+      ],
+      "writtenTones": [
+        3,
+        4
+      ],
+      "english": "art",
+      "rule": null,
+      "id": "mei-shu",
+      "pinyin": "měi shù"
+    },
+    {
+      "hanzi": "理论",
+      "syllables": [
+        "li",
+        "lun"
+      ],
+      "tones": [
+        3,
+        4
+      ],
+      "writtenTones": [
+        3,
+        4
+      ],
+      "english": "theory",
+      "rule": null,
+      "id": "li-lun",
+      "pinyin": "lǐ lùn"
+    },
+    {
+      "hanzi": "法律",
+      "syllables": [
+        "fa",
+        "lü"
+      ],
+      "tones": [
+        3,
+        4
+      ],
+      "writtenTones": [
+        3,
+        4
+      ],
+      "english": "law",
+      "rule": null,
+      "id": "fa-lü",
+      "pinyin": "fǎ lǜ"
+    },
+    {
+      "hanzi": "地方",
+      "syllables": [
+        "di",
+        "fang"
+      ],
+      "tones": [
+        4,
+        1
+      ],
+      "writtenTones": [
+        4,
+        1
+      ],
+      "english": "place",
+      "rule": null,
+      "id": "di-fang",
+      "pinyin": "dì fāng"
+    },
+    {
+      "hanzi": "爱心",
+      "syllables": [
+        "ai",
+        "xin"
+      ],
+      "tones": [
+        4,
+        1
+      ],
+      "writtenTones": [
+        4,
+        1
+      ],
+      "english": "compassion",
+      "rule": null,
+      "id": "ai-xin",
+      "pinyin": "ài xīn"
+    },
+    {
+      "hanzi": "办公",
+      "syllables": [
+        "ban",
+        "gong"
+      ],
+      "tones": [
+        4,
+        1
+      ],
+      "writtenTones": [
+        4,
+        1
+      ],
+      "english": "to handle office work",
+      "rule": null,
+      "id": "ban-gong",
+      "pinyin": "bàn gōng"
+    },
+    {
+      "hanzi": "大王",
+      "syllables": [
+        "da",
+        "wang"
+      ],
+      "tones": [
+        4,
+        2
+      ],
+      "writtenTones": [
+        4,
+        2
+      ],
+      "english": "king",
+      "rule": null,
+      "id": "da-wang",
+      "pinyin": "dà wáng"
+    },
+    {
+      "hanzi": "目前",
+      "syllables": [
+        "mu",
+        "qian"
+      ],
+      "tones": [
+        4,
+        2
+      ],
+      "writtenTones": [
+        4,
+        2
+      ],
+      "english": "currently",
+      "rule": null,
+      "id": "mu-qian",
+      "pinyin": "mù qián"
+    },
+    {
+      "hanzi": "共同",
+      "syllables": [
+        "gong",
+        "tong"
+      ],
+      "tones": [
+        4,
+        2
+      ],
+      "writtenTones": [
+        4,
+        2
+      ],
+      "english": "common; joint",
+      "rule": null,
+      "id": "gong-tong",
+      "pinyin": "gòng tóng"
+    },
+    {
+      "hanzi": "市场",
+      "syllables": [
+        "shi",
+        "chang"
+      ],
+      "tones": [
+        4,
+        3
+      ],
+      "writtenTones": [
+        4,
+        3
+      ],
+      "english": "market",
+      "rule": null,
+      "id": "shi-chang",
+      "pinyin": "shì chǎng"
+    },
+    {
+      "hanzi": "技巧",
+      "syllables": [
+        "ji",
+        "qiao"
+      ],
+      "tones": [
+        4,
+        3
+      ],
+      "writtenTones": [
+        4,
+        3
+      ],
+      "english": "skill; technique",
+      "rule": null,
+      "id": "ji-qiao",
+      "pinyin": "jì qiǎo"
+    },
+    {
+      "hanzi": "效果",
+      "syllables": [
+        "xiao",
+        "guo"
+      ],
+      "tones": [
+        4,
+        3
+      ],
+      "writtenTones": [
+        4,
+        3
+      ],
+      "english": "effect; result",
+      "rule": null,
+      "id": "xiao-guo",
+      "pinyin": "xiào guǒ"
+    },
+    {
+      "hanzi": "教室",
+      "syllables": [
+        "jiao",
+        "shi"
+      ],
+      "tones": [
+        4,
+        4
+      ],
+      "writtenTones": [
+        4,
+        4
+      ],
+      "english": "classroom",
+      "rule": null,
+      "id": "jiao-shi",
+      "pinyin": "jiào shì"
+    },
+    {
+      "hanzi": "不再",
+      "syllables": [
+        "bu",
+        "zai"
+      ],
+      "tones": [
+        2,
+        4
+      ],
+      "writtenTones": [
+        4,
+        4
+      ],
+      "english": "no longer",
+      "rule": "bu",
+      "id": "bu-zai",
+      "pinyin": "bú zài",
+      "writtenPinyin": "bù zài"
+    },
+    {
+      "hanzi": "面对",
+      "syllables": [
+        "mian",
+        "dui"
+      ],
+      "tones": [
+        4,
+        4
+      ],
+      "writtenTones": [
+        4,
+        4
+      ],
+      "english": "to face; confront",
+      "rule": null,
+      "id": "mian-dui",
+      "pinyin": "miàn duì"
     }
   ]
 }

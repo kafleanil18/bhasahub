@@ -82,6 +82,21 @@ router.get('/pairs', requireAuth, async (req, res) => {
   } catch { res.status(500).json({ error: 'Could not load tone pairs. Please try again.' }); }
 });
 
+// Reference chart, not a quiz: unlike /pairs, this reveals tones so students can browse words by tone
+// combo. Public (no requireAuth) so it can run on the home page before sign-in.
+router.get('/pairs/explore', limiter, async (req, res) => {
+  try {
+    const recordings = await TonePairAudio.find().select('pairId audioUrl').lean();
+    const audio = new Map(recordings.map(recording => [recording.pairId, recording.audioUrl]));
+    const list = await allPairs();
+    res.json({ pairs: list.map(pair => ({
+      id: pair.id, hanzi: pair.hanzi, pinyin: pair.pinyin, writtenPinyin: pair.writtenPinyin,
+      tones: pair.tones, writtenTones: pair.writtenTones, english: pair.english, rule: pair.rule,
+      audioUrl: audio.get(pair.id) || '',
+    })) });
+  } catch { res.status(500).json({ error: 'Could not load tone pairs. Please try again.' }); }
+});
+
 router.post('/pairs/answer', requireAuth, limiter, async (req, res) => {
   const { pairId, selectedTones } = req.body;
   if (!Array.isArray(selectedTones) || selectedTones.length !== 2 || !selectedTones.every(validTone)) {
