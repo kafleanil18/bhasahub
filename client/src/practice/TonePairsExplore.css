@@ -28,8 +28,15 @@
   background: linear-gradient(135deg, color-mix(in srgb, var(--cell-row) 28%, var(--card)), color-mix(in srgb, var(--cell-col) 28%, var(--card)));
   box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--cell-row) 55%, transparent);
 }
-.tone-pair-cell-label { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.tone-pair-cell-label { font-size: 20px; font-weight: 800; letter-spacing: -.01em; perspective: 240px; }
 .tone-pair-cell-label span { color: var(--tone, var(--mist)); }
+/* On hover the "ā-ā" dash pairing flips over to the same marks joined with "+", same 3D-flip
+   mechanic as the practice studio tool icons (.practice-symbol-flip). */
+.tone-pair-cell-flip { position: relative; display: block; width: 100%; height: 24px; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.75,.25,1); }
+.tone-pair-cell-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; backface-visibility: hidden; -webkit-backface-visibility: hidden; white-space: nowrap; }
+.tone-pair-cell-face.is-back { transform: rotateY(180deg); font-size: 18px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+.tone-pair-cell:is(:hover, :focus-visible) .tone-pair-cell-flip { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .tone-pair-cell-flip { transition: none; } }
 .tone-pair-cell-sandhi { position: absolute; top: 6px; right: 7px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, var(--gold) 70%, var(--card)); font-size: 11px; line-height: 1; }
 .tone-pair-cell-count { font-size: 11px; font-weight: 650; color: var(--mist); }
 
@@ -61,6 +68,8 @@
   .tone-pairs-grid-rowhead .tone-contour { display: none; }
   .tone-pair-cell { min-height: 52px; padding: 4px 2px; gap: 1px; border-radius: 9px; }
   .tone-pair-cell-label { font-size: 14px; }
+  .tone-pair-cell-flip { height: 17px; }
+  .tone-pair-cell-face.is-back { font-size: 13px; }
   .tone-pair-cell-sandhi { top: 2px; right: 2px; width: 14px; height: 14px; font-size: 8px; }
   .tone-pair-cell-count { font-size: 9px; }
   .tone-pair-cell:hover { transform: none; }

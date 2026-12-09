@@ -13,6 +13,8 @@ import './TonePairsExplore.css';
 const ROWS = [1, 2, 3, 4];
 const COLS = [1, 2, 3, 4, 'neutral'];
 const TONE_LABEL = { 1: '1st', 2: '2nd', 3: '3rd', 4: '4th', neutral: 'neutral' };
+// The pinyin tone marks themselves (over "a"), so the grid reads by shape, not by number.
+const TONE_MARK = { 1: 'ā', 2: 'á', 3: 'ǎ', 4: 'à', neutral: 'a' };
 const cellKey = (row, col) => `${row}-${col === 'neutral' ? 0 : col}`;
 
 function useExplorePairs() {
@@ -143,7 +145,12 @@ export default function TonePairsExplore({ onBack, speaker, title = 'Tone pairs'
                 onClick={() => setSelected(isSelected ? null : { row, col })}
               >
                 <span className="tone-pair-cell-label">
-                  <span data-tone={row}>{row}</span>-<span data-tone={col === 'neutral' ? undefined : col}>{col === 'neutral' ? '∅' : col}</span>
+                  <span className="tone-pair-cell-flip">
+                    <span className="tone-pair-cell-face">
+                      <span data-tone={row} lang="zh-CN">{TONE_MARK[row]}</span>-<span data-tone={col === 'neutral' ? undefined : col} lang="zh-CN">{TONE_MARK[col]}</span>
+                    </span>
+                    <span className="tone-pair-cell-face is-back" lang="zh-CN">{TONE_MARK[row]} + {TONE_MARK[col]}</span>
+                  </span>
                 </span>
                 {sandhi && <span className="tone-pair-cell-sandhi" title="Tone sandhi: spoken tones differ from written tones">⚡</span>}
                 {words.length > 0 && <span className="tone-pair-cell-count">{words.length}</span>}
