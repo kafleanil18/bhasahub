@@ -1,19 +1,35 @@
 /* Same stacking treatment as .home-practice-directory: the hero above is position:fixed, so this
    section needs its own positioned, opaque layer or the hero paints over it regardless of scroll. */
 .tone-pairs-preview { position: relative; z-index: 1; padding-block: 48px 56px; background: var(--paper); }
-.tone-pairs-preview-intro { max-width: 640px; margin: 0 auto 28px; text-align: center; }
-.tone-pairs-preview-intro .section-sublead { margin-top: 4px; }
+
+/* Collapsed state reads as an inviting card (not plain centered text), so it's obviously tappable
+   and hints at the colorful chart inside even before it opens. */
+.tone-pairs-preview-card {
+  max-width: 640px; margin: 0 auto 28px; padding: 24px 28px; border: 1px solid var(--line); border-radius: 18px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-red) 7%, var(--card)), color-mix(in srgb, var(--gold) 10%, var(--card)));
+  box-shadow: 0 16px 32px -26px color-mix(in srgb, var(--ink) 40%, transparent);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.tone-pairs-preview-card:hover, .tone-pairs-preview-card:focus-within { border-color: var(--seal); box-shadow: 0 18px 38px -24px color-mix(in srgb, var(--seal) 40%, transparent); transform: translateY(-2px); }
+.tone-pairs-preview-card .section-sublead { margin-top: 14px; }
 
 /* The heading doubles as the collapse/expand control: collapsed by default, one click opens it. */
-.tone-pairs-preview-toggle { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 2px 6px; font: inherit; color: var(--ink); cursor: pointer; border-radius: 8px; }
-.tone-pairs-preview-toggle:hover { color: var(--seal); }
-.tone-pairs-preview-toggle:focus-visible { outline: 3px solid var(--seal); outline-offset: 4px; }
-.tone-pairs-preview-chevron { font-size: 22px; line-height: 1; transition: transform .2s ease; }
-.tone-pairs-preview-toggle[aria-expanded="true"] .tone-pairs-preview-chevron { transform: rotate(180deg); }
-@media (prefers-reduced-motion: reduce) { .tone-pairs-preview-chevron { transition: none; } }
+.tone-pairs-preview-toggle { display: flex; align-items: center; gap: 14px; width: 100%; background: none; border: 0; padding: 0; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.tone-pairs-preview-dots { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+.tone-pairs-preview-dots span { display: block; width: 9px; height: 9px; border-radius: 50%; background: var(--tone, var(--mist)); }
+.tone-pairs-preview-heading { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tone-pairs-preview-title-text { font-family: var(--font-body); font-size: clamp(22px, 2.6vw, 27px); font-weight: 700; letter-spacing: -.02em; color: var(--ink); transition: color .15s ease; }
+.tone-pairs-preview-toggle:hover .tone-pairs-preview-title-text, .tone-pairs-preview-toggle:focus-visible .tone-pairs-preview-title-text { color: var(--seal); }
+.tone-pairs-preview-chevron { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: color-mix(in srgb, var(--seal) 10%, var(--card)); color: var(--seal); transition: transform .2s ease, background .2s ease, color .2s ease; }
+.tone-pairs-preview-toggle[aria-expanded="true"] .tone-pairs-preview-chevron { transform: rotate(180deg); background: var(--seal); color: #fff; }
+.tone-pairs-preview-toggle:focus-visible { outline: 3px solid var(--seal); outline-offset: 4px; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .tone-pairs-preview-chevron, .tone-pairs-preview-card { transition: none; } }
+
 .tone-pairs-preview .tone-pairs-explore { margin: 0 auto; max-width: 820px; }
 .tone-pairs-preview-cta { margin-top: 20px; text-align: center; }
 
 @media (max-width: 640px) {
   .tone-pairs-preview { padding-block: 36px 40px; }
+  .tone-pairs-preview-card { padding: 20px; }
+  .tone-pairs-preview-dots { flex-direction: row; }
 }

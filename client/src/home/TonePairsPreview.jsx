@@ -15,12 +15,17 @@ export default function TonePairsPreview({ user }) {
   const revealRef = useScrollReveal();
   return (
     <section ref={revealRef} className="container tone-practice tone-pairs-preview reveal" aria-labelledby="tone-pairs-preview-title">
-      <div className="tone-pairs-preview-intro">
-        <span className="section-kicker">Tone sandhi, demystified</span>
+      <div className="tone-pairs-preview-card">
         <h2 id="tone-pairs-preview-title">
-          <button type="button" className="tone-pairs-preview-toggle section-title" aria-expanded={expanded} aria-controls="tone-pairs-preview-panel" onClick={() => setExpanded(value => !value)}>
-            Explore tone pairs
-            <span className="tone-pairs-preview-chevron" aria-hidden="true">⌄</span>
+          <button type="button" className="tone-pairs-preview-toggle" aria-expanded={expanded} aria-controls="tone-pairs-preview-panel" onClick={() => setExpanded(value => !value)}>
+            <span className="tone-pairs-preview-dots" aria-hidden="true">{[1, 2, 3, 4].map(tone => <span key={tone} data-tone={tone} />)}</span>
+            <span className="tone-pairs-preview-heading">
+              <span className="section-kicker">Tone sandhi, demystified</span>
+              <span className="tone-pairs-preview-title-text">Explore tone pairs</span>
+            </span>
+            <span className="tone-pairs-preview-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+            </span>
           </button>
         </h2>
         <p className="section-sublead">
