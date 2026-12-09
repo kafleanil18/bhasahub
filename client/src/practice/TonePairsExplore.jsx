@@ -145,12 +145,7 @@ export default function TonePairsExplore({ onBack, speaker, title = 'Tone pairs'
                 onClick={() => setSelected(isSelected ? null : { row, col })}
               >
                 <span className="tone-pair-cell-label">
-                  <span className="tone-pair-cell-flip">
-                    <span className="tone-pair-cell-face">
-                      <span data-tone={row} lang="zh-CN">{TONE_MARK[row]}</span>-<span data-tone={col === 'neutral' ? undefined : col} lang="zh-CN">{TONE_MARK[col]}</span>
-                    </span>
-                    <span className="tone-pair-cell-face is-back" lang="zh-CN">{TONE_MARK[row]} + {TONE_MARK[col]}</span>
-                  </span>
+                  <span data-tone={row} lang="zh-CN">{TONE_MARK[row]}</span>-<span data-tone={col === 'neutral' ? undefined : col} lang="zh-CN">{TONE_MARK[col]}</span>
                 </span>
                 {sandhi && <span className="tone-pair-cell-sandhi" title="Tone sandhi: spoken tones differ from written tones">⚡</span>}
                 {words.length > 0 && <span className="tone-pair-cell-count">{words.length}</span>}
