@@ -5,6 +5,7 @@ import { mediaUrl } from '../utils/mediaUrl';
 import { shuffleSentences } from './sentenceQuiz';
 import SyllablePicker from './SingleSyllableStart';
 import TonePairSession from './TonePairSession';
+import TonePairsExplore from './TonePairsExplore';
 import useMandarinSpeaker from './useMandarinSpeaker';
 import VoiceSwitch from './VoiceSwitch';
 import { markSyllable, pairRound } from './tonePairs';
@@ -183,6 +184,7 @@ export default function TonePractice({ onBack }) {
   const [roundKey, setRoundKey] = useState(0);
   const [picked, setPicked] = useState(null);
   const [changesOnly, setChangesOnly] = useState(false);
+  const [exploring, setExploring] = useState(false);
   useEffect(() => {
     const controller = new AbortController(); setState({ loading: true });
     request('/questions', { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]) }).then(data => {
@@ -222,36 +224,47 @@ export default function TonePractice({ onBack }) {
         <button type="button" aria-pressed={mode === 'pairs'} disabled={!!pairsHint} title={pairsHint || undefined} onClick={() => startPairs(changesOnly)}>Tone pairs</button>
       </div>}
     </div>
-    {round
-      ? (round.mode === 'pairs'
-        ? <TonePairSession key={roundKey} pairs={round.questions} speaker={pairs.speaker} onRestart={restart} />
-        : <ToneSession key={roundKey} questions={round.questions} onRestart={restart} />)
+    {exploring
+      ? <TonePairsExplore onBack={() => setExploring(false)} speaker={pairs.speaker} />
       : <>
-        <h2 className="tone-choose-title">Choose how to practise</h2>
-        <VoiceSwitch speaker={pairs.speaker} className="tone-voice-switch" label="Tone pair voice"/>
-        <div className="tone-mode-cards">
-          <ModeCard id="single" title="Single syllables" text="Hear one syllable and pick its tone." hint={singleHint} onClick={() => start(pool)}
-            art={<div className="tone-art-single">
-              <span className="tone-art-syllable">mā</span>
-              <span className="tone-art-row">{tones.map(tone => <span key={tone.value} data-tone={tone.value}><ToneContour tone={tone.value} size={44} /></span>)}</span>
-            </div>} />
-          <ModeCard id="pairs" title="Tone pairs" text="Hear a two-syllable word and pick both tones." hint={pairsHint} onClick={() => startPairs(changesOnly)}
-            art={<div className="tone-art-pair">
-              {[['中', 'zhōng', 1], ['文', 'wén', 2]].map(([hanzi, pinyin, tone], i) => <span key={hanzi} className="tone-art-char" data-tone={tone}>
-                <ToneContour tone={tone} size={52} /><b lang="zh-CN">{hanzi}</b><small>{pinyin}</small>
-                {i === 0 && <i aria-hidden="true">+</i>}
-              </span>)}
-            </div>} />
-        </div>
+        {round
+          ? (round.mode === 'pairs'
+            ? <TonePairSession key={roundKey} pairs={round.questions} speaker={pairs.speaker} onRestart={restart} />
+            : <ToneSession key={roundKey} questions={round.questions} onRestart={restart} />)
+          : <>
+            <h2 className="tone-choose-title">Choose how to practise</h2>
+            <VoiceSwitch speaker={pairs.speaker} className="tone-voice-switch" label="Tone pair voice"/>
+            <div className="tone-mode-cards">
+              <ModeCard id="single" title="Single syllables" text="Hear one syllable and pick its tone." hint={singleHint} onClick={() => start(pool)}
+                art={<div className="tone-art-single">
+                  <span className="tone-art-syllable">mā</span>
+                  <span className="tone-art-row">{tones.map(tone => <span key={tone.value} data-tone={tone.value}><ToneContour tone={tone.value} size={44} /></span>)}</span>
+                </div>} />
+              <ModeCard id="pairs" title="Tone pairs" text="Hear a two-syllable word and pick both tones." hint={pairsHint} onClick={() => startPairs(changesOnly)}
+                art={<div className="tone-art-pair">
+                  {[['中', 'zhōng', 1], ['文', 'wén', 2]].map(([hanzi, pinyin, tone], i) => <span key={hanzi} className="tone-art-char" data-tone={tone}>
+                    <ToneContour tone={tone} size={52} /><b lang="zh-CN">{hanzi}</b><small>{pinyin}</small>
+                    {i === 0 && <i aria-hidden="true">+</i>}
+                  </span>)}
+                </div>} />
+              <ModeCard id="explore" title="Explore tone pairs" text="Browse two-syllable words, grouped by tone combo." onClick={() => setExploring(true)}
+                art={<div className="tone-art-pair">
+                  {[['你', 'nǐ', 3], ['好', 'hǎo', 3]].map(([hanzi, pinyin, tone], i) => <span key={hanzi} className="tone-art-char" data-tone={tone}>
+                    <ToneContour tone={tone} size={52} /><b lang="zh-CN">{hanzi}</b><small>{pinyin}</small>
+                    {i === 0 && <i aria-hidden="true">+</i>}
+                  </span>)}
+                </div>} />
+            </div>
+          </>}
+        {(state.error || pairs.error) && <div className="tone-retry">
+          {state.error && <button type="button" className="tone-link" onClick={() => setAttempt(value => value + 1)}>Try loading recordings again</button>}
+          {pairs.error && <button type="button" className="tone-link" onClick={pairs.retry}>Try loading tone pairs again</button>}
+        </div>}
+        {(showPicker || showChanges) && <details className="tone-options">
+          <summary>Options</summary>
+          {showPicker && <SyllablePicker questions={questions} picked={picked} onChange={pickSyllables} />}
+          {showChanges && <label className="tone-option-toggle"><input type="checkbox" checked={changesOnly} onChange={event => toggleChanges(event.target.checked)} /> Tone changes only ({changes} {changes === 1 ? 'word' : 'words'})</label>}
+        </details>}
       </>}
-    {(state.error || pairs.error) && <div className="tone-retry">
-      {state.error && <button type="button" className="tone-link" onClick={() => setAttempt(value => value + 1)}>Try loading recordings again</button>}
-      {pairs.error && <button type="button" className="tone-link" onClick={pairs.retry}>Try loading tone pairs again</button>}
-    </div>}
-    {(showPicker || showChanges) && <details className="tone-options">
-      <summary>Options</summary>
-      {showPicker && <SyllablePicker questions={questions} picked={picked} onChange={pickSyllables} />}
-      {showChanges && <label className="tone-option-toggle"><input type="checkbox" checked={changesOnly} onChange={event => toggleChanges(event.target.checked)} /> Tone changes only ({changes} {changes === 1 ? 'word' : 'words'})</label>}
-    </details>}
   </main>;
 }

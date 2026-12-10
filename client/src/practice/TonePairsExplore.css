@@ -1,0 +1,74 @@
+/* Tone pairs reference chart: a grid of first-tone x second-tone combos, tap a cell to see example words.
+   Each cell is tinted with a soft diagonal blend of its row and column tone colors (--cell-row /
+   --cell-col, set inline per cell) so the whole chart reads as a map of combinations at a glance,
+   instead of a grid of identical grey boxes. */
+.tone-pairs-explore { max-width: 100%; }
+.tone-pairs-explore-header { margin-bottom: 20px; }
+.tone-pairs-explore-header h2 { margin: 10px 0 4px; font-size: clamp(20px, 2.4vw, 26px); }
+
+.tone-pairs-grid-scroll { overflow-x: auto; padding-bottom: 4px; }
+.tone-pairs-grid { display: grid; grid-template-columns: 76px repeat(5, minmax(90px, 1fr)); gap: 10px; min-width: 640px; }
+.tone-pairs-grid-corner { background: transparent; }
+.tone-pairs-grid-head { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 4px 8px; font-size: 12px; font-weight: 700; color: var(--tone, var(--mist)); text-transform: uppercase; letter-spacing: .04em; }
+.tone-pairs-grid-head .tone-contour { opacity: .9; }
+.tone-pairs-grid-rowhead { flex-direction: row; justify-content: flex-start; gap: 8px; padding: 8px 4px 8px 6px; }
+
+.tone-pair-cell {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 78px; padding: 10px 8px; border: 1px solid color-mix(in srgb, var(--cell-row) 28%, var(--line)); border-radius: 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cell-row) 14%, var(--card)), color-mix(in srgb, var(--cell-col) 14%, var(--card)));
+  cursor: pointer; transition: transform .15s ease, border-color .15s ease, background .2s ease, box-shadow .15s ease;
+}
+.tone-pair-cell:hover { transform: translateY(-2px); border-color: var(--cell-row); box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--cell-row) 50%, transparent); }
+.tone-pair-cell:focus-visible { outline: 3px solid var(--accent-red); outline-offset: 2px; }
+.tone-pair-cell.is-empty { opacity: .4; }
+.tone-pair-cell.is-empty:hover { transform: none; box-shadow: none; }
+.tone-pair-cell.is-selected {
+  border-color: var(--cell-row);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cell-row) 28%, var(--card)), color-mix(in srgb, var(--cell-col) 28%, var(--card)));
+  box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--cell-row) 55%, transparent);
+}
+.tone-pair-cell-label { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.tone-pair-cell-label span { color: var(--tone, var(--mist)); }
+.tone-pair-cell-sandhi { position: absolute; top: 6px; right: 7px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: color-mix(in srgb, var(--gold) 70%, var(--card)); font-size: 11px; line-height: 1; }
+.tone-pair-cell-count { font-size: 11px; font-weight: 650; color: var(--mist); }
+
+.tone-pairs-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 18px 0; padding: 0; list-style: none; font-size: 13px; color: var(--mist); }
+.tone-pairs-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.tone-pairs-legend-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--tone, var(--mist)); display: inline-block; }
+.tone-pairs-legend-sandhi { font-weight: 600; }
+
+.tone-pairs-wordlist { margin-top: 8px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.tone-pairs-wordlist h3 { margin: 0 0 14px; font-size: 18px; }
+.tone-pair-words { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.tone-pair-word { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 14px; row-gap: 2px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.tone-pair-word:last-child { border-bottom: none; padding-bottom: 0; }
+.tone-pair-word-hanzi { grid-row: 1 / 3; font-size: 30px; line-height: 1; font-family: 'Noto Serif SC', serif; }
+.tone-pair-word-pinyin { font-weight: 650; color: var(--ink); }
+.tone-pair-word-written { font-weight: 400; color: var(--mist); }
+.tone-pair-word-english { grid-column: 2; color: var(--mist); font-size: 14px; }
+.tone-pair-word-note { grid-column: 2; font-size: 12.5px; font-style: italic; color: var(--accent-red); }
+.tone-pair-word-audio { grid-row: 1 / 3; grid-column: 3; }
+.tone-pair-word-error { display: block; font-size: 11px; color: var(--tone-incorrect, #a63222); max-width: 120px; }
+
+/* Narrow screens: shrink the grid so all 6 columns fit without horizontal scrolling. */
+@media (max-width: 640px) {
+  .tone-pairs-grid-scroll { overflow-x: visible; padding-bottom: 0; }
+  .tone-pairs-grid { grid-template-columns: 34px repeat(5, 1fr); gap: 4px; min-width: 0; }
+  .tone-pairs-grid-head { padding: 2px 1px 4px; font-size: 9px; letter-spacing: 0; line-height: 1.15; gap: 2px; }
+  .tone-pairs-grid-head .tone-contour { width: 22px; height: 16px; }
+  .tone-pairs-grid-rowhead { padding: 4px 1px; gap: 0; }
+  .tone-pairs-grid-rowhead .tone-contour { display: none; }
+  .tone-pair-cell { min-height: 52px; padding: 4px 2px; gap: 1px; border-radius: 9px; }
+  .tone-pair-cell-label { font-size: 14px; }
+  .tone-pair-cell-sandhi { top: 2px; right: 2px; width: 14px; height: 14px; font-size: 8px; }
+  .tone-pair-cell-count { font-size: 9px; }
+  .tone-pair-cell:hover { transform: none; }
+
+  .tone-pair-word { grid-template-columns: auto 1fr; }
+  .tone-pair-word-audio { grid-row: 3; grid-column: 2; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tone-pair-cell { transition: none; }
+  .tone-pair-cell:hover { transform: none; }
+}

@@ -37,9 +37,9 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | H11220 | text PDF (clean cut-outs) | 0 / 17 |
 | H11222 | text PDF (clean cut-outs) | 0 / 17 |
 | H11223 | text PDF (clean cut-outs) | 0 / 17 |
-| H11224 | scan (grainy cut-outs) | 10 / 17 |
-| H11225 | scan (grainy cut-outs) | 0 / 17 |
-| H11227 | scan (grainy cut-outs) | 0 / 17 |
+| H11224 | scan (grainy cut-outs) | 17 / 17 |
+| H11225 | scan (grainy cut-outs) | 17 / 17 |
+| H11227 | scan (grainy cut-outs) | 11 / 17 |
 | H11329 | text PDF (clean cut-outs) | 0 / 17 |
 | H11330 | text PDF (clean cut-outs) | 0 / 17 |
 | H11331 | text PDF (clean cut-outs) | 0 / 17 |
@@ -301,51 +301,51 @@ Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black
 | ☑ | `l2-8` | A: a man gesturing · B: a man clapping · C: a man covering his ears. | C correct (我不想听, I don’t want to listen). | C 我不想听。 |
 | ☑ | `l2-9` | A: a little girl · B: a teenage boy with a backpack · C: a small boy running. | C correct (儿子四岁, son is four): C must be a small boy, A a girl. | C 我儿子今年四岁。 |
 | ☑ | `l2-10` | A: a woman thinking beside a clock at about 4:50 · B: a clock at just after five · C: a woman holding a clock at about 4:05. | B correct (五点多, just after five): only B shows just after 5. | B 五点多了，他十分钟后能来吗？ |
-| ☐ | `l3-pictures` | A: a woman eating from a bowl with chopsticks · B: a woman on the phone with shopping bags · C: a man and a woman in suits shaking hands (example) · D: tea being poured from a teapot into a cup · E: a tabby cat · F: a mother hugging her baby. | Answers 11 A, 12 E, 13 B, 14 D, 15 F. | 11 A, 12 E, 13 B, 14 D, 15 F (C is the example) |
-| ☐ | `r1-21` | An open hand showing five fingers. | ✓ for 五 (five): exactly five fingers. | ✓ 五 |
-| ☐ | `r1-22` | A watermelon and a slice. | ✕ for 苹果 (apple). | ✕ 苹果 |
-| ☐ | `r1-23` | A woman sitting on an office chair. | ✓ for 坐 (sit). | ✓ 坐 |
-| ☐ | `r1-24` | Two eggs. | ✕ for 电脑 (computer). | ✕ 电脑 |
-| ☐ | `r1-25` | A man giving a thumbs-up. | ✓ for 好 (good). | ✓ 好 |
-| ☐ | `r2-pictures` | A: a woman looking out of a car window · B: a woman looking into her purse · C: fruit piled on a table · D: someone holding a box of puppies · E: a young woman reading a book (example) · F: a woman signing papers at a desk with a man. | Answers 26 F, 27 A, 28 D, 29 C, 30 B. | 26 F, 27 A, 28 D, 29 C, 30 B (E is the example) |
+| ☑ | `l3-pictures` | A: a woman eating from a bowl with chopsticks · B: a woman on the phone with shopping bags · C: a man and a woman in suits shaking hands (example) · D: tea being poured from a teapot into a cup · E: a tabby cat · F: a mother hugging her baby. | Answers 11 A, 12 E, 13 B, 14 D, 15 F. | 11 A, 12 E, 13 B, 14 D, 15 F (C is the example) |
+| ☑ | `r1-21` | An open hand showing five fingers. | ✓ for 五 (five): exactly five fingers. | ✓ 五 |
+| ☑ | `r1-22` | A watermelon and a slice. | ✕ for 苹果 (apple). | ✕ 苹果 |
+| ☑ | `r1-23` | A woman sitting on an office chair. | ✓ for 坐 (sit). | ✓ 坐 |
+| ☑ | `r1-24` | Two eggs. | ✕ for 电脑 (computer). | ✕ 电脑 |
+| ☑ | `r1-25` | A man giving a thumbs-up. | ✓ for 好 (good). | ✓ 好 |
+| ☑ | `r2-pictures` | A: a woman looking out of a car window · B: a woman looking into her purse · C: fruit piled on a table · D: someone holding a box of puppies · E: a young woman reading a book (example) · F: a woman signing papers at a desk with a man. | Answers 26 F, 27 A, 28 D, 29 C, 30 B. | 26 F, 27 A, 28 D, 29 C, 30 B (E is the example) |
 
 ## H11225 (scanned booklet)
 
 | Done | Picture | What the cut-out shows | Must get right | Answer |
 |---|---|---|---|---|
-| ☐ | `l1-1` | A girl eating a slice of watermelon. | ✕ for 吃苹果 (eat an apple): watermelon, no apple. | ✕ 吃苹果 |
-| ☐ | `l1-2` | A young man in a jacket. | ✕ for 九岁 (nine years old): clearly an adult. | ✕ 九岁 |
-| ☐ | `l1-3` | A single office chair. | ✕ for 很多桌子 (many tables). | ✕ 很多桌子 |
-| ☐ | `l1-4` | A small fluffy dog. | ✓ for 我的狗 (my dog). | ✓ 我的狗 |
-| ☐ | `l1-5` | A boy asleep with his head on the table. | ✓ for 在睡觉 (sleeping). | ✓ 在睡觉 |
-| ☐ | `l2-6` | A: a hand writing on a form · B: two girls arguing · C: a man painting a wall. | A correct (写你的名字, write your name). | A 请在这儿写你的名字。 |
-| ☐ | `l2-7` | A: a woman holding up clothes in a shop · B: a man running · C: a woman singing into a microphone. | A correct (买衣服, buying clothes). | A 她在商店买衣服。 |
-| ☐ | `l2-8` | A: a couple looking at a phone · B: a boy eating at a table · C: a boy with a school backpack. | C correct (去学校, off to school). | C 爸，我去学校了，再见。 |
-| ☐ | `l2-9` | A: an alarm clock · B: a mug · C: a pile of coloured pencils. | B correct (杯子, cup). | B 这个杯子十块钱。 |
-| ☐ | `l2-10` | A: a couple taking a selfie · B: two girls whispering · C: a couple in the kitchen with vegetables. | C correct (做什么菜, what to cook). | C 我们中午做什么菜？ |
-| ☐ | `l3-pictures` | A: a woman doctor with a stethoscope · B: a woman under an umbrella waving down a taxi · C: a man and a woman in suits shaking hands (example) · D: a man on the phone · E: a woman holding an open book · F: a couple standing beside a car. | Answers 11 B, 12 E, 13 D, 14 A, 15 F. | 11 B, 12 E, 13 D, 14 A, 15 F (C is the example) |
-| ☐ | `r1-21` | A girl wearing a headset. | ✕ for 读 (read): no book. | ✕ 读 |
-| ☐ | `r1-22` | A desk telephone. | ✓ for 电话 (telephone). | ✓ 电话 |
-| ☐ | `r1-23` | A bunch of bananas. | ✕ for 茶 (tea). | ✕ 茶 |
-| ☐ | `r1-24` | Three young people standing together. | ✓ for 三 (three): exactly three people. | ✓ 三 |
-| ☐ | `r1-25` | A girl pointing into the distance beside a man with a backpack. | ✓ for 那儿 (over there). | ✓ 那儿 |
-| ☐ | `r2-pictures` | A: a businessman checking his watch · B: a bowl of rice · C: hands holding a wrapped present · D: a girl straining to hear · E: a young woman reading a book (example) · F: a boy holding a TV remote. | Answers 26 F, 27 C, 28 B, 29 D, 30 A. | 26 F, 27 C, 28 B, 29 D, 30 A (E is the example) |
+| ☑ | `l1-1` | A girl eating a slice of watermelon. | ✕ for 吃苹果 (eat an apple): watermelon, no apple. | ✕ 吃苹果 |
+| ☑ | `l1-2` | A young man in a jacket. | ✕ for 九岁 (nine years old): clearly an adult. | ✕ 九岁 |
+| ☑ | `l1-3` | A single office chair. | ✕ for 很多桌子 (many tables). | ✕ 很多桌子 |
+| ☑ | `l1-4` | A small fluffy dog. | ✓ for 我的狗 (my dog). | ✓ 我的狗 |
+| ☑ | `l1-5` | A boy asleep with his head on the table. | ✓ for 在睡觉 (sleeping). | ✓ 在睡觉 |
+| ☑ | `l2-6` | A: a hand writing on a form · B: two girls arguing · C: a man painting a wall. | A correct (写你的名字, write your name). | A 请在这儿写你的名字。 |
+| ☑ | `l2-7` | A: a woman holding up clothes in a shop · B: a man running · C: a woman singing into a microphone. | A correct (买衣服, buying clothes). | A 她在商店买衣服。 |
+| ☑ | `l2-8` | A: a couple looking at a phone · B: a boy eating at a table · C: a boy with a school backpack. | C correct (去学校, off to school). | C 爸，我去学校了，再见。 |
+| ☑ | `l2-9` | A: an alarm clock · B: a mug · C: a pile of coloured pencils. | B correct (杯子, cup). | B 这个杯子十块钱。 |
+| ☑ | `l2-10` | A: a couple taking a selfie · B: two girls whispering · C: a couple in the kitchen with vegetables. | C correct (做什么菜, what to cook). | C 我们中午做什么菜？ |
+| ☑ | `l3-pictures` | A: a woman doctor with a stethoscope · B: a woman under an umbrella waving down a taxi · C: a man and a woman in suits shaking hands (example) · D: a man on the phone · E: a woman holding an open book · F: a couple standing beside a car. | Answers 11 B, 12 E, 13 D, 14 A, 15 F. | 11 B, 12 E, 13 D, 14 A, 15 F (C is the example) |
+| ☑ | `r1-21` | A girl wearing a headset. | ✕ for 读 (read): no book. | ✕ 读 |
+| ☑ | `r1-22` | A desk telephone. | ✓ for 电话 (telephone). | ✓ 电话 |
+| ☑ | `r1-23` | A bunch of bananas. | ✕ for 茶 (tea). | ✕ 茶 |
+| ☑ | `r1-24` | Three young people standing together. | ✓ for 三 (three): exactly three people. | ✓ 三 |
+| ☑ | `r1-25` | A girl pointing into the distance beside a man with a backpack. | ✓ for 那儿 (over there). | ✓ 那儿 |
+| ☑ | `r2-pictures` | A: a businessman checking his watch · B: a bowl of rice · C: hands holding a wrapped present · D: a girl straining to hear · E: a young woman reading a book (example) · F: a boy holding a TV remote. | Answers 26 F, 27 C, 28 B, 29 D, 30 A. | 26 F, 27 C, 28 B, 29 D, 30 A (E is the example) |
 
 ## H11227 (scanned booklet)
 
 | Done | Picture | What the cut-out shows | Must get right | Answer |
 |---|---|---|---|---|
-| ☐ | `l1-1` | A woman holding a pile of folded towels. | ✕ for 做菜 (cook): no food or kitchen. | ✕ 做菜 |
-| ☐ | `l1-2` | A father hugging his young son. | ✕ for 爸爸和女儿 (dad and daughter): the child is clearly a boy. | ✕ 爸爸和女儿 |
-| ☐ | `l1-3` | A smiling woman in glasses holding a cup. | ✓ for 我的杯子 (my cup). | ✓ 我的杯子 |
-| ☐ | `l1-4` | Hands holding a clock that shows about 12:25. | ✕ for 六点零五分 (6:05): the clock must not show 6:05. | ✕ 六点零五分 |
-| ☐ | `l1-5` | Hands on a car steering wheel. | ✓ for 在开车 (driving). | ✓ 在开车 |
-| ☐ | `l2-6` | A: a delivery man holding a paper · B: a woman holding out a banana · C: a hand holding a cup of tea. | C correct (请喝茶, please have tea). | C 老师，请喝茶。 |
-| ☐ | `l2-7` | A: a bird perched on a finger · B: a man riding a bicycle · C: a couple sitting with a laptop. | C correct (这个电脑, this computer). | C 这个电脑怎么样？ |
-| ☐ | `l2-8` | A: two boys laughing · B: a mother reading with her child · C: two girls hugging. | B correct (哪个字不会读, which character can’t you read). | B 哪个字不会读？这个？ |
-| ☐ | `l2-9` | A: a basket of eggs · B: a girl at a table with one apple · C: a glass of milk on a checked cloth. | B correct (桌子上有一个苹果, an apple on the table). | B 桌子上有一个苹果。 |
-| ☐ | `l2-10` | A: a group of friends cheering in front of a TV · B: a boy jumping with a basketball · C: a teacher with students in a classroom. | A correct (在家看电视, watching TV at home). | A 他和同学在家看电视。 |
-| ☐ | `l3-pictures` | A: a basket of fruit · B: a pot of rice with a spoon · C: a man and a woman in suits shaking hands (example) · D: a woman holding up a dress · E: two people carrying a big box · F: a young man on the phone. | Answers 11 F, 12 A, 13 B, 14 D, 15 E. | 11 F, 12 A, 13 B, 14 D, 15 E (C is the example) |
+| ☑ | `l1-1` | A woman holding a pile of folded towels. | ✕ for 做菜 (cook): no food or kitchen. | ✕ 做菜 |
+| ☑ | `l1-2` | A father hugging his young son. | ✕ for 爸爸和女儿 (dad and daughter): the child is clearly a boy. | ✕ 爸爸和女儿 |
+| ☑ | `l1-3` | A smiling woman in glasses holding a cup. | ✓ for 我的杯子 (my cup). | ✓ 我的杯子 |
+| ☑ | `l1-4` | Hands holding a clock that shows about 12:25. | ✕ for 六点零五分 (6:05): the clock must not show 6:05. | ✕ 六点零五分 |
+| ☑ | `l1-5` | Hands on a car steering wheel. | ✓ for 在开车 (driving). | ✓ 在开车 |
+| ☑ | `l2-6` | A: a delivery man holding a paper · B: a woman holding out a banana · C: a hand holding a cup of tea. | C correct (请喝茶, please have tea). | C 老师，请喝茶。 |
+| ☑ | `l2-7` | A: a bird perched on a finger · B: a man riding a bicycle · C: a couple sitting with a laptop. | C correct (这个电脑, this computer). | C 这个电脑怎么样？ |
+| ☑ | `l2-8` | A: two boys laughing · B: a mother reading with her child · C: two girls hugging. | B correct (哪个字不会读, which character can’t you read). | B 哪个字不会读？这个？ |
+| ☑ | `l2-9` | A: a basket of eggs · B: a girl at a table with one apple · C: a glass of milk on a checked cloth. | B correct (桌子上有一个苹果, an apple on the table). | B 桌子上有一个苹果。 |
+| ☑ | `l2-10` | A: a group of friends cheering in front of a TV · B: a boy jumping with a basketball · C: a teacher with students in a classroom. | A correct (在家看电视, watching TV at home). | A 他和同学在家看电视。 |
+| ☑ | `l3-pictures` | A: a basket of fruit · B: a pot of rice with a spoon · C: a man and a woman in suits shaking hands (example) · D: a woman holding up a dress · E: two people carrying a big box · F: a young man on the phone. | Answers 11 F, 12 A, 13 B, 14 D, 15 E. | 11 F, 12 A, 13 B, 14 D, 15 E (C is the example) |
 | ☐ | `r1-21` | A slice of bread. | ✕ for 水 (water). | ✕ 水 |
 | ☐ | `r1-22` | A woman wrapped up in a knitted scarf and mittens. | ✕ for 热 (hot): must look cold. | ✕ 热 |
 | ☐ | `r1-23` | A boy with a school backpack. | ✓ for 学生 (student). | ✓ 学生 |

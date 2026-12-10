@@ -1631,10 +1631,10 @@ h1, h2, h3, h4, h5, h6,
 
 /* Keep the superadmin header warm and light; the default site header is dark. */
 .site-header.paper-header {
-  background: #f8f1df !important;
+  background: #ffffff !important;
   background-image: none !important;
-  border-bottom: 1px solid #e6dcc6 !important;
-  box-shadow: 0 6px 22px rgba(42, 35, 32, .08) !important;
+  border-bottom: 1px solid #e2e2e2 !important;
+  box-shadow: 0 6px 20px rgba(42, 35, 32, .06) !important;
 }
 :root.dark .site-header.paper-header {
   --ink: #2a2320;

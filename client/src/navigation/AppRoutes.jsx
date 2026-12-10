@@ -147,7 +147,7 @@ export default function AppRoutes({ user, studentAccess = { loaded: true, course
       <Route path="/email/reminders/unsubscribe" element={<ReminderUnsubscribe />} />
       <Route path="/" element={<HomeRoute user={user} home={home} />} />
       {/* The pinyin chart stays open to everyone; the other practice tools need approved access. */}
-      <Route path="/practice/pinyin" element={<PinyinPage onBack={onHome} isSuperAdmin={staff} backLabel="Back to home" />} />
+      <Route path="/practice/pinyin" element={<PinyinPage isSuperAdmin={staff} />} />
     </Route>
     <Route element={<AuthLayout />}>
       <Route path="/sign-in" element={<AuthPage user={user}><Login onLogin={onLogin} onBack={onHome} onSwitch={() => navigate(authPath('/register'))} onForgotPassword={() => navigate(authPath('/forgot-password'))} /></AuthPage>} />
