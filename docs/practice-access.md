@@ -6,9 +6,9 @@ This page covers who can use the practice studio, the mock tests and the courses
 
 | What | Visitor | Signed-in student | Student with approved free week | Student with a paid plan | Admin / superadmin |
 |---|---|---|---|---|---|
-| Pinyin chart (`/practice/pinyin`) | Yes | Yes | Yes | Yes | Yes |
+| Pinyin chart and home tone-pair explorer | Yes | Yes | Yes | Yes | Yes |
 | Other practice tools | Sign-in prompt | Can look, but the page is locked | Yes, for 7 days | Yes, while the plan lasts | Yes |
-| Mock test H11226 | No | Yes (always free) | Yes | Yes | Yes |
+| Designated free mock test (H11226 by default) | No | Yes | Yes | Yes | Yes |
 | Other mock tests | No | Locked | Yes, for 7 days | Yes, while the plan lasts | Yes |
 | Courses | No | Courses they subscribe to | Courses they subscribe to | Every published course | Yes |
 
@@ -46,7 +46,7 @@ An active course subscription also opens the practice studio and every mock test
 Where students find them:
 
 - **Home page.** The practice studio's red bar is the **HSK 1 free mock test**, shown only to guests
-  and students who can't open every mock test. It goes straight to H11226; a guest signs in first and
+  and students who can't open every mock test. It links to the currently designated free paper. A guest signs in first and
   lands on the paper, without the free-access prompt. Students with a free week, a plan or a course
   subscription, and staff, don't see the bar (`useShowsFreeMockTest`).
 - **HSK course pages.** Each course page lists its level's mock tests near the top
@@ -55,7 +55,7 @@ Where students find them:
 - **Levels.** Practice papers have no level field: the code gives it (`H1…` is HSK 1, `H2…` HSK 2),
   and a code that doesn't say counts as HSK 1 (`client/src/tests/mockTests.js`). Mock tests made in
   Test Studio use their `level`.
-- `/tests` still lists every mock test, with the request-access and plans banner.
+- `/tests` lists the mock tests with the request-access and plans banner. Both lists show five papers per page.
 
 ## Paid plans
 
@@ -90,7 +90,7 @@ Where students find them:
 
 - Students with course access don't get **HSK courses** in the header: My Courses lists every course on offer, with their progress.
 - The client works these out in `App.jsx` (`studentAccess`), and the routes are guarded in `navigation/AppRoutes.jsx` (`navigation/AccessLocked.jsx`). Staff always have them.
-- Recorded sessions access is decided by `server/utils/liveClassAccess.js`, from `User.liveClassAccess` and approved checkout payments with `liveClass`. `GET /api/recorded-sessions/access` reports it. A superadmin ticks **Joined live classes** in a student's access dialog (`PUT /api/students/:id/live-class`). A recording still has to be shared with the student to appear.
+- Recorded sessions access is decided by `server/utils/liveClassAccess.js`, from `User.liveClassAccess` and approved checkout payments with `liveClass`. `GET /api/recorded-sessions/access` reports it. A superadmin ticks **Joined live classes** in a student's access dialog (`PUT /api/students/:id/live-class`). A recording still has to be shared with the student to appear. Superadmins manage the sessions and their recipients under **Admin → Recorded sessions**. The student list and watch endpoints are `GET /api/recorded-sessions/mine` and `GET /api/recorded-sessions/:id/watch`.
 
 ## Managing students
 

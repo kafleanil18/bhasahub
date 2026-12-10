@@ -44,7 +44,7 @@ async function prepare(page, { empty = false, broken = false, failSave = false, 
   return { saved, posts: () => posts };
 }
 async function start(page) {
-  await page.goto('/practice/tones'); await page.getByRole('button', { name: 'Single syllables', exact: true }).click();
+  await page.goto('/practice/tones/quiz'); await page.getByRole('button', { name: 'Single syllables', exact: true }).click();
 }
 async function answer(page, tone) {
   const option = page.getByRole('radio', { name: new RegExp(`Tone ${tone}`) });
@@ -56,7 +56,8 @@ test('audio unlocks four choices, a full round shows correct/wrong results and p
   await page.goto('/');
   await expect(page.getByRole('button', { name: /^Tone listening/ })).toHaveCount(0);
   await page.getByRole('button', { name: /Pinyin & tones Build a clear foundation/ }).click();
-  await page.getByRole('link', { name: 'Practice identifying tones' }).click();
+  await page.getByRole('link', { name: 'Identifying tones' }).click();
+  await page.getByRole('link', { name: 'Practice tones for a score' }).click();
   await page.getByRole('button', { name: 'Single syllables', exact: true }).click();
   await expect(page.getByRole('radio')).toHaveCount(4);
   await expect(page.getByRole('button', { name: 'Check tone', exact: true })).toHaveCount(0);
@@ -107,14 +108,14 @@ test('broken audio can be skipped without grading or counting', async ({ page })
 });
 
 test('empty bank is explained', async ({ page }) => {
-  await prepare(page, { empty: true }); await page.goto('/practice/tones');
+  await prepare(page, { empty: true }); await page.goto('/practice/tones/quiz');
   await expect(page.getByRole('button', { name: /^Single syllables/ })).toBeDisabled();
   await expect(page.getByText('No recordings yet')).toBeVisible();
 });
 
 test('tone practice requires sign-in on direct visits', async ({ page }) => {
-  await prepare(page, { signedIn: false }); await page.goto('/practice/tones');
-  await expect(page).toHaveURL(/\/sign-in\?next=%2Fpractice%2Ftones/);
+  await prepare(page, { signedIn: false }); await page.goto('/practice/tones/quiz');
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fpractice%2Ftones%2Fquiz/);
 });
 
 test('phone layout and keyboard tone selection work', async ({ page }) => {
@@ -203,7 +204,7 @@ test('one tone selection submits once even if clicked repeatedly', async ({ page
 
 test('students can limit a round to chosen syllables from the Pinyin Chart', async ({ page }) => {
   const context = await prepare(page);
-  await page.goto('/practice/tones');
+  await page.goto('/practice/tones/quiz');
   await page.getByText('Options').click();
   const picker = page.getByRole('group', { name: 'Choose syllables to practise' });
   await expect(picker.getByRole('checkbox')).toHaveCount(2);

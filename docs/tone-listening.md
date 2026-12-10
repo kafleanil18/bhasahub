@@ -1,6 +1,6 @@
 # Tone listening practice
 
-Open **Pinyin & tones → Practice identifying tones** on the pinyin chart. Tone listening is not a separate homepage card. Sign-in is required so checked answers can be saved.
+The public pinyin tools have three views. **Pinyin Chart** has searchable tone playback. **Learn** explains initials, finals and the four tones. **Identifying tones** (`/practice/tones`) lets visitors explore and hear tone pairs without signing in. The **Practice tones for a score** link opens `/practice/tones/quiz`, which requires sign-in and practice access.
 
 Questions use the existing teacher pinyin recordings. Only recordings with an audio URL and tone 1–4 are included; synthesized speech is not used as a substitute. A round contains up to ten different recordings. Each recording plays automatically when its question opens. Selecting one of the four tones immediately submits the answer; there is no separate Check tone button. A replay button remains available if the browser blocks autoplay. Feedback identifies the recorded tone, highlights a correct answer in green, and plays a distinct correct/wrong chime. Correct answers advance after 1.2 seconds; incorrect answers show the recorded tone for 2.4 seconds before advancing automatically. Answer sounds can be muted for the current round. The results screen lists each checked answer and the round's accuracy. Skips are ungraded.
 
@@ -8,4 +8,6 @@ Questions use the existing teacher pinyin recordings. Only recordings with an au
 
 My Progress has a separate **Tone listening** card showing unique recordings answered, first-answer accuracy, last practiced, and correct/attempted counts and accuracy for each of the four tones. The deterministic per-user recording key prevents retries, repeated rounds, and concurrent answers from increasing the unique count or overwriting the first answer. **Reset count** uses the existing confirmation and clears this studio's history and tone breakdown only. Studio practice contributes to the learning streak.
 
-If the bank is empty, add recordings through the pinyin chart's teacher recording controls. The cloud-to-local content importer includes pinyin recordings, once its source connection is configured.
+The public **Explore tone pairs** card below the home practice studio starts collapsed. It lets visitors browse tone combinations and hear example words. It uses `GET /api/tone-practice/pairs/explore`, which includes the tones for reference. The scored tone-pair exercise is on `/practice/tones/quiz` and uses its own question and answer endpoints.
+
+If the recording bank is empty, add recordings through the pinyin chart's teacher recording controls. The cloud-to-local content importer includes pinyin recordings, once its source connection is configured.

@@ -153,14 +153,15 @@ Then, on the API host:
 
 Test on the new addresses while the old site keeps running. Sign in with a test student and a superadmin, and check:
 
-- [ ] Home, pricing, About HSK and privacy pages load. A direct visit to a deep link such as `/practice/numbers` loads, not a 404.
+- [ ] Home, pricing, About HSK, FAQ and privacy pages load. A direct visit to a deep link such as `/practice/numbers` loads, not a 404.
 - [ ] Register with an email code (proves email works with the new sender), sign in, sign out, and reset a password. The reset link must open the new domain.
 - [ ] Google sign-in works on the new domain.
 - [ ] A course lesson plays its video and audio (Cloudinary media).
-- [ ] The pinyin chart plays recordings. Numbers, tones and listening speak (Azure voice, if enabled).
+- [ ] The public pinyin chart and home tone-pair explorer play audio. Check numbers, listening and measure-word playback with Azure enabled if configured.
 - [ ] Request access as the student, approve it in the superadmin notifications bell, and see the practice page unlock.
-- [ ] Mock test H11112 shows all its pictures. Take a mock test, submit it, and print the result.
-- [ ] Choose a plan. The plan-request email arrives and its link opens `https://www.example.com/admin/subscriptions`.
+- [ ] The home card opens the designated free mock after sign-in. Check H11112’s pictures, submit a test and print the result.
+- [ ] Submit a test payment screenshot through checkout. Confirm the plan-request email opens `https://www.example.com/admin/subscriptions` and approval unlocks access.
+- [ ] Share a recorded session with an eligible test student and open it from `/recorded-sessions`.
 - [ ] Upload a picture in Test Studio (proves `CLOUDINARY_URL`).
 - [ ] Send a practice reminder email to the test student. Its unsubscribe link opens the new domain.
 - [ ] Turn on push reminders. Run the workflow manually (GitHub → Actions → Daily practice reminders → Run workflow) after updating `API_URL` for the test.
@@ -222,6 +223,7 @@ EMAIL_FROM=Xiao Ao <no-reply@example.com>   # if email is set by environment rat
 AZURE_SPEECH_KEY=<recommended>
 AZURE_SPEECH_REGION=<recommended>
 ADMIN_CODE=<unchanged>
+TRUST_PROXY=<number of proxies in front of Express, defaults to 1>
 GEMINI_API_KEY=<unchanged, optional>
 ```
 

@@ -1,0 +1,37 @@
+.pinyin-landscape-wrap {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.pinyin-landscape {
+  position: sticky;
+  top: var(--pz-header-h, 0px);
+  height: calc(100svh - var(--pz-header-h, 0px));
+  background: url('/images/pinyin-landscape-light.webp') center bottom / cover no-repeat;
+}
+:root.dark .pinyin-landscape {
+  background-image: linear-gradient(#18080938, #18080918), url('/images/pinyin-landscape-dark.webp');
+}
+
+.pinyin-landscape .dragon-ornament {
+  --dragon-width: clamp(205px, 19vw, 350px);
+  position: absolute;
+  right: min(-12px, calc((100% - var(--pz-chart-width)) / 2 - var(--dragon-width) + 10px));
+  top: 20%;
+  width: var(--dragon-width);
+  opacity: .34;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+:root.dark .pinyin-landscape .dragon-ornament {
+  filter: url("/images/dragon-red-filter.svg#crimson");
+  opacity: .65;
+  mix-blend-mode: normal;
+}
+
+@media (max-width: 1050px) {
+  .pinyin-landscape .dragon-ornament { display: none; }
+}

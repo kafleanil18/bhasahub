@@ -317,3 +317,38 @@ test('the home page always shows every practice tool, for guests too', async ({ 
   }
   await expect(page.getByRole('button', { name: /Show all .* practice tools/ })).toHaveCount(0);
 });
+
+test('the burgundy landscape is confined to dark mode on home and the student dashboard', async ({ page }, testInfo) => {
+  await prepare(page, 'student');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const hero = page.locator('.home-hero');
+  const welcome = page.locator('.learning-welcome');
+  const landscape = /midnight-burgundy-landscape\.webp/;
+
+  await expect(hero).toHaveCSS('background-image', 'none');
+  await page.locator('.header-right .theme-toggle-compact').click();
+  await expect.poll(() => hero.evaluate(element => getComputedStyle(element, '::before').backgroundImage)).toMatch(landscape);
+  await expect.poll(() => hero.evaluate(element => getComputedStyle(element, '::before').maskImage)).toContain('rgba(0, 0, 0, 0)');
+  const courseSection = page.locator('#courses');
+  await expect(courseSection).toHaveCSS('opacity', '1');
+  await expect(courseSection.locator('.course-card')).toHaveCSS('opacity', '1');
+  await expect(page.locator('#practice-studio')).toHaveCSS('background-image', /linear-gradient/);
+  await page.screenshot({ path: testInfo.outputPath('landing-burgundy.png') });
+  const artworkOpacity = () => hero.evaluate(element => Number(getComputedStyle(element, '::before').opacity));
+  await expect(hero).toHaveCSS('position', 'fixed');
+  await expect.poll(artworkOpacity).toBe(1);
+  await hero.evaluate(element => window.scrollTo({ top: element.offsetHeight / 2, behavior: 'instant' }));
+  await expect.poll(async () => {
+    const opacity = await artworkOpacity();
+    return opacity > 0 && opacity < 1;
+  }).toBe(true);
+  await courseSection.evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
+  await expect.poll(artworkOpacity).toBe(0);
+
+  await page.goto('/my-courses');
+  await expect(welcome).toHaveCSS('background-image', landscape);
+  await page.screenshot({ path: testInfo.outputPath('my-courses-burgundy.png') });
+  await page.locator('.header-right .theme-toggle-compact').click();
+  await expect(welcome).toHaveCSS('background-image', 'none');
+});

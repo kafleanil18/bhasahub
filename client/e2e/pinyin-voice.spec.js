@@ -49,7 +49,7 @@ test('every tone in the pinyin chart is spoken with the Google Mandarin voice', 
   await prepare(page);
   await page.locator('td.pinyin-syllable', { hasText: /^ma$/ }).click();
   for (const [mark, character] of [['mā', '妈'], ['má', '麻'], ['mǎ', '马'], ['mà', '骂']]) {
-    const button = page.locator('.pinyin-tone-btn', { hasText: mark });
+    const button = page.locator('.pinyin-tone-card', { hasText: mark });
     await expect(button).toContainText(character);
     await button.click();
   }
@@ -57,51 +57,52 @@ test('every tone in the pinyin chart is spoken with the Google Mandarin voice', 
   expect(await page.evaluate(() => window.__beeps)).toBe(0);
 
   // ü syllables are found too.
+  await page.keyboard.press('Escape');
   await page.locator('td.pinyin-syllable', { hasText: /^lü$/ }).click();
-  await page.locator('.pinyin-tone-btn', { hasText: 'lǚ' }).click();
+  await page.locator('.pinyin-tone-card', { hasText: 'lǚ' }).click();
   await expect.poll(() => page.evaluate(() => window.__spoken.at(-1).text)).toBe('吕');
 });
 
 test('a sound with no Chinese character keeps the pitch beep, and teacher recordings still come first', async ({ page }) => {
   await prepare(page, [{ _id: 'r1', syllable: 'ma', tone: 1, audioUrl: '/teacher-ma1.webm' }]);
   await page.locator('td.pinyin-syllable', { hasText: /^zhong$/ }).click();
-  await page.locator('.pinyin-tone-btn', { hasText: 'zhóng' }).click();
+  await page.locator('.pinyin-tone-card', { hasText: 'zhóng' }).click();
   await expect.poll(() => page.evaluate(() => window.__beeps)).toBe(1);
   expect(await page.evaluate(() => window.__spoken.length)).toBe(0);
 
   let requested = false;
+  await page.keyboard.press('Escape');
   await page.route('**/teacher-ma1.webm', r => { requested = true; return r.fulfill({ status: 404 }); });
   await page.locator('td.pinyin-syllable', { hasText: /^ma$/ }).click();
-  await page.locator('.pinyin-tone-btn', { hasText: 'mā' }).click();
+  await page.locator('.pinyin-tone-card', { hasText: 'mā' }).click();
   await expect.poll(() => requested).toBe(true);
 });
 
 test('the male voice uses the server voice when it is set up, and the choice is remembered', async ({ page }) => {
   const { ttsRequests } = await prepare(page, [], { serverMale: true });
+  await page.getByRole('button', { name: 'Male voice', exact: true }).click();
   await page.locator('td.pinyin-syllable', { hasText: /^ma$/ }).click();
-  await page.getByRole('button', { name: /Male voice/ }).click();
-  await page.locator('.pinyin-tone-btn', { hasText: 'mǎ' }).click();
+  await page.locator('.pinyin-tone-card', { hasText: 'mǎ' }).click();
   await expect.poll(() => ttsRequests.length).toBe(1);
   expect(ttsRequests[0]).toMatchObject({ text: '马', speaker: 'B' });
   expect(await page.evaluate(() => window.__spoken.length)).toBe(0);
   expect(await page.evaluate(() => localStorage.getItem('mandarinVoiceGender'))).toBe('male');
   await page.reload();
-  await page.locator('td.pinyin-syllable', { hasText: /^ma$/ }).click();
-  await expect(page.getByRole('button', { name: /Male voice/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Male voice', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('without the server voice, a male device voice is used, otherwise the page says so', async ({ page }) => {
+test('without the server voice, a male device voice is used', async ({ page }) => {
   await prepare(page, [], { deviceMale: true, gender: 'male' });
   await page.locator('td.pinyin-syllable', { hasText: /^ma$/ }).click();
-  await page.locator('.pinyin-tone-btn', { hasText: 'mà' }).click();
+  await page.locator('.pinyin-tone-card', { hasText: 'mà' }).click();
   await expect.poll(() => page.evaluate(() => window.__spoken.at(-1))).toEqual({ text: '骂', voice: 'Microsoft Yunxi Online (Natural) - Chinese (Mainland)' });
   await expect(page.getByText('A male Mandarin voice isn’t available yet')).toHaveCount(0);
 });
 
-test('when no male voice exists the female voice plays and a note explains why', async ({ page }) => {
+test('when no male voice exists pinyin plays the female voice without showing a note', async ({ page }) => {
   await prepare(page, [], { gender: 'male' });
   await page.locator('td.pinyin-syllable', { hasText: /^ma$/ }).click();
-  await expect(page.getByText('A male Mandarin voice isn’t available yet, so you’ll hear the female voice.')).toBeVisible();
-  await page.locator('.pinyin-tone-btn', { hasText: 'mā' }).click();
+  await expect(page.getByText('A male Mandarin voice isn’t available yet')).toHaveCount(0);
+  await page.locator('.pinyin-tone-card', { hasText: 'mā' }).click();
   await expect.poll(() => page.evaluate(() => window.__spoken.at(-1))).toEqual({ text: '妈', voice: 'Google 普通话（中国大陆）' });
 });

@@ -13,6 +13,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect, useCallback, useRef, lazy, startTransition, Suspense } from 'react';
 import './home.css';
 import './flag-theme.css';
+import './styles/burgundy-theme.css';
 import { forgetPushDevice } from './pwa/usePushReminders';
 import InkLoader from './components/InkLoader';
 import usePracticeTimer from './dashboard/practiceTimer';

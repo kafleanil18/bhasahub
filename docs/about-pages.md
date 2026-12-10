@@ -22,7 +22,7 @@ The server stores only the fields that differ from those defaults, so:
 - a new field shows its default until someone edits it.
 
 The team on About Xiao Ao comes from **Admin > Teachers**. The HSK level table, exam skills, booking
-steps and the FAQ stay in code.
+steps and the FAQ stay in code. The FAQ has its own public page at `/faq`, linked alongside About HSK in the header.
 
 ## API
 

@@ -50,7 +50,7 @@ const choose = async (page, syllable, tone) => {
 
 test('both syllables are answered, tone changes are explained, and progress shows attempted words', async ({ page }) => {
   const context = await prepare(page);
-  await page.goto('/practice/tones');
+  await page.goto('/practice/tones/quiz');
   await page.getByRole('button', { name: 'Tone pairs', exact: true }).click();
   await expect(page.getByRole('radio')).toHaveCount(8);
   const first = await page.locator('.tone-pair-word [lang="zh-CN"]').textContent();
@@ -79,7 +79,7 @@ test('both syllables are answered, tone changes are explained, and progress show
 
 test('tone-change focus only uses rule words and save failures can be retried', async ({ page }) => {
   const context = await prepare(page, { failSave: true });
-  await page.goto('/practice/tones');
+  await page.goto('/practice/tones/quiz');
   await page.getByText('Options').click();
   await page.getByRole('checkbox', { name: /Tone changes only \(1 word\)/ }).check();
   await page.getByRole('button', { name: 'Tone pairs', exact: true }).click();
@@ -96,13 +96,13 @@ test('tone-change focus only uses rule words and save failures can be retried', 
 test('without recordings or a Mandarin device voice, tone pairs explain what is needed', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(window, 'speechSynthesis', { value: undefined }); });
   await prepare(page, { pairList: pairs.map(pair => ({ ...pair, audioUrl: '' })) });
-  await page.goto('/practice/tones');
+  await page.goto('/practice/tones/quiz');
   await expect(page.getByText('Tone pairs need a teacher recording or a Mandarin voice')).toBeVisible();
 });
 
 test('tone pair choices fit a phone screen', async ({ page }) => {
   await prepare(page); await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto('/practice/tones'); await page.getByRole('button', { name: 'Tone pairs', exact: true }).click();
+  await page.goto('/practice/tones/quiz'); await page.getByRole('button', { name: 'Tone pairs', exact: true }).click();
   await expect(page.getByRole('radio').first()).toBeEnabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
@@ -120,7 +120,7 @@ test('tone pairs without a recording are spoken with the Google Mandarin voice w
     Object.defineProperty(window, 'speechSynthesis', { value: synth });
     window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
   });
-  await page.goto('/practice/tones');
+  await page.goto('/practice/tones/quiz');
   await page.getByRole('button', { name: 'Tone pairs', exact: true }).click();
   await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBeGreaterThan(0);
   const spoken = await page.evaluate(() => window.__spoken[0]);

@@ -2,7 +2,7 @@
 
 Xiao Ao is a Chinese-learning site: HSK courses, a practice studio, HSK 1 mock tests and an admin area. The repository is called BhasaHub. This page gives an overview of the whole system and links to the detailed docs.
 
-Last reviewed: 25 November 2026, at commit `0d69b2b`.
+Last reviewed against `main` at commit `511fce5` (9 December 2026).
 
 ## How the system fits together
 
@@ -28,16 +28,16 @@ The client finds the API through `window.API_BASE_URL`, which is set in `client/
 | Role | Can do |
 |---|---|
 | Visitor | Home page, pricing, About HSK, the pinyin chart, the privacy pages and Terms of Service |
-| Student | Courses they have access to, progress, the free H11226 mock test. The practice studio and every other mock test need a free week, a plan or an active course subscription. |
+| Student | Courses and progress according to access, plus the designated free mock test. The full studio and mock catalog require a free week, a plan or an active course subscription. Live-class students can watch recordings shared with them. |
 | Admin | Every course (including unpublished ones), practice tool and mock test, plus Test Studio (preview and publish papers) and Subscriptions |
-| Superadmin | Everything: courses, students, users, recordings, mock-test editing, email settings, reminders, audit log |
+| Superadmin | Full administration, including courses, users, payment details, recorded sessions, mock-test editing, email settings, reminders and the audit log |
 
 ## Features and where they live
 
 ### Access, free week and plans
-- The practice studio and every mock test are open during a free week, an active plan or an active course subscription. Otherwise the practice pages show a lock panel. H11226 is always free.
+- The full practice studio and published mock tests are open during a free week, an active plan or an active course subscription. Otherwise the practice pages show a lock panel. One published HSK 1 paper is free to signed-in students. H11226 is the default and a superadmin can change the selection.
 - Students request the free week when they sign in. It lasts 7 days, can be used once, and starts when a superadmin approves it.
-- Paid plans (1, 3 or 6 months, in Nepali rupees) are requested on `/pricing`. A superadmin starts the plan once the payment arrives, and it unlocks every course, the practice studio and every mock test.
+- Paid plans (1, 3 or 6 months, in Nepali rupees) use bank transfer or merchant QR checkout on `/pricing`, with a required payment screenshot and optional live-class add-on. Superadmins review the proof, start the plan, and can edit pricing and payment details. A plan unlocks all published courses, the practice studio and all published mock tests.
 - Details: [practice-access.md](practice-access.md).
 
 ### Admin notifications
@@ -54,24 +54,25 @@ The client finds the API through `window.API_BASE_URL`, which is set in `client/
 - From there, superadmins can also grant, extend or revoke a student's free week or plan.
 
 ### Practice studio
-These pages need approved access, except the pinyin chart, which is public:
+The home page has a public **Explore tone pairs** chart, collapsed by default. The pinyin chart is public as well. The scored tone exercises and the other studio pages require practice access.
 
 | Page | URL | Doc |
 |---|---|---|
 | Pinyin chart | `/practice/pinyin` | — |
-| Tone listening and tone pairs | `/practice/tones` | [tone-listening.md](tone-listening.md) |
+| Public tone-pair explorer | `/practice/tones` | [tone-listening.md](tone-listening.md) |
+| Scored tone listening and tone pairs | `/practice/tones/quiz` | [tone-listening.md](tone-listening.md) |
 | Character tracing | `/practice/characters` | — |
 | Listening | `/practice/listening` | — |
 | Sentence builder | `/practice/sentences` | [sentence-builder.md](sentence-builder.md) |
 | Measure words | `/practice/measure-words` | [measure-word-practice.md](measure-word-practice.md) |
 | Everyday Chinese numbers | `/practice/numbers` | [everyday-chinese-numbers.md](everyday-chinese-numbers.md) |
 | Listening dictation | `/practice/dictation` | [listening-dictation.md](listening-dictation.md) |
-| Conversations | `/practice/conversations` | — |
+| Conversations | `/practice/conversations` | HSK 1 and 2 chat-style dialogues. The level switch remembers the last lesson at each level. Line recordings have playback priority. |
 
 New students can take a guided studio tour (`client/src/home/StudioTour.jsx`). It's offered after sign-in and from the footer.
 
 ### Mandarin voices
-The pinyin, tones, listening and numbers pages share one speaker (`client/src/practice/useMandarinSpeaker.js`), which tries voices in this order:
+Pinyin, tones, listening, numbers and measure-word practice use the shared speaker (`client/src/practice/useMandarinSpeaker.js`), which tries voices in this order:
 
 1. **Uploaded teacher recordings**, where a page has them: the pinyin chart, tone pairs, sentences and conversations.
 2. **The server's Azure voice**, when `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` are set: female `zh-CN-XiaoxiaoNeural` or male `zh-CN-YunxiNeural`. It sounds the same on every browser and device.
@@ -80,29 +81,35 @@ The pinyin, tones, listening and numbers pages share one speaker (`client/src/pr
 Students choose the female or male voice with the switch on each page, and the choice is remembered.
 
 ### HSK 1 mock tests
-- Five built-in papers: H11226, H10901, H11556, H11221 and H11112. Superadmins can also create papers in **Test Studio**.
-- H11226 is free for every signed-in student. The other papers need approved access.
-- Superadmins can edit, soft-delete and restore any paper, and upload new pictures.
+- The repo bundles 27 HSK 1 papers. The 4-paper and 18-paper batches are unpublished by default. Superadmins can add papers in **Test Studio**.
+- Students find mock tests on the corresponding HSK course page and in `/tests`, with five results per page. The home practice studio links eligible visitors and students to the currently designated free paper.
+- **Manage tests** lets staff preview papers and sort by paper number or date added. Superadmins can select the free paper, edit, soft-delete and restore papers, and upload pictures.
 - **Print / save result** prints only the score card.
 - Details: [hsk1-test-portal.md](hsk1-test-portal.md). To add a paper, follow [adding-hsk-mock-test.md](adding-hsk-mock-test.md). Per-paper notes: [h11226](hsk1-test-portal.md), [h10901](h10901-test-portal.md), [h11221](h11221-test-portal.md), [h11112](h11112-test-portal.md), [H11009–H11552](hsk1-papers-h11009-h11332-h11440-h11552.md), [the 18 papers added 30 Nov 2026](hsk1-papers-batch-2026-11-30.md). Pictures still to redraw with Canva: [worklist](hsk1-batch-2026-11-30-canva-picture-list.md).
 
 ### Courses
 - HSK courses with lessons, vocabulary, slides and quizzes.
 - Course access comes from a course subscription or an active plan.
-- The HSK 1 grammar course is installed by a script: see [hsk1-grammar-course.md](hsk1-grammar-course.md).
+- Installable course content includes [HSK 1 grammar](hsk1-grammar-course.md) and [HSK 2 vocabulary and grammar](hsk2-grammar-course.md), with 8 vocabulary lessons and 15 grammar modules in HSK 2.
+- **My Progress** combines course completion charts, practice activity and results. The daily streak counts a day after one minute of learning. The configurable daily goal defaults to ten minutes.
+- **Recorded sessions** (`/recorded-sessions`) lists recordings shared with eligible live-class students. Superadmins manage recordings and recipients in `/admin/recorded-sessions`. [Access and checkout](practice-access.md#what-students-see).
 
 ### Public pages
 - **Home** (`/`).
 - **Pricing** (`/pricing`).
-- **About HSK** (`/about-hsk`): a level explorer, FAQ and an interactive Chinese roadmap.
-- **Privacy** (`/privacy`) and **Cookies & browser storage** (`/cookies`).
+- **About HSK** (`/about-hsk`) has a level explorer and interactive roadmap. **FAQ** lives at `/faq`. **About Xiao Ao** (`/about`) is visible to the public when enabled by a superadmin.
+- **Privacy** (`/privacy`), **Cookies & browser storage** (`/cookies`) and **Terms of Service** (`/terms`).
 
 ### Contact and footer
 - Live-class enquiries go to WhatsApp and Viber links. The number comes from `client/src/components/contactPhone.js`, and `VITE_CONTACT_PHONE` overrides it.
 - Every page except sign-in, register and reset password shows the same footer: courses, practice studio, About HSK, pricing plans, live class inquiry, social links, and links to the Privacy Policy, cookies page and Terms of Service.
 - On phones, the menu adds Home for everyone, plus Pinyin practice and Live class inquiry for visitors who aren't signed in.
 
-### Loading screen
+### Sessions and API calls
+
+The client uses `client/src/lib/apiClient.js` for API requests and handles expired sessions centrally. Password changes and resets invalidate older tokens. The browser signs users out after two hours of inactivity, with activity shared across tabs. Admin routes display the not-found page for users without the required role. The API enforces authorization and uses visitor-based rate limits on protected flows.
+
+## Loading screen
 - An ink-brush ensō circle with "Loading" and 加载中.
 - The first-paint copy and all its styles are in `client/index.html`, so it shows before any JavaScript loads. `client/src/components/InkLoader.jsx` reuses those styles.
 - A page shows at most one loader. Pages that wait for server data call `useInitialLoad(loading, message)` from `client/src/navigation/pageLoad.js`. The `PageLoadGate` in each layout keeps the page hidden under the loader until all of its first loads finish, so the requests run together and the page appears complete. It stops waiting after 12 seconds.
@@ -134,7 +141,7 @@ Setting up a new computer: [new-device-migration.md](new-device-migration.md). C
 
 ## Known gaps
 
-- **Numbers, tones and listening have no uploaded recordings to fall back on.** Without the Azure voice, they depend on the browser having a Mandarin voice.
+- **Synthesized audio needs an available voice.** Numbers and other synthesized prompts rely on a browser Mandarin voice when Azure is unavailable. Single-tone listening uses teacher pinyin recordings, and tone pairs can use uploaded recordings when available.
 - **Render's free plan sleeps.** The first request after a quiet period takes about a minute.
 
 ## Other docs

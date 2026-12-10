@@ -1,14 +1,27 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { recordStudioActivity } from './recordStudioActivity';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { mediaUrl } from '../utils/mediaUrl';
 import useMandarinSpeaker from './useMandarinSpeaker';
 import VoiceSwitch from './VoiceSwitch';
+import SpotlightTour from '../components/SpotlightTour';
+import TonePairsExplore from './TonePairsExplore';
+import PinyinLandscape from './PinyinLandscape';
+import { practicePaths, toneExplorerPath, toneQuizPath } from '../navigation/paths';
 import { toneCharacter } from './pinyinToneChars';
 import Icon from '../components/Icon';
 import { apiFetch } from '../lib/apiClient';
 
 const API = (window.API_BASE_URL || '') + '/api';
+
+const PINYIN_TOUR_STEPS = [
+  { selector: '[data-pinyin-tour="search"]', title: 'Find a syllable', tip: 'Type a syllable like ni. Use v for ü, and press Enter to play the first match.' },
+  { selector: '[data-pinyin-tour="tones"]', title: 'Choose a tone', tip: 'Show tones opens all four tones for a syllable. Pick T1–T4 to hear just that tone.' },
+  { selector: '[data-pinyin-tour="voice"]', title: 'Choose a voice', tip: 'Switch between Female voice and Male voice. Your choice is saved across practice tools.' },
+  { selector: '[data-pinyin-tour="chart"]', title: 'Play sounds from the chart', tip: 'Initials run down the left and finals run across the top. Tap a syllable to hear it. Swipe or scroll sideways for more finals.' },
+  { selector: '[data-pinyin-tour="learn"]', title: 'Read the pinyin guide', tip: 'Open Learn for an introduction to initials, finals and the four tones.' },
+  { selector: '[data-pinyin-tour="practice"]', title: 'Test your ear', tip: 'Open Identifying tones to explore how tones change in two-syllable words and hear examples.' },
+];
 
 const DEFAULT_INITIALS = ['', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'zh', 'ch', 'sh', 'r', 'z', 'c', 's'];
 const DEFAULT_FINALS = [
@@ -248,9 +261,14 @@ function extForMimeType(mimeType) {
   return 'webm';
 }
 
-function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
+function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTones = false }) {
+  const [params] = useSearchParams();
+  const { pathname } = useLocation();
+  const chartPath = viewTones ? practicePaths.pinyin : pathname;
+  const view = viewTones ? 'tones' : params.get('view') === 'learn' ? 'learn' : 'chart';
+  const showChart = view === 'chart';
   const [selected, setSelected] = useState(null);
-  const [showGuide, setShowGuide] = useState(false);
+  const [showTour, setShowTour] = useState(false);
   const [query, setQuery] = useState('');
   // 0 = "Show tones": a click opens the four-tone window. 1–4 = a click
   // plays that tone straight away, and the chart shows that tone's marks.
@@ -337,6 +355,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
   const streamRef = useRef(null);
 
   useEffect(() => {
+    if (!showChart) return;
     apiFetch(`${API}/pinyin-recordings`)
       .then((res) => res.json())
       .then((data) => {
@@ -356,7 +375,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
         if (Array.isArray(data.syllables)) setSyllables(data.syllables);
       })
       .catch(() => {});
-  }, []);
+  }, [showChart]);
 
   const syllableMap = {};
   syllables.forEach((s) => { syllableMap[`${s.initial}|${s.final}`] = s.syllable; });
@@ -601,94 +620,170 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
   return (
     <section className={`pinyin-table-page ${dialogOpen ? 'has-dialog' : ''}`} ref={pageRef}>
       <style>{`
-        /* Light theme: pastel palette. The site's own colour variables are
-           also re-pointed here, so every button and bar inside the page
-           (record, admin, manage panel) picks up the soft pinks instead of
-           the site's red, green and gold. */
         .pinyin-table-page {
-          --pz-rose: #c2457c;
-          --pz-rose-deep: #8a2e55;
-          --pz-ink: #3b2a32;
-          --pz-muted: #8c6f7b;
-          --pz-line: rgba(228, 142, 172, 0.42);
-          --pz-line-soft: rgba(228, 142, 172, 0.22);
-          --pz-cell: rgba(255, 251, 249, 0.78);
-          --pz-cell-empty: rgba(255, 246, 244, 0.38);
-          --pz-head: #f6c4d5;
-          --pz-head-u: #f9cdbd;
-          --pz-initial: #fadbe5;
-          --pz-bg: linear-gradient(100deg, #fce6ef 0%, #fde9e1 50%, #fdf5da 100%);
-          --pz-panel: rgba(255, 249, 247, 0.94);
-          --pz-gap: #fce6ef;
-          --pz-hover: #fde3ec;
-          --pz-accent-soft: #fbd6e2;
-          --pz-hl: #fbd0de;
-          --pz-glass: rgba(253, 236, 240, 0.62);
-          --pz-glass-field: rgba(255, 250, 250, 0.55);
-          --seal: #c2457c;
-          --accent-red: #ad3a6c;
-          --jade: #b4577f;
-          --gold: #cf8466;
-          --card: #fff9f7;
-          --paper: #fff4f3;
-          --rice: #fde3ec;
-          --line: rgba(228, 142, 172, 0.42);
-          --mist: #8c6f7b;
-          --ink: #3b2a32;
+          --pz-chart-width: 1120px;
+          --pz-rose: #ad2b20;
+          --pz-rose-deep: #802820;
+          --pz-ink: #2c211f;
+          --pz-muted: #6e5650;
+          --pz-line: #dfc5b6;
+          --pz-line-soft: #ead9ce;
+          --pz-cell: #fff9f2;
+          --pz-cell-empty: #f6eee6;
+          --pz-head: #ecd4bc;
+          --pz-head-u: #ecd8c9;
+          --pz-initial: #f4e5d6;
+          --pz-bg: linear-gradient(155deg, #fffdf8fa, #f8f0e6f7);
+          --pz-panel: #fffaf3;
+          --pz-fold-cutout: #f2eae0;
+          --pz-gap: #fcf7ee;
+          --pz-hover: #f4ded0;
+          --pz-accent-soft: #f4ddd2;
+          --pz-hl: #f3c6b6;
+          --pz-glass: #fff8f0f5;
+          --pz-glass-field: #f6ebe1;
+          --seal: #ad2b20;
+          --accent-red: #ad2b20;
+          --accent-red-text: #ad2b20;
+          --jade: #862e23;
+          --gold: #966026;
+          --card: var(--pz-panel);
+          --paper: #fcf8f1;
+          --rice: #f5e8da;
+          --line: var(--pz-line);
+          --mist: var(--pz-muted);
+          --ink: var(--pz-ink);
           position: relative;
           z-index: 1;
-          padding: 24px 0 60px;
+          min-height: min(800px, 82svh);
           color: var(--ink);
-          transition: background 0.2s ease, color 0.2s ease;
+          background: var(--paper);
         }
         :root.dark .pinyin-table-page {
-          --pz-rose: #f08cb4;
-          --pz-rose-deep: #f6b6cf;
-          --pz-ink: var(--ink);
-          --pz-muted: #b9a2ad;
-          --pz-line: rgba(240, 140, 180, 0.3);
-          --pz-line-soft: rgba(240, 140, 180, 0.15);
-          --pz-cell: rgba(255, 255, 255, 0.045);
-          --pz-cell-empty: rgba(255, 255, 255, 0.015);
-          --pz-head: rgba(240, 140, 180, 0.22);
-          --pz-head-u: rgba(245, 170, 140, 0.22);
-          --pz-initial: #3a2631;
-          --pz-bg: linear-gradient(100deg, #2b1f26 0%, #2c2224 50%, #2b2720 100%);
-          --pz-panel: rgba(40, 30, 36, 0.95);
-          --pz-gap: #2b1f26;
-          --pz-hover: rgba(240, 140, 180, 0.16);
-          --pz-accent-soft: rgba(240, 140, 180, 0.2);
-          --pz-hl: rgba(240, 140, 180, 0.28);
-          --pz-glass: rgba(38, 27, 33, 0.6);
-          --pz-glass-field: rgba(255, 255, 255, 0.05);
-          --seal: inherit;
-          --accent-red: inherit;
-          --jade: inherit;
-          --gold: inherit;
-          --card: inherit;
-          --paper: inherit;
-          --rice: inherit;
-          --line: inherit;
-          --mist: inherit;
-          --ink: inherit;
+          --pz-rose: #e5a55e;
+          --pz-rose-deep: var(--burgundy-champagne);
+          --pz-ink: var(--burgundy-ivory);
+          --pz-muted: var(--burgundy-muted);
+          --pz-line: var(--burgundy-crimson);
+          --pz-line-soft: var(--burgundy-line);
+          --pz-cell: #421617;
+          --pz-cell-empty: #2e0d0e;
+          --pz-head: #591e21;
+          --pz-head-u: #69321d;
+          --pz-initial: #401214;
+          --pz-bg: linear-gradient(150deg, #380d0ff7, #26090bf7);
+          --pz-panel: var(--burgundy-card);
+          --pz-fold-cutout: #370506;
+          --pz-gap: var(--burgundy-panel);
+          --pz-hover: #632323;
+          --pz-accent-soft: #652420;
+          --pz-hl: #842c27;
+          --pz-glass: #2a0c0ef7;
+          --pz-glass-field: #4a191a;
+          --seal: var(--burgundy-red);
+          --accent-red: var(--burgundy-red);
+          --accent-red-text: #f4a79b;
+          --jade: var(--burgundy-champagne);
+          --gold: var(--burgundy-gold);
+          --card: var(--burgundy-card);
+          --paper: var(--burgundy-canvas);
+          --rice: var(--burgundy-hover);
         }
-        /* Wider than the site's shared page width, so the chart uses more of
-           a laptop screen. Beats the shared rule in design-system.css. */
         #root .site-content .pinyin-table-page {
-          max-width: 1800px;
+          max-width: none;
         }
         .pinyin-table-page > .container {
-          max-width: none;
+          max-width: var(--pz-chart-width);
           padding: 0;
         }
         .pinyin-card {
+          position: relative;
           margin: 0 auto;
           background: var(--pz-bg);
           padding: 28px 24px;
           border-radius: 16px;
-          border: 1px solid var(--pz-line-soft);
-          box-shadow: 0 6px 24px rgba(214, 120, 150, 0.08);
+          border: 1px solid var(--pz-line);
+          box-shadow: 0 12px 40px #38201824;
           color: var(--pz-ink);
+        }
+        :root.dark .pinyin-card {
+          border-color: var(--burgundy-bronze);
+          box-shadow: 0 16px 54px #18080980;
+        }
+        .pinyin-help {
+          position: absolute;
+          z-index: 46;
+          inset-block-start: -1px;
+          inset-inline-end: -1px;
+          width: 44px;
+          height: 44px;
+          padding: 0;
+          border: 0;
+          background: transparent;
+          color: var(--pz-rose-deep);
+          font: 800 1.375rem var(--font-body);
+          cursor: pointer;
+          isolation: isolate;
+        }
+        .pinyin-help::before,
+        .pinyin-help::after {
+          position: absolute;
+          inset: 0;
+          transform-origin: top right;
+          transition: transform 180ms ease-out;
+          content: "";
+          pointer-events: none;
+        }
+        .pinyin-help::before {
+          background: var(--pz-fold-cutout);
+          clip-path: polygon(0 0, 100% 0, 100% 100%);
+        }
+        .pinyin-help::after {
+          z-index: 2;
+          background: linear-gradient(135deg, var(--pz-panel) 46%, var(--pz-accent-soft) 82%);
+          border-radius: 0 0 0 6px;
+          clip-path: polygon(0 0, 100% 100%, 0 100%);
+          box-shadow: inset 1px -1px 0 var(--pz-line);
+        }
+        .pinyin-help span {
+          position: absolute;
+          z-index: 1;
+          inset: -20px auto auto 0px;
+          display: grid;
+          place-items: center;
+          width: 64px;
+          height: 64px;
+          border: 1px solid var(--pz-line);
+          border-radius: 50%;
+          background: var(--pz-panel);
+          box-shadow: 0 2px 5px rgba(75, 33, 49, 0.18);
+          line-height: 1;
+          transition: transform 180ms ease-out;
+        }
+        .pinyin-help:is(:hover, :focus-visible)::before,
+        .pinyin-help:is(:hover, :focus-visible)::after {
+          transform: scale(1.16);
+        }
+        .pinyin-help:is(:hover, :focus-visible) span {
+          transform: translate(2px, -3px) scale(1.04);
+        }
+        .pinyin-help:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 2px;
+          border-radius: 8px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .pinyin-help::before,
+          .pinyin-help::after,
+          .pinyin-help span {
+            transition: none;
+          }
+        }
+        .pinyin-voice-switch button[data-voice="male"][aria-pressed="true"] {
+          background: #782726;
+        }
+        :root.dark .pinyin-voice-switch button[data-voice="male"][aria-pressed="true"] {
+          background: #7b211e;
         }
         .pinyin-sticky {
           position: sticky;
@@ -706,7 +801,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
           -webkit-backdrop-filter: blur(16px) saturate(160%);
           backdrop-filter: blur(16px) saturate(160%);
           border-bottom-color: var(--pz-line);
-          box-shadow: 0 8px 24px rgba(160, 80, 110, 0.12);
+          box-shadow: 0 8px 24px #18080918;
         }
         .pinyin-tabs {
           display: grid;
@@ -738,8 +833,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
           color: var(--pz-rose);
           flex-shrink: 0;
         }
-        .pinyin-tab:hover,
-        .pinyin-tab.is-open {
+        .pinyin-tab:hover {
           background: var(--pz-hover);
           border-color: var(--pz-line-soft);
         }
@@ -752,6 +846,27 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
           font-size: 1.2rem;
           cursor: default;
         }
+        :root.dark .pinyin-tab.is-active {
+          color: var(--ink);
+          background: linear-gradient(180deg, var(--burgundy-red), #7f1c19);
+          border-color: var(--burgundy-red-hover);
+          box-shadow: inset 0 -2px var(--burgundy-gold);
+        }
+        :root.dark .pinyin-tab.is-active svg { color: var(--burgundy-champagne); }
+        .pinyin-tone-explorer {
+          margin-inline: auto;
+          max-width: 960px;
+        }
+        .pinyin-tone-quiz-link {
+          margin-top: 16px;
+        }
+        :root.dark .pinyin-tone-explorer {
+          --tone-1: #f68c7e;
+          --tone-2: #ecb675;
+          --tone-3: #f1d69c;
+          --tone-4: #eda8b4;
+        }
+        :root.dark .pinyin-tone-explorer .tone-pair-word-note { color: var(--accent-red-text); }
         .pinyin-search {
           display: flex;
           align-items: center;
@@ -876,7 +991,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
           align-items: center;
           justify-content: center;
           padding: 20px;
-          background: rgba(70, 30, 50, 0.28);
+          background: #3b15183d;
           -webkit-backdrop-filter: blur(6px);
           backdrop-filter: blur(6px);
           animation: pinyin-fade 0.18s ease;
@@ -892,7 +1007,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
           border: 1px solid var(--pz-line);
           border-radius: 20px;
           background: var(--pz-bg);
-          box-shadow: 0 20px 50px rgba(120, 50, 80, 0.22);
+          box-shadow: 0 20px 50px #42161738;
           color: var(--pz-ink);
           animation: pinyin-pop 0.2s ease;
         }
@@ -1167,21 +1282,22 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
         }
         .pinyin-table-wrapper {
           overflow-x: auto;
-          border-radius: 12px;
+          border-radius: 8px;
+          scrollbar-color: var(--seal) var(--pz-gap);
         }
         .pinyin-table {
           width: 100%;
           border-collapse: separate;
-          border-spacing: 4px;
+          border-spacing: 3px;
           text-align: center;
-          font-size: 0.95rem;
+          font-size: 0.875rem;
         }
         .pinyin-table th,
         .pinyin-table td {
           border: 1px solid var(--pz-line);
-          border-radius: 8px;
-          padding: 9px 6px;
-          min-width: 60px;
+          border-radius: 6px;
+          padding: 5px 6px;
+          min-width: 47px;
           color: var(--pz-ink);
         }
         .pinyin-table th {
@@ -1191,25 +1307,31 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
         }
         .pinyin-table .pinyin-group-head {
           background: var(--g-head, var(--pz-head));
-          border-color: rgba(226, 128, 162, 0.45);
+          border-color: var(--pz-line);
           color: var(--pz-rose-deep);
           font-size: 1.3rem;
           font-weight: 700;
           padding: 6px;
         }
-        /* Each vowel group gets its own soft tint: header, finals row and cells. */
-        .pinyin-table [data-vowel="a"] { --g-head: #f7c6d6; --g-cell: #fff1f5; --g-empty: rgba(255, 244, 248, 0.6); --g-line-soft: rgba(230, 140, 172, 0.22); --g-line: rgba(230, 140, 172, 0.45); }
-        .pinyin-table [data-vowel="o"] { --g-head: #fbd2bf; --g-cell: #fff4ec; --g-empty: rgba(255, 246, 239, 0.6); --g-line-soft: rgba(232, 160, 125, 0.22); --g-line: rgba(232, 160, 125, 0.45); }
-        .pinyin-table [data-vowel="e"] { --g-head: #f8e2a8; --g-cell: #fffaea; --g-empty: rgba(255, 251, 236, 0.6); --g-line-soft: rgba(214, 178, 90, 0.22); --g-line: rgba(214, 178, 90, 0.45); }
-        .pinyin-table [data-vowel="i"] { --g-head: #c6e8d4; --g-cell: #f1fbf5; --g-empty: rgba(244, 252, 247, 0.7); --g-line-soft: rgba(110, 180, 140, 0.22); --g-line: rgba(110, 180, 140, 0.42); }
-        .pinyin-table [data-vowel="u"] { --g-head: #c9dcf3; --g-cell: #f2f7fe; --g-empty: rgba(245, 249, 255, 0.7); --g-line-soft: rgba(120, 160, 210, 0.22); --g-line: rgba(120, 160, 210, 0.42); }
-        .pinyin-table [data-vowel="ü"] { --g-head: #dccbf0; --g-cell: #f8f2fe; --g-empty: rgba(250, 246, 255, 0.7); --g-line-soft: rgba(160, 130, 205, 0.22); --g-line: rgba(160, 130, 205, 0.42); }
-        :root.dark .pinyin-table [data-vowel="a"] { --g-head: rgba(240, 140, 180, 0.24); --g-cell: rgba(240, 140, 180, 0.08); --g-empty: rgba(240, 140, 180, 0.025); --g-line: rgba(240, 140, 180, 0.3); --g-line-soft: rgba(255, 255, 255, 0.07); }
-        :root.dark .pinyin-table [data-vowel="o"] { --g-head: rgba(245, 165, 125, 0.24); --g-cell: rgba(245, 165, 125, 0.08); --g-empty: rgba(245, 165, 125, 0.025); --g-line: rgba(245, 165, 125, 0.3); --g-line-soft: rgba(255, 255, 255, 0.07); }
-        :root.dark .pinyin-table [data-vowel="e"] { --g-head: rgba(235, 200, 110, 0.22); --g-cell: rgba(235, 200, 110, 0.07); --g-empty: rgba(235, 200, 110, 0.025); --g-line: rgba(235, 200, 110, 0.28); --g-line-soft: rgba(255, 255, 255, 0.07); }
-        :root.dark .pinyin-table [data-vowel="i"] { --g-head: rgba(130, 205, 160, 0.22); --g-cell: rgba(130, 205, 160, 0.07); --g-empty: rgba(130, 205, 160, 0.025); --g-line: rgba(130, 205, 160, 0.28); --g-line-soft: rgba(255, 255, 255, 0.07); }
-        :root.dark .pinyin-table [data-vowel="u"] { --g-head: rgba(140, 180, 235, 0.22); --g-cell: rgba(140, 180, 235, 0.07); --g-empty: rgba(140, 180, 235, 0.025); --g-line: rgba(140, 180, 235, 0.28); --g-line-soft: rgba(255, 255, 255, 0.07); }
-        :root.dark .pinyin-table [data-vowel="ü"] { --g-head: rgba(185, 155, 235, 0.22); --g-cell: rgba(185, 155, 235, 0.07); --g-empty: rgba(185, 155, 235, 0.025); --g-line: rgba(185, 155, 235, 0.28); --g-line-soft: rgba(255, 255, 255, 0.07); }
+        /* Colour the group bands more strongly than the reading cells. */
+        .pinyin-table [data-vowel="a"] { --g-band: #b63c50; }
+        .pinyin-table [data-vowel="o"] { --g-band: #bf5a32; }
+        .pinyin-table [data-vowel="e"] { --g-band: #b37b26; }
+        .pinyin-table [data-vowel="i"] { --g-band: #ae4036; }
+        .pinyin-table [data-vowel="u"] { --g-band: #8c516f; }
+        .pinyin-table [data-vowel="ü"] { --g-band: #8a5942; }
+        .pinyin-table [data-vowel] {
+          --g-head: color-mix(in srgb, var(--g-band) 29%, var(--pz-panel));
+          --g-cell: color-mix(in srgb, var(--g-band) 7%, var(--pz-cell));
+          --g-empty: var(--pz-cell-empty);
+          --g-line: color-mix(in srgb, var(--g-band) 24%, var(--pz-line));
+          --g-line-soft: var(--pz-line-soft);
+        }
+        :root.dark .pinyin-table [data-vowel] {
+          --g-head: color-mix(in srgb, var(--g-band) 66%, var(--burgundy-canvas));
+          --g-cell: color-mix(in srgb, var(--g-band) 14%, var(--pz-cell));
+        }
+        :root.dark .pinyin-table .pinyin-group-head[data-vowel] { color: var(--ink); }
         .pinyin-table .pinyin-group-head[data-vowel] {
           border-color: var(--g-line);
         }
@@ -1226,7 +1348,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
           border-color: var(--g-line-soft) !important;
         }
         .pinyin-table .pinyin-group-start {
-          border-left: 2px solid var(--g-line, rgba(226, 128, 162, 0.55)) !important;
+          border-left: 2px solid var(--g-line, var(--pz-line)) !important;
         }
         .pinyin-initial-header {
           background-color: var(--pz-initial) !important;
@@ -1540,7 +1662,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
         }
         .pinyin-highlighted {
           background-color: var(--pz-hl) !important;
-          border-color: #e98aae !important;
+          border-color: var(--pz-rose) !important;
           color: var(--pz-rose-deep) !important;
           font-weight: 600;
         }
@@ -1608,29 +1730,23 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
         }
       `}</style>
 
+      <PinyinLandscape />
       <div className="container">
         {onBack && <button className="back-btn" onClick={onBack} style={{ marginBottom: 16 }}>{backLabel}</button>}
 
         <div className="pinyin-card">
+          {showChart && <button type="button" className="pinyin-help" aria-label="Start pinyin tutorial" aria-haspopup="dialog" onClick={() => setShowTour(true)}><span aria-hidden="true">?</span></button>}
           <div ref={stickyRef} className={`pinyin-sticky ${stuck ? 'is-stuck' : ''}`}>
             <nav className="pinyin-tabs" aria-label="Pinyin tools">
-              <h1 className="pinyin-tab is-active" aria-current="page">
-                <Icon name="cards" /> Pinyin Chart
-              </h1>
-              <Link className="pinyin-tab" to="/practice/tones">
-                <Icon name="headphones" /> Identifying tones
-              </Link>
-              <button
-                type="button"
-                className={`pinyin-tab ${showGuide ? 'is-open' : ''}`}
-                aria-expanded={showGuide}
-                aria-controls="pinyin-guide"
-                onClick={() => setShowGuide((open) => !open)}
-              >
-                <Icon name="book" /> {showGuide ? 'Close guide' : 'Learn'}
-              </button>
+              {[
+                { id: 'chart', label: 'Pinyin Chart', icon: 'cards', path: chartPath },
+                { id: 'tones', label: 'Identifying tones', icon: 'headphones', path: toneExplorerPath, tour: 'practice' },
+                { id: 'learn', label: 'Learn', icon: 'book', path: `${chartPath}?view=learn`, tour: 'learn' },
+              ].map(({ id, label, icon, path, tour }) => view === id
+                ? <h1 key={id} className="pinyin-tab is-active" aria-current="page"><Icon name={icon} /> {label}</h1>
+                : <Link key={id} className="pinyin-tab" to={path} data-pinyin-tour={tour}><Icon name={icon} /> {label}</Link>)}
             </nav>
-            <div className="pinyin-search">
+            {showChart && <div className="pinyin-search" data-pinyin-tour="search">
               <SearchIcon />
               <input
                 type="search"
@@ -1650,13 +1766,18 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
                   ? `${matchCount} ${matchCount === 1 ? 'match' : 'matches'}${matchCount ? ' · Enter to play' : ''}`
                   : <>use &lsquo;v&rsquo; for &lsquo;ü&rsquo;</>}
               </span>
-            </div>
+            </div>}
           </div>
 
-          {showGuide && <PinyinGuide />}
+          {view === 'learn' && <PinyinGuide />}
+          {view === 'tones' && <div className="tone-practice pinyin-tone-explorer">
+            <TonePairsExplore speaker={speech} title="Explore tone pairs" intro="Tap a tone combination to hear examples and see how tone sandhi changes their pronunciation." />
+            <p className="pinyin-tone-quiz-link"><Link className="sentence-secondary" to={toneQuizPath}>Practice tones for a score</Link></p>
+          </div>}
 
+          {showChart && <>
           <div className="pinyin-controls-row">
-          <div className="pinyin-tone-switch" role="group" aria-label="What clicking a syllable does">
+          <div className="pinyin-tone-switch" data-pinyin-tour="tones" role="group" aria-label="What clicking a syllable does">
             <button
               type="button"
               className={toneMode === 0 ? 'is-on' : ''}
@@ -1688,8 +1809,8 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
                   : 'Click any syllable below to hear all four tones'}
               </p>
             </div>
-            <div className="pinyin-voice-switch">
-              <VoiceSwitch speaker={speech} label="Voice" />
+            <div className="pinyin-voice-switch" data-pinyin-tour="voice">
+              <VoiceSwitch speaker={speech} label="Voice" showFallbackNote={false} />
             </div>
           </div>
 
@@ -1839,7 +1960,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
             <table className="pinyin-table" ref={tableRef}>
               <thead>
                 <tr className="pinyin-group-row">
-                  <th className="pinyin-initial-header pinyin-corner" rowSpan={2}>Initials \ Finals</th>
+                  <th className="pinyin-initial-header pinyin-corner" rowSpan={2} data-pinyin-tour="chart">Initials \ Finals</th>
                   {groupedFinals.map(({ vowel, finals: groupFinals }) => (
                     <th key={vowel || 'other'} colSpan={groupFinals.length} className="pinyin-group-head" data-vowel={vowel}>
                       {vowel || '·'}
@@ -1931,8 +2052,10 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home' }) {
               </div>
             ))}
           </div>
+          </>}
         </div>
       </div>
+      {showChart && showTour && <SpotlightTour steps={PINYIN_TOUR_STEPS} onClose={() => setShowTour(false)} pinyin />}
     </section>
   );
 }
