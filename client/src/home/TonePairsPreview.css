@@ -1,5 +1,4 @@
-/* Same stacking treatment as .home-practice-directory: the hero above is position:fixed, so this
-   section needs its own positioned, opaque layer or the hero paints over it regardless of scroll. */
+/* The surface spans the viewport while the interactive chart keeps a comfortable reading width. */
 .tone-pairs-preview { position: relative; z-index: 1; overflow: hidden; padding-block: 48px 56px; background: var(--paper); }
 
 /* A slow wash of all four tone colors drifts behind the section, instead of flat white — low

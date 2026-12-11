@@ -336,15 +336,13 @@ test('the burgundy landscape is confined to dark mode on home and the student da
   await expect(page.locator('#practice-studio')).toHaveCSS('background-image', /linear-gradient/);
   await page.screenshot({ path: testInfo.outputPath('landing-burgundy.png') });
   const artworkOpacity = () => hero.evaluate(element => Number(getComputedStyle(element, '::before').opacity));
-  await expect(hero).toHaveCSS('position', 'fixed');
+  await expect(hero).toHaveCSS('position', 'relative');
   await expect.poll(artworkOpacity).toBe(1);
+  const heroTop = await hero.evaluate(element => element.getBoundingClientRect().top);
   await hero.evaluate(element => window.scrollTo({ top: element.offsetHeight / 2, behavior: 'instant' }));
-  await expect.poll(async () => {
-    const opacity = await artworkOpacity();
-    return opacity > 0 && opacity < 1;
-  }).toBe(true);
+  await expect.poll(() => hero.evaluate(element => element.getBoundingClientRect().top)).toBeLessThan(heroTop);
   await courseSection.evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
-  await expect.poll(artworkOpacity).toBe(0);
+  await expect(hero).not.toBeInViewport();
 
   await page.goto('/my-courses');
   await expect(welcome).toHaveCSS('background-image', landscape);
