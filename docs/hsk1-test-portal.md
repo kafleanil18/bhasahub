@@ -44,11 +44,11 @@ Both frontend and backend changes must be deployed to make the portal available 
 
 ## Color artwork
 
-The replacement artwork uses a consistent warm editorial illustration style, with ivory backgrounds and coral, teal, and mustard accents. Five listening picture questions, five listening choice strips, five reading picture questions, and both six-choice matching boards have dedicated images. Generated PNG originals remain in the tool’s image library; resized JPEG copies are stored in the project to keep download sizes small. The final prompt set is recorded in `docs/h11226-artwork-prompts.json`.
+The replacement artwork uses a consistent warm editorial illustration style, with ivory backgrounds and coral, teal, and mustard accents. Five listening picture questions, five listening choice strips, five reading picture questions, and both six-choice matching boards have dedicated images. Generated PNG originals remain in the tool’s image library; optimized WebP copies are stored in the project to keep download sizes small. The final prompt set is recorded in `docs/h11226-artwork-prompts.json`.
 
 ## Reading comfort and navigation
 
-All eight parts include worked examples, separate from the forty scored questions. Original example images from the supplied PDF appear in listening parts 1–3 and reading parts 1–2, including demonstrated answers and the example-only pictures from the shared banks. Listening part 4 includes the Chinese passage, pinyin, choices, and its demonstrated answer. Images are stored in `client/public/hsk1/h11226/examples/` and use the same example layout as H10901.
+All eight parts include worked examples, separate from the forty scored questions. Illustrated examples appear in listening parts 1–3 and reading parts 1–2. They preserve the demonstrated answers from the supplied PDF. The examples for listening part 3 and reading part 2 use the corresponding illustrations from the shared picture banks. Listening part 4 includes the Chinese passage, pinyin, choices, and its demonstrated answer. Images are stored in `client/public/hsk1/h11226/examples/` and use the same example layout as H10901.
 
 Resumed attempts for bundled reference papers receive the latest unscored example guidance, even if the attempt snapshot predates those examples. Saved questions, answer choices, grading, section durations, and browser deadlines remain unchanged; custom paper snapshots retain their authored examples.
 

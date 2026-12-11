@@ -1,7 +1,7 @@
 // Questions transcribed from the user-supplied H11440.pdf; answers from H11440卷答案.doc;
 // listening text from H11440卷听力材料.doc; recording H11440.wav supplied by the user, converted to 64 kbps mono MP3 with ffmpeg.
 // Pictures are cut out of the booklet for now (see docs/h11440-test-portal.md).
-const asset = name => `/hsk1/h11440/${name}.jpg`;
+const asset = name => `/hsk1/h11440/${name}.webp`;
 const letters = count => Array.from({ length: count }, (_, i) => ({ text: String.fromCharCode(65 + i) }));
 const word = (text, pinyin) => ({ text, pinyin });
 const trueFalse = [{ text: '✓ Matches' }, { text: '✕ Does not match' }];
@@ -50,7 +50,7 @@ const groups = [
     example: '电视 (diànshì, television) does not match the laptop (✕). 飞机 (fēijī, airplane) matches the airplane (✓).',
     exampleImage: asset('r1-example'), exampleImageAlt: 'Illustrations: a laptop with a cross and an airplane with a checkmark.',
     questions: [
-      { number: 21, text: '坐', pinyin: 'zuò', image: asset('r1-21'), options: trueFalse, correctIndex: 0, explanation: '坐 means sit; the man is sitting on a stool.' },
+      { number: 21, text: '坐', pinyin: 'zuò', image: asset('r1-21'), options: trueFalse, correctIndex: 0, explanation: '坐 means sit; the man is sitting in a chair.' },
       { number: 22, text: '水', pinyin: 'shuǐ', image: asset('r1-22'), options: trueFalse, correctIndex: 0, explanation: '水 means water; the picture shows a glass of water.' },
       { number: 23, text: '看', pinyin: 'kàn', image: asset('r1-23'), options: trueFalse, correctIndex: 1, explanation: '看 means look, but the man has his eyes closed, listening on headphones.' },
       { number: 24, text: '热', pinyin: 'rè', image: asset('r1-24'), options: trueFalse, correctIndex: 1, explanation: '热 means hot, but the woman is wrapped up against the cold.' },

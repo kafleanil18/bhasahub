@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { blankPaper } from './paperTemplate';
 import { apiFetch } from '../lib/apiClient';
+import { mockTestImage } from '../lib/mockTestImage';
 
 const API = `${window.API_BASE_URL}/api`;
 // Recommended upload sizes keep picture file sizes small: a full paper's pictures should total roughly 1 MB.
@@ -34,7 +35,7 @@ function MediaUpload({ label, value, onChange, audio = false, onBusy, hint }) {
   return <div className="paper-media"><label>{label}<input type="file" accept={audio ? '.mp3,.m4a,.wav,.ogg,.webm' : '.webp,.jpg,.jpeg,.png'} onChange={upload} disabled={busy}/></label>
     {hint && <p className="paper-media-hint">{hint}</p>}
     {busy && <p role="status">Uploading…</p>}{error && <p className="paper-error" role="alert">{error}</p>}{warning && <p className="paper-media-warning" role="status">{warning}</p>}
-    {value && <>{audio ? <audio controls src={value}/> : <img src={value} alt={`${label} preview`}/>}<button type="button" onClick={() => onChange('')} disabled={busy}>Remove {audio ? 'recording' : 'picture'}</button></>}
+    {value && <>{audio ? <audio controls src={value}/> : <img src={mockTestImage(value)} alt={`${label} preview`}/>}<button type="button" onClick={() => onChange('')} disabled={busy}>Remove {audio ? 'recording' : 'picture'}</button></>}
   </div>;
 }
 export default function PracticePaperEditor({ initial, paperId, onSaved, onCancel }) {

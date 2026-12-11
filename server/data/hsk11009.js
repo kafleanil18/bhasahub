@@ -1,7 +1,7 @@
 // Questions transcribed from the user-supplied H11009试题.pdf; answers from H11009答案.pdf;
 // listening text from H11009听力文本.pdf; recording "HSK1 - H11009.mp3" supplied by the user.
 // Pictures are cut out of the booklet for now (see docs/h11009-test-portal.md).
-const asset = name => `/hsk1/h11009/${name}.jpg`;
+const asset = name => `/hsk1/h11009/${name}.webp`;
 const letters = count => Array.from({ length: count }, (_, i) => ({ text: String.fromCharCode(65 + i) }));
 const word = (text, pinyin) => ({ text, pinyin });
 const trueFalse = [{ text: '✓ Matches' }, { text: '✕ Does not match' }];

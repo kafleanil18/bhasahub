@@ -1,7 +1,7 @@
 // Transcribed from the user-supplied H11556 PDF and recording.
 // The PDF is a scanned 40-question paper and does not include a separate key;
 // listening items below are keyed from the recording and reading items from the printed prompts.
-const asset = name => `/hsk1/h11556/${name}.jpg`;
+const asset = name => `/hsk1/h11556/${name}.webp`;
 const letters = count => Array.from({ length: count }, (_, i) => ({ text: String.fromCharCode(65 + i) }));
 const word = (text, pinyin) => ({ text, pinyin });
 const trueFalse = [{ text: '✓ Matches' }, { text: '✕ Does not match' }];

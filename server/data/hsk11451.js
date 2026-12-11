@@ -2,7 +2,7 @@
 // recording H11451.mp3 supplied by the user, converted to 64 kbps mono MP3 with ffmpeg. No answer key was supplied: correctIndex values were
 // worked out from the script, pictures and questions and need checking against a printed key (see docs/hsk1-papers-batch-2026-11-30.md).
 // Pictures are cut out of the scanned booklet for now.
-const asset = name => `/hsk1/h11451/${name}.jpg`;
+const asset = name => `/hsk1/h11451/${name}.webp`;
 const letters = count => Array.from({ length: count }, (_, i) => ({ text: String.fromCharCode(65 + i) }));
 const word = (text, pinyin) => ({ text, pinyin });
 const trueFalse = [{ text: '✓ Matches' }, { text: '✕ Does not match' }];

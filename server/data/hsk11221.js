@@ -1,6 +1,6 @@
 // Questions transcribed from the user-supplied H11221.pdf; recording supplied by user.
 // Cross-check sources and artwork prompts: docs/h11221-test-portal.md.
-const asset = name => `/hsk1/h11221/${name}.jpg`;
+const asset = name => `/hsk1/h11221/${name}.webp`;
 const letters = count => Array.from({ length: count }, (_, i) => ({ text: String.fromCharCode(65 + i) }));
 const word = (text, pinyin) => ({ text, pinyin });
 const trueFalse = [{ text: '✓ Matches' }, { text: '✕ Does not match' }];

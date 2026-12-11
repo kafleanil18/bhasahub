@@ -3,7 +3,7 @@
 // recording H11552.mp3 supplied by the user. No answer key was supplied: correctIndex values were
 // worked out from the listening script, the pictures and the reading questions, and need checking
 // against a printed key (see docs/h11552-test-portal.md).
-const asset = name => `/hsk1/h11552/${name}.jpg`;
+const asset = name => `/hsk1/h11552/${name}.webp`;
 const letters = count => Array.from({ length: count }, (_, i) => ({ text: String.fromCharCode(65 + i) }));
 const word = (text, pinyin) => ({ text, pinyin });
 const trueFalse = [{ text: '✓ Matches' }, { text: '✕ Does not match' }];

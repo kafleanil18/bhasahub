@@ -1,7 +1,7 @@
 // Questions transcribed from the user-supplied scan 11224试题及答案.pdf (booklet, listening script on pages 11–13 and answer key on page 14; no text layer, read from the page images).
 // Recording H11224.mp3 supplied by the user; it is AAC audio, copied byte for byte as listening.m4a.
 // Pictures are cut out of the scanned booklet for now (see docs/hsk1-papers-batch-2026-11-30.md).
-const asset = name => `/hsk1/h11224/${name}.jpg`;
+const asset = name => `/hsk1/h11224/${name}.webp`;
 const letters = count => Array.from({ length: count }, (_, i) => ({ text: String.fromCharCode(65 + i) }));
 const word = (text, pinyin) => ({ text, pinyin });
 const trueFalse = [{ text: '✓ Matches' }, { text: '✕ Does not match' }];

@@ -1,7 +1,7 @@
 // Questions transcribed from the user-supplied H11112试题.pdf; answers from H11112答案.pdf;
 // listening text from H11112听力文本.pdf; recording supplied by user.
 // Sources, artwork prompts and checks: docs/h11112-test-portal.md and docs/h11112-artwork-prompts.json.
-const asset = name => `/hsk1/h11112/${name}.jpg`;
+const asset = name => `/hsk1/h11112/${name}.webp`;
 const letters = count => Array.from({ length: count }, (_, i) => ({ text: String.fromCharCode(65 + i) }));
 const word = (text, pinyin) => ({ text, pinyin });
 const trueFalse = [{ text: '✓ Matches' }, { text: '✕ Does not match' }];
