@@ -19,12 +19,7 @@
 
 
 
-.home-hero-artwork { min-width: 0; }
-.home-hero-landscape { position: relative; aspect-ratio: 1.4; }
-.home-hero-landscape img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; mix-blend-mode: multiply; opacity: .85; filter: saturate(.55) brightness(1.1);
- -webkit-mask-image: radial-gradient(ellipse at center, #000 28%, transparent 64%);
- mask-image: radial-gradient(ellipse at center, #000 28%, transparent 64%);
-}
+.home-hero-artwork { min-width: 0; aspect-ratio: 1.4; }
 
 /* Hero typography and actions. */
 .home-hero h1 .home-hero-platform { white-space: nowrap; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 600; letter-spacing: -.02em; }
@@ -74,7 +69,6 @@
 /* Theme and responsive behavior. */
 :root.dark .home-page .home-hero { --hero-paper: #181818; --hero-ink: #f7f0e6; --hero-muted: #bdb4a8; --hero-line: #403a34; --hero-red: var(--accent-red-text); }
 .dark .home-hero-primary { background: var(--accent-red); border-color: var(--accent-red); }
-.dark .home-hero-landscape img { mix-blend-mode: luminosity; opacity: .55; }
 .dark .home-page .home-practice-directory .hero-practice-tests { background: var(--accent-red-text); border-color: var(--accent-red-text); }
 .dark .home-page .home-practice-directory .hero-practice-tests :is(.studio-test-label, .hero-practice-copy strong, .hero-practice-copy small) { color: #2a2320; }
 @media (max-width: 1050px) {
@@ -87,8 +81,7 @@
  .home-hero-intro { padding-block: 0; }
  .home-hero h1 { margin: 20px 0; font-size: clamp(38px, 8vw, 60px); }
  .home-hero-description { max-width: 480px; }
- .home-hero-artwork { max-width: 600px; width: 100%; justify-self: center; }
- .home-hero-landscape { aspect-ratio: 1.65; }
+ .home-hero-artwork { max-width: 600px; width: 100%; justify-self: center; aspect-ratio: 1.65; }
  .home-page .home-practice-directory { padding-block: 32px 40px; }
  .home-page .home-practice-directory .hero-practice-tools { padding: 24px 16px; }
  .home-page .home-practice-directory .hero-practice-tests { flex-direction: column; align-items: stretch; gap: 18px; padding: 24px 20px; }

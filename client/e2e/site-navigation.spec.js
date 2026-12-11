@@ -318,7 +318,7 @@ test('the home page always shows every practice tool, for guests too', async ({ 
   await expect(page.getByRole('button', { name: /Show all .* practice tools/ })).toHaveCount(0);
 });
 
-test('the burgundy landscape is confined to dark mode on home and the student dashboard', async ({ page }, testInfo) => {
+test('home hero artwork matches the dark layout across themes', async ({ page }, testInfo) => {
   await prepare(page, 'student');
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
@@ -326,14 +326,37 @@ test('the burgundy landscape is confined to dark mode on home and the student da
   const welcome = page.locator('.learning-welcome');
   const landscape = /midnight-burgundy-landscape\.webp/;
 
-  await expect(hero).toHaveCSS('background-image', 'none');
-  await page.locator('.header-right .theme-toggle-compact').click();
-  await expect.poll(() => hero.evaluate(element => getComputedStyle(element, '::before').backgroundImage)).toMatch(landscape);
-  await expect.poll(() => hero.evaluate(element => getComputedStyle(element, '::before').maskImage)).toContain('rgba(0, 0, 0, 0)');
+  const artwork = () => hero.evaluate(element => {
+    const style = getComputedStyle(element, '::before');
+    const layers = style.backgroundImage.split(/, (?=linear-gradient|url|none)/);
+    const artworkIndex = layers.findIndex(layer => layer.startsWith('url('));
+    return {
+      image: layers[artworkIndex],
+      size: style.backgroundSize.split(', ')[artworkIndex],
+      position: style.backgroundPosition.split(', ')[artworkIndex],
+      mask: style.maskImage,
+      height: element.offsetHeight,
+    };
+  });
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(artwork).toMatchObject({ image: expect.stringContaining('chinese-ink-landscape.jpg') });
+    await page.evaluate(() => document.fonts.ready);
+    const { size, position, mask, height } = await artwork();
+    const menu = page.getByRole('button', { name: 'Toggle navigation menu' });
+    if (width === 390) await menu.click();
+    await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+    await expect.poll(artwork).toMatchObject({ size, position, mask, height, image: expect.stringMatching(landscape) });
+    if (width === 390) {
+      await page.getByRole('button', { name: 'Switch to light mode' }).click();
+      await menu.click();
+    }
+  }
   const courseSection = page.locator('#courses');
   await expect(courseSection).toHaveCSS('opacity', '1');
   await expect(courseSection.locator('.course-card')).toHaveCSS('opacity', '1');
   await expect(page.locator('#practice-studio')).toHaveCSS('background-image', /linear-gradient/);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.screenshot({ path: testInfo.outputPath('landing-burgundy.png') });
   const artworkOpacity = () => hero.evaluate(element => Number(getComputedStyle(element, '::before').opacity));
   await expect(hero).toHaveCSS('position', 'relative');

@@ -124,22 +124,35 @@
   background: transparent;
   border-bottom-color: transparent;
 }
-:root.dark main.home-page .home-hero::before {
+main.home-page .home-hero {
+  --hero-landscape-position: right 52%;
+  --hero-landscape-size: min(86vw, 1400px) auto;
+  --hero-light-fade-direction: to right;
+}
+main.home-page .home-hero::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, #30090b 4%, #30090bef 27%, #30090b45 52%, transparent 78%),
-    linear-gradient(130deg, #650c1033, #b3140e40),
-    var(--dashboard-landscape) right 52% / min(86vw, 1400px) auto no-repeat,
-    var(--paper);
-  opacity: var(--hero-artwork-opacity, 1);
-  /* Feather the artwork edges independently of its scroll fade. */
+    linear-gradient(var(--hero-light-fade-direction), #ffffffd9 8%, #ffffffb3 32%, #ffffff40 52%, transparent 75%),
+    url('/images/chinese-ink-landscape.jpg') var(--hero-landscape-position) / var(--hero-landscape-size) no-repeat;
+  mix-blend-mode: multiply;
+  opacity: .85;
+  filter: saturate(.55) brightness(1.1);
   mask-image: linear-gradient(90deg, transparent 12%, #000 48%), linear-gradient(#000 65%, transparent);
   mask-composite: intersect;
 }
-:root.dark main.home-page .home-hero-landscape img { opacity: 0; }
+:root.dark main.home-page .home-hero::before {
+  mix-blend-mode: normal;
+  filter: none;
+  background:
+    linear-gradient(90deg, #30090b 4%, #30090bef 27%, #30090b45 52%, transparent 78%),
+    linear-gradient(130deg, #650c1033, #b3140e40),
+    var(--dashboard-landscape) var(--hero-landscape-position) / var(--hero-landscape-size) no-repeat,
+    var(--paper);
+  opacity: var(--hero-artwork-opacity, 1);
+}
 :root.dark main.home-page .home-hero .character-rain { opacity: var(--hero-artwork-opacity, 1); }
 :root.dark main.home-page .home-hero-primary,
 :root.dark main.home-page .studio-test-action {
@@ -218,12 +231,17 @@
 :root.dark .learning-space .learning-welcome h1 em { color: var(--burgundy-champagne); }
 
 @media (max-width: 767px) {
+  main.home-page .home-hero {
+    --hero-landscape-position: center bottom;
+    --hero-landscape-size: 125% auto;
+    --hero-light-fade-direction: to bottom;
+  }
+  main.home-page .home-hero::before { mask-image: linear-gradient(#000 70%, transparent); }
   :root.dark main.home-page .home-hero::before {
     background:
       linear-gradient(180deg, #30090b 6%, #30090bf2 39%, #30090b45 76%, transparent),
       linear-gradient(130deg, #650c1033, #b3140e40),
-      var(--dashboard-landscape) center bottom / 125% auto no-repeat,
+      var(--dashboard-landscape) var(--hero-landscape-position) / var(--hero-landscape-size) no-repeat,
       var(--paper);
-    mask-image: linear-gradient(#000 70%, transparent);
   }
 }
