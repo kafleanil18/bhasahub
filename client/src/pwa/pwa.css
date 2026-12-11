@@ -18,3 +18,23 @@
 .pwa-actions .pwa-later { background: transparent; color: var(--ink); border-color: var(--line); }
 .pwa-actions button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .pwa-actions button:disabled { opacity: .65; cursor: wait; }
+.pwa-notice-copy-compact, .pwa-action-compact { display: none; }
+
+@media (max-width: 600px) {
+  .pwa-notice {
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: auto;
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
+  .pwa-notice-brand, .pwa-notice-copy-full, .pwa-action-full { display: none; }
+  .pwa-notice-copy-compact, .pwa-action-compact { display: inline; }
+  .pwa-notice p { flex: 1; min-width: 0; margin: 0; font-size: 12px; line-height: 1.3; }
+  .pwa-actions { flex: none; flex-wrap: nowrap; gap: 6px; }
+  .pwa-actions button { min-height: 38px; padding: 5px 8px; font-size: 12px; white-space: nowrap; }
+}

@@ -63,14 +63,17 @@ export default function PwaControls() {
   return (
     <aside className="pwa-notice" aria-label={waiting ? 'App update' : 'Install app'}>
       <div className="pwa-notice-brand"><img src="/brand/xiao-mark.svg?v=xiao-logo-3" alt="" width="32" height="32" /><strong>Xiao Ao</strong></div>
-      <p role="status">{waiting ? 'A new version is ready. Finish your work before reloading.' : 'Keep Xiao Ao on your home screen for easy access.'}</p>
+      <p role="status">
+        <span className="pwa-notice-copy-full">{waiting ? 'A new version is ready. Finish your work before reloading.' : 'Keep Xiao Ao on your home screen for easy access.'}</span>
+        <span className="pwa-notice-copy-compact">{waiting ? 'Update ready. Save work first.' : 'Install Xiao Ao.'}</span>
+      </p>
       <div className="pwa-actions">
         {waiting ? (
           <button type="button" disabled={updating} onClick={() => {
             reloadRequested.current = true
             setUpdating(true)
             waiting.postMessage({ type: 'SKIP_WAITING' })
-          }}>{updating ? 'Updating…' : 'Reload to update'}</button>
+          }}>{updating ? 'Updating…' : <><span className="pwa-action-full">Reload to update</span><span className="pwa-action-compact">Reload</span></>}</button>
         ) : (
           <button type="button" onClick={async () => {
             const prompt = install
