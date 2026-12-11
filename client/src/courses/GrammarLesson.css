@@ -15,7 +15,7 @@
   margin: 24px 0;
   font-size: 14px;
 }
-.dark .grammar-studio { --gs-paper: #211e19; --gs-warm: #2b261e; --gs-success: #9cd5b1; --gs-success-bg: #1e3025; --gs-danger-bg: #35231e; }
+.dark .grammar-studio { --gs-paper: var(--paper); --gs-warm: var(--card); --gs-success: var(--status-success); --gs-success-bg: var(--status-success-surface); --gs-danger-bg: var(--status-danger-surface); }
 .grammar-studio button, .grammar-studio textarea { font: inherit; }
 .grammar-studio button { cursor: pointer; }
 .grammar-studio button:disabled { cursor: not-allowed; }

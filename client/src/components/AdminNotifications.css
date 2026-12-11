@@ -26,7 +26,7 @@
   height: 18px;
   padding: 0 5px;
   border-radius: 9px;
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   color: #fff;
   font: 700 11px/18px 'Inter', sans-serif;
   text-align: center;
@@ -67,7 +67,7 @@
   cursor: pointer;
 }
 .admin-notifications-tags button span { color: var(--ink); }
-.admin-notifications-tags button[aria-pressed='true'] { border-color: var(--seal); background: var(--seal); color: #fff; }
+.admin-notifications-tags button[aria-pressed='true'] { border-color: var(--accent-fill, var(--seal)); background: var(--accent-fill, var(--seal)); color: #fff; }
 .admin-notifications-tags button[aria-pressed='true'] span { color: #fff; }
 
 .admin-notifications-list { margin: 0; padding: 4px 0; list-style: none; overflow-y: auto; }
@@ -99,10 +99,10 @@
   font-weight: 700;
   letter-spacing: .02em;
 }
-.admin-notifications-tag.is-plans { background: #fbe9d0; color: #8a4b08; }
-.admin-notifications-tag.is-access { background: #dcebf7; color: #1d4f7a; }
-.admin-notifications-tag.is-testimonials { background: #e7f3e2; color: #2f6b2a; }
-.admin-notifications-tag.is-feedback { background: #efe4f6; color: #5f2f80; }
+.admin-notifications-tag.is-plans { background: var(--status-warning-surface, #fbe9d0); color: var(--status-warning, #8a4b08); }
+.admin-notifications-tag.is-access { background: var(--status-info-surface, #dcebf7); color: var(--status-info, #1d4f7a); }
+.admin-notifications-tag.is-testimonials { background: var(--status-success-surface, #e7f3e2); color: var(--status-success, #2f6b2a); }
+.admin-notifications-tag.is-feedback { background: var(--status-danger-surface, #efe4f6); color: var(--status-danger, #5f2f80); }
 
 .admin-notifications-empty { margin: 0; padding: 26px 16px; color: var(--mist); text-align: center; font-size: 13.5px; }
 

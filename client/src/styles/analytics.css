@@ -109,7 +109,7 @@
 
 /* Dark mode overrides for streak card */
 .dark .analytics-metric-card.streak-card {
-  background: linear-gradient(135deg, var(--card) 0%, rgba(217, 171, 82, 0.1) 100%);
+  background: linear-gradient(135deg, var(--card) 0%, color-mix(in srgb, var(--gold) 10%, transparent) 100%);
 }
 
 .analytics-metric-content {
@@ -715,7 +715,7 @@
 /* Course completion pie: one slice per lesson part's completed lessons, grey for the rest. Colours
    checked for colour-blind separation and 3:1 contrast against the card in each mode. */
 .analytics-course-progress-card { --pie-1: #12805e; --pie-2: #b57d18; --pie-3: #2f6fd6; --pie-4: #d0558a; --pie-rest: #e9e1d0; }
-.dark .analytics-course-progress-card { --pie-1: #1c9470; --pie-2: #c48a22; --pie-3: #5a8ef0; --pie-4: #e8659e; --pie-rest: #3a332b; }
+.dark .analytics-course-progress-card { --pie-1: #1c9470; --pie-2: #c48a22; --pie-3: #5a8ef0; --pie-4: #e8659e; --pie-rest: var(--rice); }
 .analytics-course-pie { display: flex; align-items: center; gap: 22px; padding-top: 16px; }
 .analytics-course-pie-figure { position: relative; flex: 0 0 148px; width: 148px; height: 148px; }
 .analytics-course-pie-figure svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -916,7 +916,7 @@
 }
 
 .bm-remove-img-btn {
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   color: white;
   border: none;
   padding: 6px 12px;
@@ -961,7 +961,7 @@
 }
 
 .dark .speed-btn.active {
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   color: #ffffff;
 }
 

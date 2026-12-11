@@ -103,6 +103,7 @@ test('pinyin switches its landscape while the dark header and footer follow to o
   const theme = header.locator('.header-right .theme-toggle-compact');
   await theme.click();
   await expect(landscape).toHaveCSS('background-image', /pinyin-landscape-dark\.webp/);
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(17, 17, 17)');
   await expect(header).toHaveCSS('border-bottom-color', 'rgb(128, 96, 57)');
   await expect(footer).toHaveCSS('border-top-color', 'rgb(128, 96, 57)');
   await page.screenshot({ path: testInfo.outputPath('pinyin-burgundy.png') });

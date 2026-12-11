@@ -1,5 +1,5 @@
 .pricing-page { --pr-green: #1f7a45; --pr-green-tint: color-mix(in srgb, #1f7a45 9%, var(--pr-card)); --pr-red: var(--accent-red); --pr-ink: var(--ink, #161616); --pr-muted: var(--mist, #595959); --pr-line: var(--line, #dedede); --pr-card: var(--card, #fff); --pr-tint: color-mix(in srgb, var(--accent-red) 7%, var(--pr-card)); padding: 48px 0 72px; color: var(--pr-ink); }
-:root.dark .pricing-page { --pr-green: #4cc082; --pr-green-tint: color-mix(in srgb, #1f7a45 22%, var(--pr-card)); --pr-red: var(--accent-red-text); --pr-tint: color-mix(in srgb, var(--accent-red) 16%, var(--pr-card)); }
+:root.dark .pricing-page { --pr-green: var(--status-success); --pr-green-tint: var(--status-success-surface); --pr-red: var(--accent-red-text); --pr-tint: color-mix(in srgb, var(--accent-red) 16%, var(--pr-card)); }
 .pricing-inner { display: grid; gap: 24px; max-width: 1040px; }
 
 .pricing-intro { text-align: center; max-width: 620px; margin: 0 auto 8px; }
@@ -9,7 +9,7 @@
 .pricing-intro p:last-child { margin: 0; color: var(--pr-muted); font-size: 16px; line-height: 1.55; }
 
 .pricing-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border: 1px solid var(--pr-line); border-radius: 8px; background: var(--pr-card); font-size: 14px; line-height: 1.5; outline: none; }
-.pricing-banner.is-success, .pricing-banner.is-active { border-color: color-mix(in srgb, #1f7a45 40%, var(--pr-line)); background: color-mix(in srgb, #1f7a45 7%, var(--pr-card)); }
+.pricing-banner.is-success, .pricing-banner.is-active { border-color: var(--status-success-line, color-mix(in srgb, #1f7a45 40%, var(--pr-line))); background: var(--status-success-surface, color-mix(in srgb, #1f7a45 7%, var(--pr-card))); }
 .pricing-banner.is-pending { border-color: color-mix(in srgb, var(--pr-red) 35%, var(--pr-line)); background: var(--pr-tint); }
 .pricing-banner.is-error { border-color: color-mix(in srgb, var(--pr-red) 45%, var(--pr-line)); color: var(--pr-red); }
 .pricing-link { flex-shrink: 0; border: 0; background: none; padding: 6px 0; color: var(--pr-red); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

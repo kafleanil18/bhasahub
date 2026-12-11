@@ -492,7 +492,7 @@ function HanziTracePage({ user, onBack }) {
         .trace-chip { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--rice); color: var(--mist); font-size: .75rem; font-weight: 700; }
         .trace-filter { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
         .trace-filter:hover { border-color: var(--seal); color: var(--seal); }
-        .trace-filter.is-active { background: var(--seal); border-color: var(--seal); color: #fff; }
+        .trace-filter.is-active { background: var(--accent-fill, var(--seal)); border-color: var(--accent-fill, var(--seal)); color: #fff; }
         .trace-search { border: 1.5px solid var(--line); background: var(--card); }
         .trace-search .input-group-text, .trace-search .form-control, .trace-search .btn { background: transparent; color: var(--ink); }
         .trace-search .form-control::placeholder { color: var(--mist); }
@@ -558,7 +558,7 @@ function HanziTracePage({ user, onBack }) {
         .trace-btn:hover:not(:disabled) { border-color: var(--seal); color: var(--seal); }
         .trace-btn:disabled { opacity: .45; cursor: not-allowed; }
         .trace-btn:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
-        .trace-btn.is-primary { background: var(--seal); border-color: var(--seal); color: #fff; }
+        .trace-btn.is-primary { background: var(--accent-fill, var(--seal)); border-color: var(--accent-fill, var(--seal)); color: #fff; }
         .trace-btn.is-primary:hover { filter: brightness(1.08); color: #fff; }
         .trace-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
         .trace-nav-count { color: var(--mist); font-size: .9rem; font-weight: 600; }

@@ -17,7 +17,7 @@
   box-shadow: 0 4px 16px #2a232018;
   animation: live-class-notice-in .24s cubic-bezier(.2, .8, .2, 1);
 }
-.live-class-notice-mark { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; background: var(--seal); color: #fff; font: 700 20px/1 'Noto Serif SC', serif; }
+.live-class-notice-mark { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 6px; background: var(--accent-fill, var(--seal)); color: #fff; font: 700 20px/1 'Noto Serif SC', serif; }
 .live-class-notice-title { margin: 0 0 4px; font-size: 16px; font-weight: 650; line-height: 1.4; }
 .live-class-notice-text { margin: 0 0 14px; color: var(--mist); font-size: 14px; line-height: 1.55; }
 .live-class-notice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }

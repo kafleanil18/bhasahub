@@ -1,5 +1,5 @@
 .streak-card { --flame: #d9480f; --done: #1f7a45; display: grid; grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1.3fr); align-items: center; gap: 28px; margin: -12px 0 32px; padding: 22px 26px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
-:root.dark .streak-card { --flame: #ff8a4c; --done: #4cc082; }
+:root.dark .streak-card { --flame: var(--gold); --done: var(--status-success); }
 .streak-card.is-loading { display: block; color: var(--mist); }
 .streak-card.is-at-risk { border-color: color-mix(in srgb, var(--flame) 45%, var(--line)); }
 .streak-card.is-done { border-color: color-mix(in srgb, var(--done) 45%, var(--line)); }
@@ -34,7 +34,7 @@
 .streak-week li.is-goal .streak-dot { border-color: var(--flame); background: var(--flame); }
 .streak-week li.is-today { color: var(--ink); }
 .streak-week li.is-today .streak-dot { box-shadow: 0 0 0 3px color-mix(in srgb, var(--flame) 25%, transparent); }
-:root.dark .streak-week li.is-goal .streak-dot { color: #1a1714; }
+:root.dark .streak-week li.is-goal .streak-dot { color: var(--paper); }
 
 .streak-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .streak-goal { display: inline-flex; align-items: center; gap: 8px; color: var(--mist); font-size: 13px; font-weight: 600; }

@@ -314,42 +314,13 @@ fadeUp .8s ease;
     transition: none;
   }
 }
-.dark {
-  --paper: #1a1815;
-  --ink: #f0ebe0;
-  /* ...overrides matching YOUR variable names... */
-}
-
-/* ---------- Dark mode ---------- */
-.dark {
-  --ink: #ece6da;      /* light text (was dark) */
-  --paper: #1a1714;    /* dark background (was cream) */
-  --rice: #241f1a;     /* slightly lighter dark */
-  --seal: var(--accent-red);     /* brighter red so it pops on dark */
-  --gold: #d9ab52;     /* brighter gold */
-  --jade: #4a9b81;     /* brighter jade */
-  --mist: #a49a8a;     /* muted light-grey text */
-  --card: #221d18;     /* card background (dark) */
-  --line: #3a332b;     /* borders (dark) */
-}
-
-.dark body {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-/* Header frosted background in dark mode */
-.dark .site-header {
-  background: rgba(26, 23, 20, 0.85);
-}
-
 /* Modernized Hero in Dark Mode */
 .dark .hero {
   background-color: var(--paper);
   background-image:
     radial-gradient(ellipse 65% 55% at 5% 20%, rgba(var(--accent-red-rgb), 0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 95% 85%, rgba(217, 171, 82, 0.1) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 40% at 50% 0%, rgba(74, 155, 129, 0.08) 0%, transparent 50%);
+    radial-gradient(ellipse 60% 50% at 95% 85%, color-mix(in srgb, var(--gold) 10%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 0%, color-mix(in srgb, var(--jade) 8%, transparent) 0%, transparent 50%);
 }
 
 .dark .hero-badge {
@@ -386,12 +357,12 @@ fadeUp .8s ease;
   background-color: var(--paper);
   background-image:
     radial-gradient(circle at 10% 20%, rgba(var(--accent-red-rgb), 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(217, 171, 82, 0.08) 0%, transparent 40%);
+    radial-gradient(circle at 90% 80%, color-mix(in srgb, var(--gold) 8%, transparent) 0%, transparent 40%);
 }
 
 .dark .wotd-badge {
   background: var(--card);
-  border-color: rgba(217, 171, 82, 0.35);
+  border-color: color-mix(in srgb, var(--gold) 35%, transparent);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
@@ -438,6 +409,10 @@ fadeUp .8s ease;
   background: rgba(26, 23, 20, 0.4) !important;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+}
+
+:root.dark:not(:has(.pinyin-table-page)) .admin-sidebar-backdrop {
+  background: color-mix(in srgb, var(--burgundy-canvas) 65%, transparent) !important;
 }
 
 .admin-sidebar {
@@ -522,7 +497,7 @@ fadeUp .8s ease;
 }
 
 .dark .admin-sidebar-illustration {
-  background: rgba(26, 23, 20, 0.2);
+  background: color-mix(in srgb, var(--paper) 20%, transparent);
 }
 
 .illustration-caption {
@@ -579,7 +554,7 @@ fadeUp .8s ease;
   position: absolute;
   top: -8px;
   right: -8px;
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   color: #fff;
   font-size: clamp(12px, calc(10px + 0.4vw), 14px);
   font-weight: 700;
@@ -785,8 +760,8 @@ fadeUp .8s ease;
 }
 
 .preset-btn.active {
-  background: var(--seal);
-  border-color: var(--seal);
+  background: var(--accent-fill, var(--seal));
+  border-color: var(--accent-fill, var(--seal));
   color: #fff;
 }
 
@@ -1044,7 +1019,7 @@ fadeUp .8s ease;
 }
 
 .dark .lesson-card-btn.lesson-locked {
-  background: rgba(26, 23, 20, 0.4);
+  background: color-mix(in srgb, var(--paper) 40%, transparent);
 }
 
 .lesson-card-top {
@@ -1223,7 +1198,7 @@ fadeUp .8s ease;
 .quiz-choice.wrong .quiz-choice-letter {
   background: #fff;
   border-color: #fff;
-  color: var(--seal);
+  color: var(--accent-fill, var(--seal));
 }
 
 /* ---------- Team Section Light/Dark Compatibility ---------- */
@@ -1368,9 +1343,9 @@ fadeUp .8s ease;
 .site-header.paper-header .theme-toggle-compact { border-color: var(--line); background: var(--paper); color: var(--seal); box-shadow: none; }
 .site-header.paper-header .theme-toggle-compact:hover { border-color: var(--seal); background: var(--rice); color: var(--seal); box-shadow: none; }
 .site-header.paper-header .admin-nav-toggle { background: color-mix(in srgb, var(--seal) 8%, var(--card)); border-color: color-mix(in srgb, var(--seal) 22%, var(--line)); color: var(--seal); }
-.site-header.paper-header .admin-nav-toggle:hover { background: var(--seal); color: #fff; border-color: var(--seal); }
+.site-header.paper-header .admin-nav-toggle:hover { background: var(--accent-fill, var(--seal)); color: #fff; border-color: var(--accent-fill, var(--seal)); }
 :root.dark .site-header.paper-header { background: color-mix(in srgb, var(--card) 96%, transparent); border-bottom-color: var(--line); box-shadow: 0 6px 22px rgba(0,0,0,.28); }
-:root.dark .site-header.paper-header .user-role-badge.super { background: color-mix(in srgb, var(--seal) 18%, var(--card)); color: #f0a197; }
+:root.dark .site-header.paper-header .user-role-badge.super { background: color-mix(in srgb, var(--seal) 18%, var(--card)); color: var(--status-danger); }
 
 /* Matches the width where the header switches to the menu button (navigation.css). */
 @media (max-width: 1360px) {

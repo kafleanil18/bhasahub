@@ -1,4 +1,4 @@
-/* Shared dark-theme colors for navigation, pinyin, home, and student dashboards. */
+/* Burgundy palette and shared dark-mode color roles. */
 :root {
   --burgundy-canvas: #180809;
   --burgundy-wine: #20090b;
@@ -14,6 +14,46 @@
   --burgundy-champagne: #f1d69c;
   --burgundy-ivory: #f5ebdd;
   --burgundy-muted: #c9b8a9;
+  --burgundy-paper: #2e0d0e;
+  --burgundy-raised: #421617;
+  --burgundy-selected: #632323;
+  --burgundy-highlight: #380d0f;
+  --burgundy-salmon: #f4a79b;
+  --burgundy-hero-shade: #30090b;
+}
+
+:root.dark:not(:has(.pinyin-table-page)) {
+  color-scheme: dark;
+  --paper: var(--burgundy-paper);
+  --card: var(--burgundy-raised);
+  --rice: var(--burgundy-selected);
+  --line: var(--burgundy-crimson);
+  --ink: var(--burgundy-ivory);
+  --mist: var(--burgundy-muted);
+  --accent-red: var(--burgundy-red);
+  --accent-red-rgb: 169, 39, 34;
+  --accent-red-text: var(--burgundy-salmon);
+  --seal: var(--accent-red-text);
+  --accent-fill: var(--accent-red);
+  --on-gold: var(--burgundy-canvas);
+  --gold: var(--burgundy-gold);
+  --jade: var(--burgundy-champagne);
+  --flag-yellow: var(--burgundy-champagne);
+
+  --status-success: #a3ddba;
+  --status-success-surface: #203a2d;
+  --status-success-line: #528468;
+  --status-warning: var(--burgundy-champagne);
+  --status-warning-surface: #35291c;
+  --status-warning-line: var(--burgundy-bronze);
+  --status-danger: var(--accent-red-text);
+  --status-danger-surface: color-mix(in srgb, var(--accent-red) 20%, var(--paper));
+  --status-danger-line: var(--burgundy-red-hover);
+  --status-info: #bdd5ed;
+  --status-info-surface: #223044;
+  --status-info-line: #526e8a;
+  --answer-success: var(--status-success);
+  --answer-success-bg: var(--status-success-surface);
 }
 
 :root.dark .site-header {
@@ -88,31 +128,18 @@
 
 /* Landing page and student dashboards. Page geometry and copy live in their existing components. */
 :root.dark :is(main.home-page, .learning-space, .analytics-page) {
-  --ink: var(--burgundy-ivory);
-  --mist: var(--burgundy-muted);
-  --paper: #2e0d0e;
-  --card: #421617;
-  --rice: #632323;
-  --line: var(--burgundy-crimson);
-  --accent-red: var(--burgundy-red);
-  --accent-red-rgb: 169, 39, 34;
-  --accent-red-text: #f4a79b;
-  --seal: var(--accent-red-text);
-  --gold: var(--burgundy-gold);
-  --jade: var(--burgundy-champagne);
-  --flag-yellow: var(--burgundy-champagne);
   --dashboard-landscape: url('/images/midnight-burgundy-landscape.webp');
   color: var(--ink);
 }
 
 :root.dark main.home-page {
-  background: linear-gradient(180deg, #380d0f, var(--paper) 760px);
+  background: linear-gradient(180deg, var(--burgundy-highlight), var(--paper) 760px);
 }
 
 :root.dark .student-layout:has(:is(.learning-space, .analytics-page)) {
   background:
     radial-gradient(ellipse at 76% 16%, #80161368, transparent 56rem),
-    linear-gradient(150deg, #380d0f, #26090b);
+    linear-gradient(150deg, var(--burgundy-highlight), var(--burgundy-panel));
 }
 
 :root.dark main.home-page .home-hero {
@@ -147,7 +174,7 @@ main.home-page .home-hero::before {
   mix-blend-mode: normal;
   filter: none;
   background:
-    linear-gradient(90deg, #30090b 4%, #30090bef 27%, #30090b45 52%, transparent 78%),
+    linear-gradient(90deg, var(--burgundy-hero-shade) 4%, #30090bef 27%, #30090b45 52%, transparent 78%),
     linear-gradient(130deg, #650c1033, #b3140e40),
     var(--dashboard-landscape) var(--hero-landscape-position) / var(--hero-landscape-size) no-repeat,
     var(--paper);
@@ -163,7 +190,7 @@ main.home-page .home-hero::before {
 :root.dark main.home-page .home-hero-primary:hover { background: var(--burgundy-red-hover); }
 
 :root.dark main.home-page .home-practice-directory {
-  background: linear-gradient(150deg, #551314, #380d0f);
+  background: linear-gradient(150deg, #551314, var(--burgundy-highlight));
   box-shadow: inset 0 0 0 1px var(--burgundy-crimson), 0 -12px 42px #18080980;
 }
 :root.dark main.home-page .home-practice-directory .hero-practice-link {
@@ -177,7 +204,7 @@ main.home-page .home-hero::before {
 :root.dark main.home-page .home-practice-directory .hero-practice-link:is(:hover, :focus-visible) {
   border-color: var(--burgundy-bronze);
   background:
-    linear-gradient(145deg, #632323 28%, #421617e8 76%, #421617a6),
+    linear-gradient(145deg, var(--rice) 28%, #421617e8 76%, #421617a6),
     var(--dashboard-landscape) right bottom / cover;
 }
 :root.dark main.home-page .home-practice-directory .hero-practice-link .hero-practice-glyph {
@@ -187,7 +214,7 @@ main.home-page .home-hero::before {
 :root.dark main.home-page .home-practice-directory .hero-practice-tests {
   border-left-color: var(--gold);
   background:
-    linear-gradient(90deg, #421617 10%, #421617f2 40%, #632323b8 70%, #842c2780),
+    linear-gradient(90deg, var(--card) 10%, #421617f2 40%, #632323b8 70%, #842c2780),
     var(--dashboard-landscape) right 71% / cover;
 }
 :root.dark main.home-page .home-practice-directory .hero-practice-tests:is(:hover, :focus-visible) {
@@ -204,12 +231,6 @@ main.home-page .home-hero::before {
 :root.dark main.home-page .tone-pairs-preview::before { display: none; }
 :root.dark main.home-page .tone-pair-word-note { color: var(--accent-red-text); }
 
-:root.dark .learning-space {
-  --learning-paper: var(--paper);
-  --learning-ink: var(--ink);
-  --learning-muted: var(--mist);
-  --learning-line: var(--line);
-}
 :root.dark .learning-space .learning-welcome,
 :root.dark .analytics-page .analytics-hero {
   background:
@@ -239,7 +260,7 @@ main.home-page .home-hero::before {
   main.home-page .home-hero::before { mask-image: linear-gradient(#000 70%, transparent); }
   :root.dark main.home-page .home-hero::before {
     background:
-      linear-gradient(180deg, #30090b 6%, #30090bf2 39%, #30090b45 76%, transparent),
+      linear-gradient(180deg, var(--burgundy-hero-shade) 6%, #30090bf2 39%, #30090b45 76%, transparent),
       linear-gradient(130deg, #650c1033, #b3140e40),
       var(--dashboard-landscape) var(--hero-landscape-position) / var(--hero-landscape-size) no-repeat,
       var(--paper);

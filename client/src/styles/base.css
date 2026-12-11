@@ -392,7 +392,7 @@ body {
   align-items: center;
   gap: 10px;
   padding: 13px 26px;
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   color: #ffffff !important;
   font-size: 15px;
   font-weight: 600;
@@ -490,7 +490,7 @@ body {
   font-weight: 500;
   font-family: 'Inter', sans-serif;
   color: #fff;
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -893,7 +893,7 @@ body {
 .feature-audio-sample-btn:hover,
 .feature-audio-sample-btn.is-playing {
   background: var(--jade);
-  color: #ffffff;
+  color: var(--on-gold, #ffffff);
   transform: scale(1.02);
 }
 
@@ -916,7 +916,7 @@ body {
 
 .hsk-step.active {
   background: var(--gold);
-  color: #ffffff;
+  color: var(--on-gold, #ffffff);
   border-color: var(--gold);
 }
 
@@ -1040,9 +1040,9 @@ body {
 
 .wotd-audio-trigger:hover,
 .wotd-audio-trigger.is-playing {
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   color: #ffffff;
-  border-color: var(--seal);
+  border-color: var(--accent-fill, var(--seal));
 }
 
 .wotd-english-badge {

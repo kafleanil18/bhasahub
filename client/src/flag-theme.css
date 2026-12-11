@@ -12,7 +12,8 @@
   --gold: #ffde00;
   --jade: var(--accent-red);
 }
-:root.dark {
+/* The pinyin page keeps its existing shell colors. */
+:root.dark:has(.pinyin-table-page) {
   --accent-red-text: color-mix(in srgb, var(--accent-red) 55%, white);
   --ink: #ffffff;
   --paper: #111111;

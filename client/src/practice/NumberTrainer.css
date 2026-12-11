@@ -39,7 +39,7 @@
 .number-field input::placeholder { color: color-mix(in srgb, var(--mist) 45%, transparent); font-weight: 600; }
 .number-field input:disabled { opacity: 1; background: var(--rice); }
 .number-field span { color: var(--mist); font-size: 12px; font-weight: 600; }
-.number-unit { display: grid; place-items: center; min-height: 64px; color: var(--accent-red); font-size: 28px; font-weight: 700; }
+.number-unit { display: grid; place-items: center; min-height: 64px; color: var(--accent-red-text); font-size: 28px; font-weight: 700; }
 .number-hint { margin: 0; text-align: center; color: var(--mist); font-size: 13px; }
 .number-check { width: 100%; min-height: 52px; margin-top: 4px; border-radius: 14px; font-size: 17px; }
 .number-check:disabled { opacity: .45; }

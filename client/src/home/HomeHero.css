@@ -67,7 +67,7 @@
 .home-page .home-practice-directory .studio-test-action > span { font-size: 22px; }
 
 /* Theme and responsive behavior. */
-:root.dark .home-page .home-hero { --hero-paper: #181818; --hero-ink: #f7f0e6; --hero-muted: #bdb4a8; --hero-line: #403a34; --hero-red: var(--accent-red-text); }
+:root.dark .home-page .home-hero { --hero-paper: var(--card); --hero-ink: var(--ink); --hero-muted: var(--mist); --hero-line: var(--line); --hero-red: var(--accent-red-text); }
 .dark .home-hero-primary { background: var(--accent-red); border-color: var(--accent-red); }
 .dark .home-page .home-practice-directory .hero-practice-tests { background: var(--accent-red-text); border-color: var(--accent-red-text); }
 .dark .home-page .home-practice-directory .hero-practice-tests :is(.studio-test-label, .hero-practice-copy strong, .hero-practice-copy small) { color: #2a2320; }

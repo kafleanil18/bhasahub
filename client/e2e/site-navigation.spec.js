@@ -373,3 +373,23 @@ test('home hero artwork matches the dark layout across themes', async ({ page },
   await page.locator('.header-right .theme-toggle-compact').click();
   await expect(welcome).toHaveCSS('background-image', 'none');
 });
+
+for (const { role, routes } of [
+  { role: 'guest', routes: [['/pricing', '.pricing-card:not(.is-featured)'], ['/sign-in', '.login-form-panel']] },
+  { role: 'student', routes: [['/practice/numbers', '.number-mode-card'], ['/tests', '.course-page']] },
+  { role: 'superadmin', routes: [['/admin/conversations', '.conversation-manager']] },
+]) test(`the burgundy theme carries across ${role} pages`, async ({ page }) => {
+  await prepare(page, role === 'guest' ? undefined : role, { access: 'plan' });
+  await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
+
+  for (const [path, selector] of routes) {
+    await page.goto(path);
+    const content = page.locator(selector).first();
+    await expect(content).toBeVisible();
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(46, 13, 14)');
+    await expect(content).toHaveCSS('color', 'rgb(245, 235, 221)');
+    if (role === 'guest' || path === '/practice/numbers') {
+      await expect(content).toHaveCSS('background-color', 'rgb(66, 22, 23)');
+    }
+  }
+});
