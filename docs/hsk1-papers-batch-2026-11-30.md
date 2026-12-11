@@ -31,10 +31,9 @@ They follow [adding-hsk-mock-test.md](adding-hsk-mock-test.md) and are bundled l
 The `.doc` and duplicate `(1)` files in the zips are the same booklets, keys and scripts, so they
 weren't used.
 
-## Hidden until a super admin publishes them
+## Publication defaults
 
-All eighteen have `publishedByDefault: false`. Students don't see them; staff can preview them and publish
-each one under **Manage tests**. Publish a paper once its pictures are redrawn (see below), or earlier if
+All eighteen have `publishedByDefault: false`. Staff can preview and publish each one under **Manage tests**. Publish a paper once its pictures are redrawn (see below), or earlier if
 the cut-outs are acceptable.
 
 ## Things to check
@@ -63,7 +62,7 @@ the cut-outs are acceptable.
 
 ## Pictures
 
-For now every question picture is **cut out of the booklet**, as was done for H11009–H11552: singles
+Question pictures originally came from booklet cut-outs: singles
 960×720, A/B/C strips 1500×640, A–F boards 1200×1600, JPEG. The worked-example pictures (`l1-example`,
 `l2-example`, `r1-example`) are H11112's illustrations, since the examples are identical in every booklet.
 
@@ -73,8 +72,7 @@ For now every question picture is **cut out of the booklet**, as was done for H1
   pictures were then denoised and greyscaled to about 1.4 MB per paper. They are grainy, so redraw
   these first.
 
-**Next step:** redraw all 306 question pictures with Canva AI. The worklist, with what each cut-out shows
-and what the new picture must get right to keep the answer key valid, is in
+H11224 and H11225 have all 17 question pictures replaced with illustrations. H11227 has all 11 listening pictures replaced and 6 reading pictures left. Across the batch, 45 of 306 question pictures have been redrawn. The remaining pictures and answer-key constraints are tracked in
 [hsk1-batch-2026-11-30-canva-picture-list.md](hsk1-batch-2026-11-30-canva-picture-list.md). The
 prompts are in `docs/h<code>-artwork-prompts.json`.
 

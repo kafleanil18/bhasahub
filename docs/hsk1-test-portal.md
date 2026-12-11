@@ -1,11 +1,11 @@
 # HSK 1 H11226 portal
 
-Sign in, then open **Practice Tools → Mock Tests** (`/tests`) and choose a paper (`/tests/<paper id>`).
+Sign in, then select a mock test on an HSK course page or in `/tests`. Both lists show five papers per page. A paper opens at `/tests/<paper id>`.
 
 ## Who can open which paper
 
-- **H11226** is free for every signed-in student.
-- **The other papers** need an admin role, or an approved free week that hasn't expired. Otherwise `/api/hsk1/:paperId` and `/api/tests` answer `403` with `code: 'TESTS_LOCKED'`, and the test list offers to request access.
+- **H11226** is the default free paper for signed-in users. Superadmins can choose another published paper in **Manage tests**.
+- **Other published papers** require an admin role, an active free week, a plan or an active course subscription. Opening a locked paper returns `403` with `code: 'TESTS_LOCKED'`. The test list offers a way to request access.
 - The rules are in `server/utils/testAccess.js`. See [practice-access.md](practice-access.md) for requests, the free week and plans.
 
 The bundled H11226 paper has 40 questions, in eight parts of five. Questions, pinyin, pictures, listening transcripts used for explanations, and the answer key were transcribed from the user-provided `11226试题及答案.pdf` (14 pages). The original scan crops are retained as source references. The student portal now uses seventeen optimized full-color illustrations in `client/public/hsk1/h11226/color/`, generated with the built-in image generation tool. Every subject and A/B/C or A–F choice order is checked against the original paper, preserving the printed answer key. The complete paper and answer-key page are not shipped to the browser. The user-provided `H11226.mp3` is actually AAC in an M4A container, so the unchanged audio bytes are shipped as `client/public/hsk1/h11226/listening.m4a`. Its decoded duration is 909.819 seconds.
@@ -66,9 +66,9 @@ Each new attempt stores a private snapshot of its question version. Grading and 
 
 ## Editing, deleting and restoring papers
 
-Super admins can edit **every** paper, including the built-in ones (H11226, H10901, H11556, H11221, H11112).
+Superadmins can edit both bundled and custom papers. Staff can sort papers by paper number or date added in **Manage tests**.
 
-- **Edits to a built-in paper** are saved in `PracticePaper.content` under the paper's id, and replace the bundled file in `server/data/`. The card shows "Edited copy of the built-in paper". **Restore original** (`DELETE /api/hsk1/:paperId/content`) discards the edits.
+- **Edits to a built-in paper** are saved in `PracticePaper.content` under the paper's id, and override the bundled content at runtime. The card shows "Edited copy of the built-in paper". **Restore original** (`DELETE /api/hsk1/:paperId/content`) discards the edits.
 - **Pictures:** every question picture, A/B/C strip, A–F sheet, worked-example picture and the recording can be replaced. Uploads go to Cloudinary through `/api/upload`, so `CLOUDINARY_URL` must be set; it is set in production but empty in a fresh local `.env`.
 - **Live papers stay live after an edit** if the content still passes the Make live checks. Otherwise they are saved as hidden, and the response's `notice` says why.
 - **Students mid-test keep their version.** Students who already started or finished an attempt keep the version they started with, because each attempt stores its own snapshot.

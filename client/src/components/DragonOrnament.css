@@ -1,0 +1,10 @@
+.dragon-ornament {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+:root.dark .dragon-ornament {
+  filter: sepia(1) saturate(5) hue-rotate(323deg) brightness(.66);
+}

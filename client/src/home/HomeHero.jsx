@@ -12,9 +12,32 @@ function useHeroHeight() {
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const observer = new ResizeObserver(() => setHeight(el.getBoundingClientRect().height));
+    let frame = 0;
+    let heroHeight = 0;
+    const paintFade = () => {
+      frame = 0;
+      const start = heroHeight * .12;
+      const distance = Math.max(1, heroHeight * .72);
+      const progress = Math.min(1, Math.max(0, (window.scrollY - start) / distance));
+      const opacity = 1 - progress * progress * (3 - 2 * progress);
+      el.style.setProperty('--hero-artwork-opacity', String(opacity));
+    };
+    const requestFade = () => {
+      if (!frame) frame = requestAnimationFrame(paintFade);
+    };
+    const observer = new ResizeObserver(() => {
+      heroHeight = el.getBoundingClientRect().height;
+      setHeight(heroHeight);
+      requestFade();
+    });
     observer.observe(el);
-    return () => observer.disconnect();
+    window.addEventListener('scroll', requestFade, { passive: true });
+    requestFade();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', requestFade);
+      cancelAnimationFrame(frame);
+    };
   }, []);
   return [ref, height];
 }

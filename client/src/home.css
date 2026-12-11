@@ -151,4 +151,6 @@
 /* Below the hero, sections sit on the page itself: spacing separates them, not borders or tinted bands. */
 #root .home-page .home-hero { border-bottom: 0; }
 /* Still opaque (not "none"): the hero is fixed behind these sections, so they must fully cover it as they scroll past. */
-#root .home-page :is(.courses-section, .worlds) { position: relative; z-index: 1; background: var(--paper); border-top: 0; border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#root .home-page :is(.courses-section, .worlds) { position: relative; z-index: 1; border-top: 0; border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#root .home-page .courses-section { background: var(--paper); }
+#root .home-page .worlds { background: var(--paper); }

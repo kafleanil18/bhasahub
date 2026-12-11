@@ -2,10 +2,7 @@
 
 The site shares Inter for interface text, with Noto Serif SC retained for Chinese
 characters and character practice. Font families are defined in
-`client/src/styles/base.css`. The homepage hero is the intentional exception: its
-heading retains Fraunces and its original responsive size, with Playfair Display
-for the italic “Platform.” accent. The sign-in welcome headline also retains its
-original Fraunces face and responsive size. Other headings use the shared hierarchy.
+`client/src/styles/base.css`. The home hero and sign-in welcome headline use Newsreader. The guest hero sets “HSK exam.” in italic Newsreader. Other headings use the shared hierarchy.
 
 `client/src/styles/design-system.css` defines the site-wide hierarchy and rhythm:
 
@@ -36,6 +33,12 @@ styles and embedded style blocks, including CSS loaded after navigation.
 Check public, auth, student, course, practice, and admin pages at 320, 768, 1024,
 and 1440px in both themes when changing the shared scale. Run the client build,
 lint, and existing Playwright suite for changes to this stylesheet.
+
+## Home and brand
+
+The home page uses a fixed hero on a white background in the light theme. Its measured spacer keeps the practice studio in normal flow. The studio scrolls over the hero, and the tone-pair explorer beneath it starts collapsed. The hero artwork and motion are described in [hero-artwork.md](hero-artwork.md).
+
+`BrandLogo.jsx` loads the light and dark variants of the gold-ringed Xiao Ao wordmark from `client/public/brand/`. The favicon and PWA icons use the updated mark.
 
 ## Page layout and the footer
 
@@ -82,3 +85,17 @@ It's a quiet outlined button with the `refresh` icon from `Icon.jsx`: an open in
 arrow, echoing the ensō in the loading animation. Pass `busy` while reloading and the icon turns.
 Buttons that restart an exercise, such as "Retry missed" or "Try again" on a quiz, keep their own
 styles, because they don't reload anything.
+
+
+## Pinyin themes
+
+Pinyin Chart, Identifying tones and Learn share the same mountain landscape. Light mode uses ivory,
+ink-wash mountains and vermilion controls. Dark mode uses midnight burgundy, warm ivory text,
+crimson controls and antique-gold details. The dragon is hidden on narrower screens
+so the chart and tutorial controls have room.
+
+`PinyinLandscape` keeps the landscape and dragon on the same scrolling layer. `DragonOrnament` is a reusable decorative image component and
+tints the same transparent artwork for both themes. Landscape assets ship in `client/public/images/`.
+
+`client/src/styles/burgundy-theme.css` supplies the shared dark header and footer palette across
+routes. The landscape and pinyin learning surfaces are scoped to the pinyin tools.

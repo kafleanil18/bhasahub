@@ -1,6 +1,6 @@
 # Canva worklist: pictures in the 18 papers added on 30 November 2026
 
-Every question picture in these papers is still cut out of the original booklet. This list is the plan for redrawing each one with Canva AI in the shared Xiao Ao illustration style, so the tests look consistent and the original exam photos are no longer shipped.
+This worklist tracks replacements for the original booklet cut-outs in the shared Xiao Ao illustration style. Completed rows are checked. The source descriptions and answer constraints still apply when reviewing replacements.
 
 Each paper has 17 pictures to redraw, 306 in all:
 
@@ -20,9 +20,11 @@ The worked-example pictures (`l1-example`, `l2-example`, `r1-example`) are alrea
 4. Save each result over the cut-out at `client/public/hsk1/hxxxxx/<name>.jpg` at the size above, compressed (singles under 60 KB, strips under 100 KB, boards under 150 KB).
 5. Tick the box here when a picture is done. When all 17 in a paper are done, publish the paper under **Manage tests**.
 
-Priority: the scanned papers H11224, H11225, H11227 and H11451 have grainy black-and-white cut-outs, so redraw those first.
+The outstanding scans are H11227’s six reading pictures and H11451’s 17 question pictures.
 
 ## Progress
+
+45 of 306 question pictures have been redrawn. Publication is managed separately in **Manage tests**.
 
 | Paper | Source | Pictures redrawn |
 |---|---|---|

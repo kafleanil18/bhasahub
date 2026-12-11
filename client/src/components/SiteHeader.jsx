@@ -56,11 +56,11 @@ export default function SiteHeader({ showAboutUs = false, hidePricing = false, s
   const studioMenu = student ? studentAccess.practice : !!isAdmin;
   if (hideForAuth) return null;
   return (
-    <header className={`site-header${isSuperAdmin || !user ? ' paper-header' : ''}`}>
+    <header className={`site-header${!darkMode && (isSuperAdmin || !user) ? ' paper-header' : ''}`}>
         <div className="container header-row">
           <div className="header-left">
             <button className="logo brand-logo" aria-label="Xiao Ao Chinese Made Simple" onClick={() => { setMobileMenuOpen(false); setShowUserMenu(false); goHome(); }}>
-              <BrandLogo tone={isSuperAdmin || !user ? 'light' : 'dark'} decorative />
+              <BrandLogo tone={!darkMode && (isSuperAdmin || !user) ? 'light' : 'dark'} decorative />
             </button>
           </div>
 

@@ -1629,22 +1629,12 @@ h1, h2, h3, h4, h5, h6,
   body { font-size: 1rem; }
 }
 
-/* Keep the superadmin header warm and light; the default site header is dark. */
+/* Light-mode paper header for visitors and superadmins. */
 .site-header.paper-header {
   background: #ffffff !important;
   background-image: none !important;
   border-bottom: 1px solid #e2e2e2 !important;
   box-shadow: 0 6px 20px rgba(42, 35, 32, .06) !important;
-}
-:root.dark .site-header.paper-header {
-  --ink: #2a2320;
-  --paper: #faf6ec;
-  --rice: #f3ebd8;
-  --mist: #70675b;
-  --card: #fffdf8;
-  --line: #e6dcc6;
-  background: #f8f1df !important;
-  border-bottom-color: #e6dcc6 !important;
 }
 .site-header.paper-header .nav-link:hover,
 .site-header.paper-header .nav-link:focus-visible,

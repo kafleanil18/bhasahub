@@ -1,10 +1,8 @@
 import { mediaUrl } from '../utils/mediaUrl';
-import useScrollReveal from '../hooks/useScrollReveal';
 
 export default function HomeCourses({ loaded = true, filteredCourses, hskLevels, levelFilter, onOpenCourse, setLevelFilter }) {
-  const revealRef = useScrollReveal();
   return (
-    <section ref={revealRef} className="courses-section reveal" id="courses" aria-labelledby="courses-heading">
+    <section className="courses-section" id="courses" aria-labelledby="courses-heading">
             <div className="container">
               <div className="section-header-center">
                 <p className="home-section-kicker">HSK courses</p>

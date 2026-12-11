@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import TonePairsExplore from '../practice/TonePairsExplore';
 import useMandarinSpeaker from '../practice/useMandarinSpeaker';
-import { signInPath } from '../navigation/paths';
+import { signInPath, toneQuizPath } from '../navigation/paths';
 import useScrollReveal from '../hooks/useScrollReveal';
 import './TonePairsPreview.css';
 
@@ -37,8 +37,8 @@ export default function TonePairsPreview({ user }) {
         <TonePairsExplore speaker={speaker} title="" intro="" />
         <p className="tone-pairs-preview-cta">
           {user
-            ? <Link className="sentence-secondary" to="/practice/tones">Practice tone pairs for a score →</Link>
-            : <Link className="sentence-secondary" to={signInPath('/practice/tones')}>Sign in to practice tone pairs for a score →</Link>}
+            ? <Link className="sentence-secondary" to={toneQuizPath}>Practice tone pairs for a score →</Link>
+            : <Link className="sentence-secondary" to={signInPath(toneQuizPath)}>Sign in to practice tone pairs for a score →</Link>}
         </p>
       </div>}
     </section>

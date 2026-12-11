@@ -3,7 +3,7 @@ import { Link, Navigate, Route, Routes, useLocation, useNavigate, useParams, use
 import { AdminLayout, AuthLayout, PublicLayout, RequireSession, StudentLayout } from './Layouts';
 import PracticeGate from '../access/PracticeGate';
 import { useInitialLoad } from './pageLoad';
-import { adminPaths, homePath, manageCoursePath, safeReturnPath, testPath } from './paths';
+import { adminPaths, homePath, manageCoursePath, practicePaths, safeReturnPath, testPath, toneExplorerPath, toneQuizPath } from './paths';
 import RefreshButton from '../components/RefreshButton';
 const Login = lazy(() => import('../auth/Login'));
 const Register = lazy(() => import('../auth/Register'));
@@ -146,8 +146,9 @@ export default function AppRoutes({ user, studentAccess = { loaded: true, course
       <Route path="/about" element={<AboutXiaoAo user={user} />} />
       <Route path="/email/reminders/unsubscribe" element={<ReminderUnsubscribe />} />
       <Route path="/" element={<HomeRoute user={user} home={home} />} />
-      {/* The pinyin chart stays open to everyone; the other practice tools need approved access. */}
-      <Route path="/practice/pinyin" element={<PinyinPage isSuperAdmin={staff} />} />
+      {/* Pinyin and the tone-pair reference chart are public. */}
+      <Route path={practicePaths.pinyin} element={<PinyinPage isSuperAdmin={staff} />} />
+      <Route path={toneExplorerPath} element={<PinyinPage viewTones isSuperAdmin={staff} />} />
     </Route>
     <Route element={<AuthLayout />}>
       <Route path="/sign-in" element={<AuthPage user={user}><Login onLogin={onLogin} onBack={onHome} onSwitch={() => navigate(authPath('/register'))} onForgotPassword={() => navigate(authPath('/forgot-password'))} /></AuthPage>} />
@@ -164,7 +165,7 @@ export default function AppRoutes({ user, studentAccess = { loaded: true, course
         <Route path="/courses/:courseId" element={<CourseRoute user={user} onHome={onHome} />} />
         <Route path="/courses/:courseId/lessons/:lessonId" element={<CourseRoute user={user} onHome={onHome} />} />
         <Route element={<PracticeGate user={user} onHome={onHome} />}>
-          <Route path="/practice/tones" element={<TonePractice onBack={onHome} />} />
+          <Route path={toneQuizPath} element={<TonePractice onBack={onHome} />} />
           <Route path="/practice/characters" element={<HanziTracePage user={user} onBack={onHome} />} />
           <Route path="/practice/listening" element={<ListeningPractice user={user} onBack={onHome} onSignIn={openLogin} />} />
           <Route path="/practice/sentences" element={<SentencePractice user={user} onBack={onHome} />} />

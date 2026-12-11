@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="crimson" color-interpolation-filters="sRGB">
+    <!-- Map the artwork's luminance to crimson while retaining its shading and alpha. -->
+    <feColorMatrix type="matrix" values="
+      .117 .393 .040 0 .44
+      .020 .068 .007 0 .005
+      .010 .032 .003 0 .007
+      0    0    0    1 0
+    "/>
+  </filter>
+</svg>

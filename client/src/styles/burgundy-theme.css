@@ -1,0 +1,229 @@
+/* Shared dark-theme colors for navigation, pinyin, home, and student dashboards. */
+:root {
+  --burgundy-canvas: #180809;
+  --burgundy-wine: #20090b;
+  --burgundy-panel: #280b0d;
+  --burgundy-card: #351416;
+  --burgundy-hover: #401a1b;
+  --burgundy-line: #482326;
+  --burgundy-crimson: #66302d;
+  --burgundy-red: #a92722;
+  --burgundy-red-hover: #c43830;
+  --burgundy-bronze: #806039;
+  --burgundy-gold: #d5a64a;
+  --burgundy-champagne: #f1d69c;
+  --burgundy-ivory: #f5ebdd;
+  --burgundy-muted: #c9b8a9;
+}
+
+:root.dark .site-header {
+  --ink: var(--burgundy-ivory);
+  --mist: var(--burgundy-muted);
+  --card: var(--burgundy-card);
+  --rice: var(--burgundy-hover);
+  --line: var(--burgundy-crimson);
+  --accent-red-text: #f3a79b;
+  background: linear-gradient(105deg, var(--burgundy-canvas), var(--burgundy-panel));
+  border-bottom: 1px solid var(--burgundy-bronze);
+  box-shadow: 0 4px 20px #18080933;
+}
+:root.dark .site-header :is(.nav-link, .user-menu-dropdown button, .nav-group-item, .hamburger) {
+  color: var(--ink);
+}
+:root.dark .site-header :is(.nav-link:hover, .nav-link.active, .nav-link[aria-current="page"], .nav-group-item:hover, .user-menu-dropdown button:hover) {
+  background: var(--burgundy-hover);
+  color: var(--burgundy-champagne);
+}
+:root.dark .site-header :is(.nav-group-menu, .user-menu-dropdown, .nav-dropdown-menu) {
+  background: var(--burgundy-card);
+  border-color: var(--burgundy-crimson);
+}
+:root.dark .site-header :is(.nav-group-item span, .user-menu-header-role) { color: var(--mist); }
+:root.dark .site-header .nav-btn-primary {
+  background: var(--burgundy-red);
+  color: var(--ink);
+  border: 1px solid var(--burgundy-red-hover);
+}
+:root.dark .site-header .nav-btn-primary:hover { background: var(--burgundy-red-hover); }
+:root.dark .site-header .theme-toggle-compact {
+  background: var(--burgundy-card);
+  color: var(--burgundy-champagne);
+  border-color: var(--burgundy-bronze);
+  box-shadow: none;
+}
+:root.dark .site-header :is(button, a):focus-visible { outline-color: var(--burgundy-gold); }
+
+@media (max-width: 1360px) {
+  :root.dark .site-header .main-nav {
+    background: var(--burgundy-wine);
+    border-color: var(--burgundy-crimson);
+  }
+}
+
+:root.dark .home-page .site-footer.home-footer {
+  background: linear-gradient(125deg, var(--burgundy-panel), var(--burgundy-canvas));
+  color: var(--burgundy-ivory);
+  border-top: 1px solid var(--burgundy-bronze);
+}
+:root.dark .home-footer :is(.footer-quick-links a, .footer-tour-link, .privacy-links a) {
+  color: var(--burgundy-ivory);
+}
+:root.dark .home-footer :is(.footer-quick-links a, .footer-tour-link, .privacy-links a):hover {
+  color: var(--burgundy-champagne);
+}
+:root.dark .home-footer :is(.footer-social-label, .footer-bottom, .footer-bottom .status, .footer-tag) {
+  color: var(--burgundy-muted);
+}
+:root.dark .home-footer .footer-bottom { border-top-color: var(--burgundy-crimson); }
+:root.dark .home-footer .social-link {
+  background: var(--burgundy-card);
+  border-color: var(--burgundy-crimson);
+  color: var(--burgundy-ivory);
+}
+:root.dark .home-footer .social-link:hover {
+  background: var(--burgundy-gold);
+  border-color: var(--burgundy-gold);
+  color: var(--burgundy-canvas);
+}
+
+/* Landing page and student dashboards. Page geometry and copy live in their existing components. */
+:root.dark :is(main.home-page, .learning-space, .analytics-page) {
+  --ink: var(--burgundy-ivory);
+  --mist: var(--burgundy-muted);
+  --paper: #2e0d0e;
+  --card: #421617;
+  --rice: #632323;
+  --line: var(--burgundy-crimson);
+  --accent-red: var(--burgundy-red);
+  --accent-red-rgb: 169, 39, 34;
+  --accent-red-text: #f4a79b;
+  --seal: var(--accent-red-text);
+  --gold: var(--burgundy-gold);
+  --jade: var(--burgundy-champagne);
+  --flag-yellow: var(--burgundy-champagne);
+  --dashboard-landscape: url('/images/midnight-burgundy-landscape.webp');
+  color: var(--ink);
+}
+
+:root.dark main.home-page {
+  background: linear-gradient(180deg, #380d0f, var(--paper) 760px);
+}
+
+:root.dark .student-layout:has(:is(.learning-space, .analytics-page)) {
+  background:
+    radial-gradient(ellipse at 76% 16%, #80161368, transparent 56rem),
+    linear-gradient(150deg, #380d0f, #26090b);
+}
+
+:root.dark main.home-page .home-hero {
+  --hero-paper: var(--paper);
+  --hero-ink: var(--ink);
+  --hero-muted: var(--mist);
+  --hero-line: var(--line);
+  --hero-red: var(--burgundy-champagne);
+  background: transparent;
+  border-bottom-color: transparent;
+}
+:root.dark main.home-page .home-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #30090b 4%, #30090bef 27%, #30090b45 52%, transparent 78%),
+    linear-gradient(130deg, #650c1033, #b3140e40),
+    var(--dashboard-landscape) right 52% / min(86vw, 1400px) auto no-repeat,
+    var(--paper);
+  opacity: var(--hero-artwork-opacity, 1);
+  /* Feather the artwork edges independently of its scroll fade. */
+  mask-image: linear-gradient(90deg, transparent 12%, #000 48%), linear-gradient(#000 65%, transparent);
+  mask-composite: intersect;
+}
+:root.dark main.home-page .home-hero-landscape img { opacity: 0; }
+:root.dark main.home-page .home-hero .character-rain { opacity: var(--hero-artwork-opacity, 1); }
+:root.dark main.home-page .home-hero-primary,
+:root.dark main.home-page .studio-test-action {
+  background: var(--accent-red);
+  border-color: var(--burgundy-red-hover);
+  color: var(--ink);
+}
+:root.dark main.home-page .home-hero-primary:hover { background: var(--burgundy-red-hover); }
+
+:root.dark main.home-page .home-practice-directory {
+  background: linear-gradient(150deg, #551314, #380d0f);
+  box-shadow: inset 0 0 0 1px var(--burgundy-crimson), 0 -12px 42px #18080980;
+}
+:root.dark main.home-page .home-practice-directory .hero-practice-link {
+  --studio-surface: var(--burgundy-red);
+  --studio-surface-2: var(--burgundy-bronze);
+  background:
+    linear-gradient(145deg, #501819 28%, #421617e8 76%, #421617b8),
+    var(--dashboard-landscape) right bottom / cover;
+  border-color: var(--line);
+}
+:root.dark main.home-page .home-practice-directory .hero-practice-link:is(:hover, :focus-visible) {
+  border-color: var(--burgundy-bronze);
+  background:
+    linear-gradient(145deg, #632323 28%, #421617e8 76%, #421617a6),
+    var(--dashboard-landscape) right bottom / cover;
+}
+:root.dark main.home-page .home-practice-directory .hero-practice-link .hero-practice-glyph {
+  background: #652420;
+  color: var(--burgundy-champagne);
+}
+:root.dark main.home-page .home-practice-directory .hero-practice-tests {
+  border-left-color: var(--gold);
+  background:
+    linear-gradient(90deg, #421617 10%, #421617f2 40%, #632323b8 70%, #842c2780),
+    var(--dashboard-landscape) right 71% / cover;
+}
+:root.dark main.home-page .home-practice-directory .hero-practice-tests:is(:hover, :focus-visible) {
+  border-color: var(--burgundy-bronze);
+  border-left-color: var(--gold);
+  background:
+    linear-gradient(90deg, #501819 10%, #501819f2 40%, #632323c4 70%, #842c2799),
+    var(--dashboard-landscape) right 71% / cover;
+}
+:root.dark main.home-page .home-practice-directory .hero-practice-tests .studio-test-label { color: var(--burgundy-champagne); }
+:root.dark main.home-page .home-practice-directory .hero-practice-tests .hero-practice-copy strong { color: var(--ink); }
+:root.dark main.home-page .home-practice-directory .hero-practice-tests .hero-practice-copy small { color: var(--mist); }
+:root.dark main.home-page .course-card { background-color: var(--card); }
+:root.dark main.home-page .tone-pairs-preview::before { display: none; }
+:root.dark main.home-page .tone-pair-word-note { color: var(--accent-red-text); }
+
+:root.dark .learning-space {
+  --learning-paper: var(--paper);
+  --learning-ink: var(--ink);
+  --learning-muted: var(--mist);
+  --learning-line: var(--line);
+}
+:root.dark .learning-space .learning-welcome,
+:root.dark .analytics-page .analytics-hero {
+  background:
+    linear-gradient(90deg, #380d0ff5 15%, #421617c9 68%, #842c2780),
+    var(--dashboard-landscape) right 55% / cover;
+  border-color: var(--line);
+  color: var(--ink);
+}
+:root.dark .analytics-page .analytics-hero { box-shadow: inset 0 0 0 1px var(--line); }
+:root.dark .analytics-page .analytics-hero-title { color: var(--ink); }
+:root.dark .analytics-page .analytics-hero-subtext { color: var(--mist); }
+:root.dark .learning-space .learning-welcome::before { opacity: .09; }
+:root.dark .learning-space .learning-progress-card { background: var(--card); }
+:root.dark .learning-space .learning-landscape img { filter: sepia(.22) brightness(.72); }
+:root.dark .learning-space .learning-landscape > span {
+  background: #380d0fe6;
+  color: var(--ink);
+}
+:root.dark .learning-space .learning-welcome h1 em { color: var(--burgundy-champagne); }
+
+@media (max-width: 767px) {
+  :root.dark main.home-page .home-hero::before {
+    background:
+      linear-gradient(180deg, #30090b 6%, #30090bf2 39%, #30090b45 76%, transparent),
+      linear-gradient(130deg, #650c1033, #b3140e40),
+      var(--dashboard-landscape) center bottom / 125% auto no-repeat,
+      var(--paper);
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+}
