@@ -8,7 +8,7 @@ export const FREE_ACCESS_DAYS = 7;
 // Free (tests-scope) access lasts a week from approval; older approvals have no end date.
 export const freeAccessLive = row => row.status === 'approved' && (!row.expiresAt || new Date(row.expiresAt).getTime() > Date.now());
 // A row from /api/subscriptions/my that hasn't ended: a course subscription, or a course an active plan covers.
-const subscriptionLive = row => new Date(row?.expiresAt).getTime() > Date.now();
+const subscriptionLive = row => row?.lifetime || new Date(row?.expiresAt).getTime() > Date.now();
 
 /*
  * The student's practice status. The practice studio and every mock test are open during a free

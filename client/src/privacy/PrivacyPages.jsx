@@ -109,8 +109,8 @@ export function TermsOfService() {
     </ul></section>
     <section><h2>Free access, plans and payments</h2><ul>
       <li>Some features are free: the pinyin chart, and one full HSK 1 mock test with a free account. You can ask once for a free week of the practice studio and the other mock tests, which starts when the team approves it.</li>
-      <li>Plans last 1, 3 or 6 months at the prices shown on the <Link to="/pricing">pricing page</Link>. You pay by bank transfer or merchant QR and upload a screenshot of the payment, which is required. Your plan starts when we’ve checked the payment, ends when its time is up, and never renews automatically.</li>
-      <li>A plan unlocks every HSK course, the practice studio and every mock test for one person while it lasts.</li>
+      <li>Pay once at the price on the <Link to="/pricing">pricing page</Link> by bank transfer or merchant QR and upload a payment screenshot. Lifetime access starts after approval and never renews or expires. Earlier limited plans keep their original end dates.</li>
+      <li>Lifetime access covers every HSK course, the practice studio and every mock test for one person.</li>
       <li>When you pay for a plan, we keep the payment screenshot you upload (stored with Cloudinary), the method you chose and any transaction ID or note, so the team can check the payment and keep a record of it. The screenshot may show your name, account and the amount.</li>
       <li>If something goes wrong with a payment or your access, contact the team and we'll look into it.</li>
       <li>We may change prices or what's included for free. Changes don't affect a plan you've already paid for.</li>

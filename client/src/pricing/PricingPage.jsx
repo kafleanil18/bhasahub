@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { signInPath } from '../navigation/paths';
-import { formatRs, monthlyPrice, planLabel, savingPercent, usePlans } from './plans';
+import { formatRs, planLabel, usePlans } from './plans';
 import { FEATURE_GROUPS } from './features';
 import Checkout from './Checkout';
 import './PricingPage.css';
@@ -32,6 +32,7 @@ export default function PricingPage({ user }) {
   const staff = !!user && !student;
   const plans = usePlans();
   const [status, setStatus] = useState({ pass: null, request: null });
+  const [statusReady, setStatusReady] = useState(!student);
   const [loading, setLoading] = useState(student);
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
@@ -40,7 +41,7 @@ export default function PricingPage({ user }) {
 
   const load = useCallback(async () => {
     if (!student) return;
-    try { setStatus(await call('/my')); setError(''); }
+    try { setStatus(await call('/my')); setStatusReady(true); setError(''); }
     catch (err) { setError(err.message); }
     finally { setLoading(false); }
   }, [student]);
@@ -77,43 +78,40 @@ export default function PricingPage({ user }) {
   return <main className="pricing-page" aria-labelledby="pricing-title">
     <div className="container pricing-inner">
       <header className="pricing-intro">
-        <p className="pricing-eyebrow">Subscription plans</p>
-        <h1 id="pricing-title">One plan. <em>Every course.</em></h1>
-        <p>Unlock every HSK course, the whole practice studio and every mock test. The longer you learn, the less you pay each month.</p>
+        <p className="pricing-eyebrow">One-time payment</p>
+        <h1 id="pricing-title">Pay once. <em>Learn for life.</em></h1>
+        <p>Unlock every HSK course, the whole practice studio and every mock test. No subscriptions, renewals or automatic charges.</p>
       </header>
 
       {notice && <div className="pricing-banner is-success" role="status" tabIndex={-1} ref={noticeRef}>{notice}</div>}
       {error && <div className="pricing-banner is-error" role="alert">{error}</div>}
-      {student && !loading && status.pass && <div className="pricing-banner is-active" role="status"><div><strong>Your {status.pass.plan ? `${planLabel(status.pass.plan)} ` : ''}plan is active until {formatDate(status.pass.expiresAt)}.</strong> Every course, practice tool and mock test is unlocked. You can choose a new plan when this one ends.</div></div>}
+      {student && !loading && status.pass && <div className="pricing-banner is-active" role="status">
+        {status.pass.plan === 'lifetime' ? <strong>Your lifetime access is active.</strong> :
+          <strong>Limited access · {Math.max(0, Math.ceil((new Date(status.pass.expiresAt) - Date.now()) / 86400000))} days left, until {formatDate(status.pass.expiresAt)}.</strong>}
+      </div>}
       {student && !loading && checking && <div className="pricing-banner is-pending" role="status">
         <div><strong>We’re checking your payment for the {planLabel(checking.plan)} plan{checking.liveClass ? ' with live classes' : ''}.</strong> You sent it{checking.payment.submittedAt ? ` on ${formatDate(checking.payment.submittedAt)}` : ''}. Your courses, the practice studio and every mock test unlock as soon as it’s confirmed, usually within a day.</div>
       </div>}
       {student && !loading && pending && !checking && <div className="pricing-banner is-pending" role="status">
-        <div><strong>Finish paying for your {planLabel(pending.plan)} plan.</strong> Pay {formatRs(pending.price)} by bank transfer or merchant QR, then upload a screenshot of the payment.</div>
-        <button type="button" className="pricing-link" onClick={() => choose(plans.find(plan => plan.id === pending.plan) || plans[0])} disabled={!!busy}>Pay now</button>
+        <div>Your previous request has no payment attached. You can choose lifetime access below.</div>
         <button type="button" className="pricing-link" onClick={cancel} disabled={!!busy}>{busy === 'cancel' ? 'Cancelling…' : 'Cancel request'}</button>
       </div>}
       {student && !loading && status.request?.status === 'denied' && !status.pass && <div className="pricing-banner" role="status">Your last plan request wasn’t approved. You can choose a plan again, or message us if you have a question.</div>}
 
       <section className="pricing-grid" aria-label="Plans">
+        {!plans.length && <p role="status">Waiting for the current price. If it doesn’t appear, refresh the page.</p>}
         {plans.map(plan => {
-          const activePass = student && !loading ? status.pass : null;
-          const active = activePass?.plan === plan.id;
-          const locked = !!activePass && !active;
-          const requested = !activePass && checking?.plan === plan.id;
-          const waiting = !activePass && !!checking && !requested;
-          const saving = savingPercent(plan, plans);
-          const featured = plan.featured && !activePass;
-          return <article key={plan.id} className={`pricing-card${featured ? ' is-featured' : ''}${requested ? ' is-requested' : ''}${active ? ' is-active' : ''}${locked ? ' is-locked' : ''}`} aria-labelledby={`plan-${plan.id}`} data-plan={plan.id}>
+          const active = status.pass?.plan === 'lifetime';
+          return <article key={plan.id} className={`pricing-card ${active ? 'is-active' : 'is-featured'}`} aria-labelledby="plan-lifetime">
             <div className="pricing-card-top">
-              <h2 id={`plan-${plan.id}`}>{plan.label}</h2>
-              {active ? <span className="pricing-badge is-active"><Check/> Active plan</span> : featured ? <span className="pricing-badge">Best value</span> : <span className="pricing-note">{plan.note}</span>}
+              <h2 id="plan-lifetime">{plan.label}</h2>
+              <span className="pricing-badge">{active ? 'Active' : 'All courses'}</span>
             </div>
-            <p className="pricing-price"><strong>{formatRs(plan.price)}</strong><span>{plan.months === 1 ? 'for 1 month' : `for ${plan.months} months`}</span></p>
-            <p className="pricing-monthly">{plan.months === 1 ? 'Billed once. No auto-renewal.' : <>{formatRs(monthlyPrice(plan))} a month, <b>save {saving}%</b></>}</p>
-            {active ? <p className="pricing-active-until" role="status"><Check/> Active until {formatDate(activePass.expiresAt)}</p>
-              : <button type="button" className="pricing-choose" disabled={staff || locked || requested || waiting || !!busy || loading} onClick={() => choose(plan)} aria-label={locked ? `${plan.label} plan, available when your current plan ends` : requested ? `${plan.label} plan, payment being checked` : waiting ? `${plan.label} plan, available after we’ve checked your payment` : `Pay for the ${plan.label} plan, ${formatRs(plan.price)}`}>
-                {locked ? 'Available when your plan ends' : requested ? 'Payment being checked' : waiting ? 'After we check your payment' : !user ? 'Sign in to choose' : `Choose ${plan.label}`}
+            <p className="pricing-price"><strong>{formatRs(plan.price)}</strong><span>one time</span></p>
+            <p className="pricing-monthly">Study at your own pace. Your access never expires.</p>
+            {active ? <p className="pricing-active-until"><Check/> Lifetime access confirmed</p>
+              : <button type="button" className="pricing-choose" disabled={staff || !!checking || !!busy || loading || !statusReady} onClick={() => choose(plan)}>
+                {checking ? 'Payment being checked' : !user ? 'Sign in to get lifetime access' : 'Get lifetime access'}
               </button>}
           </article>;
         })}
@@ -140,13 +138,13 @@ export default function PricingPage({ user }) {
       <section className="pricing-steps" aria-labelledby="pricing-steps-title">
         <h2 id="pricing-steps-title">How it works</h2>
         <ol>
-          <li><span aria-hidden="true">1</span><div><strong>Choose a plan</strong><p>Pick 1, 3 or 6 months, then bank transfer or merchant QR.</p></div></li>
+          <li><span aria-hidden="true">1</span><div><strong>Choose how to pay</strong><p>Select bank transfer or merchant QR.</p></div></li>
           <li><span aria-hidden="true">2</span><div><strong>Pay</strong><p>Pay from your own bank or wallet app, using the account or QR we show you.</p></div></li>
           <li><span aria-hidden="true">3</span><div><strong>Upload the screenshot</strong><p>A screenshot of your payment is required, so we can check it.</p></div></li>
           <li><span aria-hidden="true">4</span><div><strong>Start learning</strong><p>Every course, practice tool and mock test unlocks once your payment is confirmed.</p></div></li>
         </ol>
       </section>
     </div>
-    {checkoutPlan && <Checkout key={checkoutPlan.id} plan={checkoutPlan} onSubmitted={paymentSent} onClose={closeCheckout} onChangePlan={() => setCheckoutPlan(null)} />}
+    {checkoutPlan && <Checkout key={checkoutPlan.id} plan={checkoutPlan} onSubmitted={paymentSent} onClose={closeCheckout} />}
   </main>;
 }

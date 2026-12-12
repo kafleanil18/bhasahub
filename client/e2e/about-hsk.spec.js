@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.route('https://**/*', route => route.abort());
-  await page.route('**/api/**', route => route.fulfill({ json: [] }));
+  await page.route('**/api/**', route => route.fulfill({ json: route.request().url().endsWith('/api/plans') ? [{ id: 'lifetime', price: 5999 }] : [] }));
 });
 
 test('the footer links to About HSK', async ({ page }) => {
@@ -42,7 +42,7 @@ test('visitors open About HSK from the main navigation and compare exam levels',
   const free = faq.locator('details', { hasText: 'What can I try for free?' });
   await free.locator('summary').click();
   await expect(free).toContainText('7 days of the practice studio and mock tests free');
-  await expect(faq.locator('details', { hasText: 'How much does a course plan cost?' })).toContainText('Rs 3,000 for 6 months');
+  await expect(faq.locator('details', { hasText: 'How much does lifetime access cost?' })).toContainText('NPR 5,999 for Lifetime access');
   await levels.getByRole('radio', { name: 'HSK 4' }).click();
   await page.keyboard.press('ArrowRight');
   await expect(levels.getByRole('radio', { name: 'HSK 5' })).toBeChecked();

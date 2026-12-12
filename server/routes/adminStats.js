@@ -9,6 +9,7 @@ const Testimonial = require('../models/Testimonial');
 const Test = require('../models/Test');
 const Feedback = require('../models/Feedback');
 const PlanRequest = require('../models/PlanRequest');
+const { activePassFilter } = require('../utils/platformAccess');
 const PlatformPass = require('../models/PlatformPass');
 const bundledHskPapers = require('../data/hskPapers');
 const { requireAuth, requireSuperAdmin } = require('../middleware/auth');
@@ -94,7 +95,7 @@ router.get('/', requireAuth, requireSuperAdmin, async (req, res) => {
       Test.countDocuments(),
       Feedback.countDocuments({ read: false }),
       PlanRequest.countDocuments({ status: 'pending' }),
-      PlatformPass.countDocuments({ expiresAt: { $gt: now } }),
+      PlatformPass.countDocuments(activePassFilter(now)),
       // Plans are approved once payment arrives, so approved prices are the income received.
       PlanRequest.aggregate([
         { $match: { status: 'approved' } },

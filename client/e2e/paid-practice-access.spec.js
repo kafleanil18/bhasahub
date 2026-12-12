@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
 const course = { _id: 'c1', title: 'HSK 1 Chinese', level: 'HSK 1' };
 const FUTURE = '2099-01-01T00:00:00.000Z';
 const PAST = '2000-01-01T00:00:00.000Z';
-const plan = [{ _id: 'plan-c1', course, expiresAt: FUTURE, plan: true }];
+const plan = [{ _id: 'plan-c1', course, expiresAt: null, lifetime: true, plan: true }];
 const papers = [
   { id: 'h11226', title: 'HSK 1 · Listening & Reading', code: 'H11226', free: true, published: true },
   { id: 'h10901', title: 'HSK 1 · Second paper', code: 'H10901', published: true },

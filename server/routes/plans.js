@@ -5,9 +5,10 @@ const { Types } = require('mongoose');
 const PlanRequest = require('../models/PlanRequest');
 const PlatformPass = require('../models/PlatformPass');
 const User = require('../models/User');
-const { requireAuth, requireAdmin } = require('../middleware/auth');
+const { requireAuth, requireAdmin, requireSuperAdmin } = require('../middleware/auth');
 const { isAdmin } = require('../middleware/courseAccess');
 const { logActivity } = require('../utils/auditLog');
+const { activePass } = require('../utils/platformAccess');
 const { findPlan } = require('../utils/plans');
 const { currentPlans, findCurrentPlan } = require('../utils/planPrices');
 const { notifyAndRecord } = require('../utils/planRequestEmail');
@@ -27,7 +28,6 @@ const proofUpload = multer({
     done(ok ? null : new Error('PROOF_TYPE'), ok);
   },
 }).single('file');
-const formatDay = date => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 // GET /api/plans — public: the plans on offer
 router.get('/', async (req, res) => {
@@ -38,11 +38,11 @@ router.get('/', async (req, res) => {
 router.get('/my', requireAuth, async (req, res) => {
   try {
     const [pass, request] = await Promise.all([
-      PlatformPass.findOne({ user: req.user.id }).select('expiresAt plan').lean(),
+      activePass(req.user.id),
       PlanRequest.findOne({ user: req.user.id }).sort({ createdAt: -1 }).select('plan price days liveClass liveClassPrice status createdAt reviewedAt payment.method payment.submittedAt').lean(),
     ]);
-    const active = pass && new Date(pass.expiresAt) > new Date();
-    res.json({ pass: active ? { expiresAt: pass.expiresAt, plan: pass.plan } : null, request: request || null });
+
+    res.json({ pass: pass ? { expiresAt: pass.expiresAt, plan: pass.plan } : null, request: request || null });
   } catch {
     res.status(500).json({ error: 'Could not load your plan' });
   }
@@ -74,7 +74,7 @@ router.post('/requests', requireAuth, async (req, res) => {
     const body = req.body || {};
     const plan = await findCurrentPlan(body.planId);
     if (!plan) return res.status(400).json({ error: 'Choose one of the available plans' });
-    if (body.liveClass !== undefined && typeof body.liveClass !== 'boolean') return res.status(400).json({ error: 'Choose whether to add live classes.' });
+    if (body.liveClass !== undefined && body.liveClass !== false) return res.status(400).json({ error: 'Live classes are arranged separately.' });
     if (!['bank', 'qr'].includes(body.method)) return res.status(400).json({ error: 'Choose how you paid: bank transfer or merchant QR.' });
     const screenshot = typeof body.screenshot === 'string' ? body.screenshot.trim() : '';
     if (!PROOF_URL.test(screenshot)) return res.status(400).json({ error: 'Upload a screenshot of your payment. It’s required to check your payment.' });
@@ -83,14 +83,14 @@ router.post('/requests', requireAuth, async (req, res) => {
     if (reference.length > 120) return res.status(400).json({ error: 'The transaction ID can be up to 120 characters.' });
     if (note.length > 500) return res.status(400).json({ error: 'The note can be up to 500 characters.' });
 
-    const activePass = await PlatformPass.findOne({ user: req.user.id, expiresAt: { $gt: new Date() } }).select('expiresAt').lean();
-    if (activePass) return res.status(409).json({ error: `Your plan is already active until ${formatDay(activePass.expiresAt)}. You can choose a new plan when it ends.` });
+    const existing = await activePass(req.user.id);
+    if (existing?.plan === 'lifetime') return res.status(409).json({ error: 'You already have lifetime access.' });
     const waiting = await PlanRequest.findOne({ user: req.user.id, status: 'pending', 'payment.screenshot': { $nin: ['', null] } }).select('plan').lean();
-    if (waiting) return res.status(409).json({ error: `We’re checking your payment for the ${findPlan(waiting.plan)?.label || waiting.plan} plan. You can pay for another plan once it’s done.` });
+    if (waiting) return res.status(409).json({ error: `We’re checking your payment for the ${findPlan(waiting.plan)?.label || waiting.plan} plan.` });
 
     const fields = {
-      plan: plan.id, price: plan.price, days: plan.days,
-      liveClass: body.liveClass === true, liveClassPrice: body.liveClass === true ? plan.liveClassPrice : 0,
+      plan: plan.id, price: plan.price, days: null,
+      liveClass: false, liveClassPrice: 0,
       payment: { method: body.method, screenshot, reference, note, submittedAt: new Date() },
     };
     // A request from before checkout existed (no payment yet) becomes this payment.
@@ -138,8 +138,8 @@ router.get('/members', requireAuth, requireAdmin, async (req, res) => {
   }
 });
 
-// PUT /api/plans/requests/:id/approve — admin: payment received, start or extend the plan
-router.put('/requests/:id/approve', requireAuth, requireAdmin, async (req, res) => {
+// PUT /api/plans/requests/:id/approve — superadmin: payment received, start or extend the plan
+router.put('/requests/:id/approve', requireAuth, requireSuperAdmin, async (req, res) => {
   try {
     if (!Types.ObjectId.isValid(req.params.id)) return res.status(404).json({ error: 'Request not found' });
     const request = await PlanRequest.findOneAndUpdate(
@@ -156,11 +156,11 @@ router.put('/requests/:id/approve', requireAuth, requireAdmin, async (req, res) 
       { $setOnInsert: { user: request.user, expiresAt: new Date(0) } },
       { upsert: true }
     ).catch(err => { if (err.code !== 11000) throw err; });
-    // Extends from the current expiry when a plan is still running; each request applies once.
+    // Honor historical payments without shortening lifetime access.
     const pass = await PlatformPass.findOneAndUpdate(
-      { user: request.user, appliedRequests: { $ne: request._id } },
+      { user: request.user, appliedRequests: { $ne: request._id }, ...(request.plan === 'lifetime' ? {} : { plan: { $ne: 'lifetime' } }) },
       [{ $set: {
-        expiresAt: { $add: [{ $max: ['$expiresAt', '$$NOW'] }, request.days * DAY_MS] },
+        expiresAt: request.plan === 'lifetime' ? null : { $add: [{ $max: ['$expiresAt', '$$NOW'] }, request.days * DAY_MS] },
         plan: request.plan,
         grantedBy: new Types.ObjectId(req.user.id),
         appliedRequests: { $concatArrays: [{ $ifNull: ['$appliedRequests', []] }, [request._id]] },

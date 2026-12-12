@@ -182,7 +182,7 @@ export default function AppRoutes({ user, studentAccess = { loaded: true, course
       <Route path="/admin" element={<AdminLayout sidebar={sidebar} />}>
         <Route index element={user?.role === 'superadmin' ? <AdminDashboard user={user} onNavigate={view => navigate(adminPaths[view] || '/admin')} /> : <Navigate to="/admin/tests" replace />} />
         <Route path="tests" element={<TestManager user={user} onBack={onHome} onPreviewTest={id => navigate(testPath(id, true))} />} />
-        <Route path="subscriptions" element={<SubscriptionManager onBack={onHome} />} />
+        <Route path="subscriptions" element={<SubscriptionManager canApprovePlans={user?.role === 'superadmin'} onBack={onHome} />} />
         <Route element={<RequireSession user={user} roles={['superadmin']} hidden />}>
           <Route path="courses" element={<AdminPanel onBack={onHome} onManageLessons={course => navigate(manageCoursePath(course._id))} />} />
           <Route path="courses/:courseId/lessons" element={<CourseRoute user={user} manage onHome={onHome} />} />

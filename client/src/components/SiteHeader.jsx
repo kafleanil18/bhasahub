@@ -131,7 +131,7 @@ export default function SiteHeader({ showAboutUs = false, hidePricing = false, s
                 </svg>
                 <span>About Xiao Ao</span>
               </button>}
-              {/* Students with an active plan don't need Pricing in the header; it stays in the footer. */}
+              {/* Students with lifetime access don't need Pricing in the header; it stays in the footer. */}
               {!isAdmin && !hidePricing && <button className="nav-link" onClick={() => { setMobileMenuOpen(false); onNavigate('/pricing'); }}>
                 <svg className="nav-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path>
@@ -228,7 +228,7 @@ export default function SiteHeader({ showAboutUs = false, hidePricing = false, s
                     <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
                     <line x1="2" y1="10" x2="22" y2="10"></line>
                   </svg>
-                  Subscriptions
+                  Student access
                   {pendingAccessRequestsCount > 0 && (
                     <span className="sidebar-badge">{pendingAccessRequestsCount}</span>
                   )}
@@ -310,7 +310,7 @@ export default function SiteHeader({ showAboutUs = false, hidePricing = false, s
                   <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
                   <line x1="2" y1="10" x2="22" y2="10"></line>
                 </svg>
-                <span>Subscriptions</span>
+                <span>Student access</span>
                 {pendingAccessRequestsCount > 0 && (
                   <span className="sidebar-badge">{pendingAccessRequestsCount}</span>
                 )}

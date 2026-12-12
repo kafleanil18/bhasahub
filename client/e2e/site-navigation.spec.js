@@ -6,7 +6,7 @@ const course = { _id: 'c1', title: 'HSK 1 Chinese', level: 'HSK 1', language: 'c
 
 // `access`: 'course' (a course subscription), 'plan' (a whole-platform plan) or 'freeWeek'.
 async function prepare(page, role, { access = 'course' } = {}) {
-  const subscriptions = access === 'plan' ? [{ _id: 'plan-c1', course, expiresAt: '2099-01-01T00:00:00.000Z', plan: true }]
+  const subscriptions = access === 'plan' ? [{ _id: 'plan-c1', course, expiresAt: null, lifetime: true, plan: true }]
     : access === 'course' ? [{ _id: 's1', course, expiresAt: '2099-01-01T00:00:00.000Z' }] : [];
   const requests = access === 'freeWeek' ? [{ scope: 'tests', status: 'approved', expiresAt: new Date(Date.now() + 6 * 864e5).toISOString() }] : [];
   if (role) await page.addInitScript(role => {
@@ -78,7 +78,7 @@ for (const [role, labels] of [
   await prepare(page, role, { access: 'plan' });
   await page.setViewportSize({ width: 1361, height: 900 });
   await page.goto('/');
-  if (role === 'student') await expect(page.locator('.access-badge.nav-desktop-only')).toBeVisible();
+  if (role === 'student') await expect(page.locator('.access-badge.nav-desktop-only')).toHaveCount(0);
   const links = mainNav(page).locator('.nav-links > :is(.nav-link, .nav-group):visible');
   await expect(links).toHaveText(labels);
   const rows = await links.evaluateAll(items => new Set(items.map(item => Math.round(item.getBoundingClientRect().top))).size);
@@ -136,7 +136,7 @@ test('an admin’s tools sit together on the right, and About HSK is left out', 
   await page.goto('/');
   await expect(mainNav(page).getByRole('button', { name: 'About HSK' })).toHaveCount(0);
   const tools = page.locator('.header-right > .nav-link:visible');
-  await expect(tools).toHaveText(['Manage tests', 'Subscriptions']);
+  await expect(tools).toHaveText(['Manage tests', 'Student access']);
   await tools.first().click();
   await expect(page).toHaveURL(/\/admin\/tests$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Test Studio' })).toBeVisible();
@@ -145,7 +145,7 @@ test('an admin’s tools sit together on the right, and About HSK is left out', 
   await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
   const drawer = page.locator('.mobile-drawer-actions');
   await expect(drawer.getByRole('button', { name: 'Manage tests' })).toBeVisible();
-  await expect(drawer.getByRole('button', { name: 'Subscriptions' })).toBeVisible();
+  await expect(drawer.getByRole('button', { name: 'Student access' })).toBeVisible();
   await expect(mainNav(page).locator('.nav-links').getByRole('button', { name: /Manage tests|About HSK/ })).toHaveCount(0);
 });
 
@@ -196,7 +196,7 @@ for (const [access, shown] of [['plan', false], ['freeWeek', true], ['course', t
   await prepare(page, 'student', { access });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/my-courses');
-  await expect(page.locator('.access-badge.nav-desktop-only')).toBeVisible();
+  await expect(page.locator('.access-badge.nav-desktop-only')).toHaveCount(shown ? 1 : 0);
   await expect(mainNav(page).getByRole('button', { name: 'Pricing' })).toHaveCount(shown ? 1 : 0);
   // The footer always links to the plans.
   await expect(page.getByRole('navigation', { name: 'Footer navigation' }).getByRole('link', { name: /Pricing/ })).toBeVisible();
@@ -378,7 +378,7 @@ test('home hero artwork matches the dark layout across themes', async ({ page },
 });
 
 for (const { role, routes } of [
-  { role: 'guest', routes: [['/pricing', '.pricing-card:not(.is-featured)'], ['/sign-in', '.login-form-panel']] },
+  { role: 'guest', routes: [['/pricing', '.pricing-steps'], ['/sign-in', '.login-form-panel']] },
   { role: 'student', routes: [['/practice/numbers', '.number-mode-card'], ['/tests', '.course-page']] },
   { role: 'superadmin', routes: [['/admin/conversations', '.conversation-manager']] },
 ]) test(`the burgundy theme carries across ${role} pages`, async ({ page }) => {

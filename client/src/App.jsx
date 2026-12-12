@@ -64,8 +64,8 @@ function AppContent() {
   const pendingTestimonialsCount = attention.testimonials.length;
   const pendingAccessRequestsCount = attention.access.length + attention.plans.length;
   const [myAccessDays, setMyAccessDays] = useState(null);
-  // A student with an active plan already has everything Pricing offers, so the header leaves it out.
-  const [hasActivePlan, setHasActivePlan] = useState(false);
+  // A student with lifetime access already has everything Pricing offers, so the header leaves it out.
+  const [hasLifetimeAccess, setHasLifetimeAccess] = useState(false);
   // What a student can open: My Courses needs course access (an active plan or course subscription);
   // My Progress needs practice access (that, or a free week). Unknown until the check finishes.
   // The free mock test: signing in to take it goes straight there, without the access prompt.
@@ -188,7 +188,7 @@ function AppContent() {
 
   const loadMyAccess = () => {
     const t = localStorage.getItem('token');
-    if (!t) { setMyAccessDays(null); setHasActivePlan(false); setStudentAccess(NO_ACCESS); return; }
+    if (!t) { setMyAccessDays(null); setHasLifetimeAccess(false); setStudentAccess(NO_ACCESS); return; }
     // null when a list couldn't load, so a failed check never locks a student out.
     const load = path => apiFetch(window.API_BASE_URL + path)
       .then(res => (res.ok ? res.json() : null)).then(data => (Array.isArray(data) ? data : null)).catch(() => null);
@@ -204,14 +204,14 @@ function AppContent() {
         const daysList = ends
           .map(end => Math.ceil((new Date(end) - now) / (1000 * 60 * 60 * 24)))
           .filter(d => d > 0);
-        setMyAccessDays(daysList.length ? Math.min(...daysList) : null);
+        setMyAccessDays(!subs.some(sub => sub.lifetime) && daysList.length ? Math.min(...daysList) : null);
         // Plan entries are marked `plan: true` (see GET /api/subscriptions/my).
-        setHasActivePlan(subs.some(sub => sub.plan && new Date(sub.expiresAt) > now));
-        const courses = subsOrNull === null || subs.some(sub => new Date(sub.expiresAt) > now);
+        setHasLifetimeAccess(subs.some(sub => sub.lifetime));
+        const courses = subsOrNull === null || subs.some(sub => (sub.lifetime || new Date(sub.expiresAt) > now));
         const freeWeek = requests.some(r => r.scope === 'tests' && r.status === 'approved' && (!r.expiresAt || new Date(r.expiresAt) > now));
         setStudentAccess({ loaded: true, courses, practice: courses || freeWeek || requestsOrNull === null, recorded });
       })
-      .catch(() => { setMyAccessDays(null); setHasActivePlan(false); setStudentAccess({ loaded: true, courses: true, practice: true, recorded: false }); });
+      .catch(() => { setMyAccessDays(null); setHasLifetimeAccess(false); setStudentAccess({ loaded: true, courses: true, practice: true, recorded: false }); });
   };
 
   const loadAdminNotificationCounts = useCallback(() => {
@@ -276,7 +276,7 @@ function AppContent() {
     // Commit the session change and destination together so route guards never
     // see a signed-out user on the previous protected page.
     startTransition(() => {
-      setUser(null); setMyAccessDays(null); setHasActivePlan(false); setStudentAccess(NO_ACCESS); setAccess({});
+      setUser(null); setMyAccessDays(null); setHasLifetimeAccess(false); setStudentAccess(NO_ACCESS); setAccess({});
       setShowTestAccessPrompt(false);
       setShowStudioTour(false);
       setShowChangePassword(false);
@@ -336,7 +336,7 @@ function AppContent() {
     {showTestAccessPrompt && user && <Suspense fallback={null}><TestAccessPrompt user={user} onClose={closeTestAccessPrompt} onStartTour={startStudioTour} /></Suspense>}
     {showStudioTour && <Suspense fallback={null}><StudioTour onClose={closeStudioTour} user={user} /></Suspense>}
     {showTestimonial && <TestimonialModal user={user} onClose={() => { setShowTestimonial(false); loadTestimonials(); }} />}
-    <SiteHeader showAboutUs={aboutUsVisible} hidePricing={user?.role === 'student' && hasActivePlan} studentAccess={studentAccess} adminSidebarOpen={adminSidebarOpen} attention={attention} darkMode={darkMode} goHome={goHome} handleLogout={handleLogout} hideForAuth={['/sign-in', '/register', '/reset-password'].includes(location.pathname)} isAdmin={isAdmin} isSuperAdmin={isSuperAdmin} mobileMenuOpen={mobileMenuOpen} myAccessDays={myAccessDays} openLogin={openLogin} pendingAccessRequestsCount={pendingAccessRequestsCount} pendingTestimonialsCount={pendingTestimonialsCount} setAdminSidebarOpen={value => { if (!adminArea) navigate('/admin'); setAdminSidebarOpen(value); }} setDarkMode={setDarkMode} setMobileMenuOpen={setMobileMenuOpen} onNavigate={navigate} setShowChangePassword={setShowChangePassword} setShowUserMenu={setShowUserMenu} showUserMenu={showUserMenu} unreadFeedbackCount={unreadFeedbackCount} user={user} />
+    <SiteHeader showAboutUs={aboutUsVisible} hidePricing={user?.role === 'student' && hasLifetimeAccess} studentAccess={studentAccess} adminSidebarOpen={adminSidebarOpen} attention={attention} darkMode={darkMode} goHome={goHome} handleLogout={handleLogout} hideForAuth={['/sign-in', '/register', '/reset-password'].includes(location.pathname)} isAdmin={isAdmin} isSuperAdmin={isSuperAdmin} mobileMenuOpen={mobileMenuOpen} myAccessDays={myAccessDays} openLogin={openLogin} pendingAccessRequestsCount={pendingAccessRequestsCount} pendingTestimonialsCount={pendingTestimonialsCount} setAdminSidebarOpen={value => { if (!adminArea) navigate('/admin'); setAdminSidebarOpen(value); }} setDarkMode={setDarkMode} setMobileMenuOpen={setMobileMenuOpen} onNavigate={navigate} setShowChangePassword={setShowChangePassword} setShowUserMenu={setShowUserMenu} showUserMenu={showUserMenu} unreadFeedbackCount={unreadFeedbackCount} user={user} />
     <StudioSaveStatus />
     {expiredNotice && !user && <div className="idle-notice" role="status">
       <span>Your sign-in has ended, for example because the password was changed. Please sign in again.</span>

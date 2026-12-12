@@ -48,7 +48,7 @@ export const FEATURE_GROUPS = [
     ],
   },
   {
-    id: 'teachers', mark: '师', title: 'Live classes', summary: 'Learn with a teacher as well.',
+    id: 'teachers', mark: '师', title: 'Live classes', summary: 'Arrange classes with a teacher separately.',
     items: [
       ['Live classes with a teacher', 'Message us on WhatsApp or Viber and we’ll tell you about upcoming classes.'],
     ],

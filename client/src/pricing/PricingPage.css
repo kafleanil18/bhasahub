@@ -15,7 +15,7 @@
 .pricing-link { flex-shrink: 0; border: 0; background: none; padding: 6px 0; color: var(--pr-red); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .pricing-link:disabled { opacity: .6; cursor: default; }
 
-.pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.pricing-grid { display: grid; max-width: 480px; margin-inline: auto; grid-template-columns: 1fr; gap: 16px; align-items: stretch; }
 .pricing-card { display: flex; flex-direction: column; gap: 10px; padding: 24px 22px; border: 1.5px solid var(--pr-line); border-radius: 12px; background: var(--pr-card); transition: border-color .2s ease, transform .2s ease; }
 .pricing-card:hover { border-color: color-mix(in srgb, var(--pr-red) 45%, var(--pr-line)); }
 .pricing-card.is-featured { border-color: var(--accent-red); background: var(--accent-red); color: #fff; transform: translateY(-6px); box-shadow: 0 14px 32px rgba(var(--accent-red-rgb), .22); }
@@ -86,10 +86,6 @@
   .pricing-feature-action { grid-column: 1; }
   .pricing-grid { grid-template-columns: 1fr; max-width: 460px; width: 100%; margin: 0 auto; }
   .pricing-card.is-featured, .pricing-card.is-active { transform: none; }
-  /* One column: longest plan first, so 6 months, 3 months, then 1 month. */
-  .pricing-card[data-plan="6-months"] { order: 1; }
-  .pricing-card[data-plan="3-months"] { order: 2; }
-  .pricing-card[data-plan="1-month"] { order: 3; }
   .pricing-steps ol { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (max-width: 600px) {

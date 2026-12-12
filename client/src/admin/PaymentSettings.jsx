@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react';
 import { apiFetch } from '../lib/apiClient';
 import { useInitialLoad } from '../navigation/pageLoad';
-import { PLANS, formatRs } from '../pricing/plans';
+import { PLANS } from '../pricing/plans';
 import './PaymentSettings.css';
 
 // Admin > Payment details (super admin): the bank account and merchant QR students pay to at
 // checkout. Until a method is filled in, checkout shows clearly marked sample details for it.
 const EMPTY = { bankName: '', accountName: '', accountNumber: '', branch: '', qrImage: '', qrLabel: '', note: '' };
 const MAX_PRICE = 1000000;
-// Prices are edited as text, one subscription and one live class price per plan.
 const pricesFrom = plans => Object.fromEntries(PLANS.map(plan => {
   const row = plans?.find(item => item.id === plan.id) || plan;
-  return [plan.id, { plan: String(row.price), liveClass: String(row.liveClassPrice) }];
+  return [plan.id, { plan: String(row.price) }];
 }));
 const validPrice = value => /^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= MAX_PRICE;
 const fromSaved = saved => ({
@@ -57,10 +56,10 @@ export default function PaymentSettings() {
   }, []);
 
   const set = (key, value) => { setStatus(''); setForm(previous => ({ ...previous, [key]: value })); };
-  const pricesChanged = PLANS.some(plan => prices[plan.id].plan !== savedPrices[plan.id].plan || prices[plan.id].liveClass !== savedPrices[plan.id].liveClass);
+  const pricesChanged = PLANS.some(plan => prices[plan.id].plan !== savedPrices[plan.id].plan);
   const dirty = Object.keys(EMPTY).some(key => form[key] !== saved[key]) || pricesChanged;
   const setPrice = (planId, kind, value) => { setStatus(''); setPrices(previous => ({ ...previous, [planId]: { ...previous[planId], [kind]: value.replace(/[^\d]/g, '') } })); };
-  const pricesValid = PLANS.every(plan => validPrice(prices[plan.id].plan) && validPrice(prices[plan.id].liveClass));
+  const pricesValid = PLANS.every(plan => validPrice(prices[plan.id].plan));
 
   const uploadQr = async event => {
     const file = event.target.files?.[0];
@@ -87,7 +86,7 @@ export default function PaymentSettings() {
         bank: { bankName: form.bankName, accountName: form.accountName, accountNumber: form.accountNumber, branch: form.branch },
         qr: { image: form.qrImage, label: form.qrLabel },
         note: form.note,
-        prices: Object.fromEntries(PLANS.map(plan => [plan.id, { plan: Number(prices[plan.id].plan), liveClass: Number(prices[plan.id].liveClass) }])),
+        prices: Object.fromEntries(PLANS.map(plan => [plan.id, { plan: Number(prices[plan.id].plan) }])),
       } }), 'Could not save the payment details.');
       apply(data);
       setStatus('Payment details and prices saved. The pricing page and checkout use them now.');
@@ -110,17 +109,16 @@ export default function PaymentSettings() {
     {!loading && <form onSubmit={save}>
       <fieldset className="pay-settings-group">
         <legend>Prices</legend>
-        <p className="pay-settings-help">In whole rupees. The subscription unlocks every course, the practice studio and every mock test; live classes are an optional add-on at checkout. Payments already sent keep the price they were sent at.</p>
+        <p className="pay-settings-help">Set the one-time lifetime price in whole rupees. Submitted payments keep their original price.</p>
         <table className="pay-settings-prices">
-          <thead><tr><th scope="col">Plan</th><th scope="col">Xiao Ao subscription</th><th scope="col">Live classes</th></tr></thead>
+          <thead><tr><th scope="col">Plan</th><th scope="col">One-time price</th></tr></thead>
           <tbody>{PLANS.map(plan => <tr key={plan.id}>
             <th scope="row">{plan.label}</th>
-            {['plan', 'liveClass'].map(kind => <td key={kind}>
+            <td>
               <label className="pay-settings-price"><span className="pay-settings-currency" aria-hidden="true">Rs</span>
-                <input type="text" inputMode="numeric" aria-label={`${plan.label} ${kind === 'plan' ? 'subscription' : 'live classes'} price in rupees`} aria-invalid={!validPrice(prices[plan.id][kind]) || undefined} value={prices[plan.id][kind]} onChange={event => setPrice(plan.id, kind, event.target.value)} />
+                <input type="text" inputMode="numeric" aria-label={`${plan.label} price in rupees`} aria-invalid={!validPrice(prices[plan.id].plan) || undefined} value={prices[plan.id].plan} onChange={event => setPrice(plan.id, 'plan', event.target.value)} />
               </label>
-              {kind === 'plan' && validPrice(prices[plan.id].plan) && plan.months > 1 && <small>{formatRs(Number(prices[plan.id].plan) / plan.months)} a month</small>}
-            </td>)}
+            </td>
           </tr>)}</tbody>
         </table>
       </fieldset>
