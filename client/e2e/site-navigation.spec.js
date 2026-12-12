@@ -322,6 +322,9 @@ test('home hero artwork matches the dark layout across themes', async ({ page },
   await prepare(page, 'student');
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await page.reload();
   const hero = page.locator('.home-hero');
   const welcome = page.locator('.learning-welcome');
   const landscape = /midnight-burgundy-landscape\.webp/;

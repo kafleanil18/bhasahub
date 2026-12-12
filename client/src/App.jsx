@@ -74,7 +74,7 @@ function AppContent() {
   const [studentAccess, setStudentAccess] = useState(NO_ACCESS);
   const [adminSidebarOpen, setAdminSidebarOpen] = useState(false);
   const [desktopAdminNavigation, setDesktopAdminNavigation] = useState(() => window.matchMedia('(min-width: 1100px)').matches);
-  const [darkMode, setDarkMode] = useState(localStorage.getItem('theme') === 'dark');
+  const [darkMode, setDarkMode] = useState(localStorage.getItem('theme') !== 'light');
   const isSuperAdmin = user?.role === 'superadmin';
   const isAdmin = ['admin', 'superadmin'].includes(user?.role);
   const adminArea = location.pathname.startsWith('/admin');
