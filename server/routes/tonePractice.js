@@ -1,19 +1,16 @@
 const express = require('express');
-const mongoose = require('mongoose');
 const { createHash } = require('crypto');
 const rateLimit = require('express-rate-limit');
-const PinyinRecording = require('../models/PinyinRecording');
 const TonePairAudio = require('../models/TonePairAudio');
 const TonePairWord = require('../models/TonePairWord');
 const { parseWord, toPair, customId } = require('../utils/tonePairWords');
 const Activity = require('../models/StudioActivity');
 const pairCatalog = require('../data/tonePairs.json');
+const syllableQuestions = require('../data/pinyinToneQuestions.json');
 const { requireAuth, requireSuperAdmin } = require('../middleware/auth');
 const { uploadBufferToCloudinary } = require('../utils/cloudinary');
 const { logActivity } = require('../utils/auditLog');
 const { audioUpload, audioUploadErrors } = require('../utils/audioUpload');
-const tts = require('../utils/tts');
-const { cachedAudio, createAudio, sendAudio } = require('../utils/ttsAudio');
 const router = express.Router();
 const limiter = rateLimit({ windowMs: 60000, max: 120, standardHeaders: true, legacyHeaders: false });
 const uploadLimiter = rateLimit({
@@ -21,6 +18,8 @@ const uploadLimiter = rateLimit({
   message: { error: 'Too many recordings saved. Please wait before saving another.' },
 });
 const catalog = new Map(pairCatalog.pairs.map(pair => [pair.id, pair]));
+const syllableQuestionById = new Map(syllableQuestions.map(question => [question.id, question]));
+const syllableAudioCache = new Map();
 // Built-in words first, then words the super admin added in the studio.
 async function allPairs() {
   const words = await TonePairWord.find().sort({ createdAt: 1 }).lean();
@@ -46,45 +45,49 @@ async function saveFirstAnswer(userId, itemKey, fields) {
   }
 }
 
-router.get('/questions', requireAuth, async (req, res) => {
-  try {
-    const questions = await PinyinRecording.find({ tone: { $in: [1, 2, 3, 4] }, audioUrl: { $regex: '\\S' } }).select('_id syllable audioUrl').lean();
-    res.json({ questions });
-  } catch { res.status(500).json({ error: 'Could not load tone recordings. Please try again.' }); }
+router.get('/questions', requireAuth, (req, res) => {
+  res.json({ questions: syllableQuestions.map(({ id, syllable }) => ({ _id: id, syllable })) });
 });
 
-// The AI voice saying a tone question's syllable, made on the server so the tone never appears in
-// the browser. Public so an <audio> element can load it; 404 means use the teacher recording.
+// Proxy an opaque question ID so the numbered upstream filename cannot reveal the answer.
 const questionAudioLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 600, standardHeaders: true, legacyHeaders: false });
 router.get('/questions/:id/audio', questionAudioLimiter, async (req, res) => {
-  const provider = tts.activeProvider();
-  if (!provider?.supportsPinyin) return res.status(404).json({ error: 'The AI voice cannot read this syllable.' });
-  if (!mongoose.isObjectIdOrHexString(req.params.id)) return res.status(404).json({ error: 'This question is not available.' });
+  const question = syllableQuestionById.get(req.params.id);
+  if (!question) return res.status(404).json({ error: 'This question is not available.' });
   try {
-    const recording = await PinyinRecording.findById(req.params.id).select('syllable tone').lean();
-    const request = recording && [1, 2, 3, 4].includes(recording.tone)
-      ? tts.normalizeRequest({ pinyin: `${recording.syllable}${recording.tone}`, speaker: req.query.speaker, speed: req.query.speed })
-      : null;
-    if (!request) return res.status(404).json({ error: 'This question is not available.' });
-    sendAudio(res, (await cachedAudio(provider, request)) || (await createAudio(provider, request)));
+    let audio = syllableAudioCache.get(question.id);
+    if (!audio) {
+      const name = `${question.syllable.replaceAll('ü', 'v')}${question.tone}.mp3`;
+      const url = question.source === 'audio-cmn'
+        ? `https://raw.githubusercontent.com/hugolpz/audio-cmn/master/64k/syllabs/cmn-${name}`
+        : `https://raw.githubusercontent.com/cmguo/PinYinSound/master/${name}`;
+      const upstream = await fetch(url, { signal: AbortSignal.timeout(12000) });
+      if (!upstream.ok) throw new Error(`Upstream returned ${upstream.status}`);
+      audio = Buffer.from(await upstream.arrayBuffer());
+      if (!audio.length) throw new Error('Upstream returned empty audio');
+      syllableAudioCache.set(question.id, audio);
+      if (syllableAudioCache.size > 128) syllableAudioCache.delete(syllableAudioCache.keys().next().value);
+    }
+    res.set('Content-Type', 'audio/mpeg');
+    res.set('Cache-Control', 'public, max-age=86400');
+    res.send(audio);
   } catch (error) {
     console.error('Tone question audio failed:', error.message);
-    res.status(502).json({ error: 'Could not create the audio. Please try again.' });
+    res.status(502).json({ error: 'Could not load the recording. Please try again.' });
   }
 });
 
 router.post('/answer', requireAuth, limiter, async (req, res) => {
   const { recordingId, selectedTone } = req.body;
-  if (!mongoose.isObjectIdOrHexString(recordingId) || !validTone(selectedTone)) {
+  if (typeof recordingId !== 'string' || !/^ext-[a-f0-9]{32}$/.test(recordingId) || !validTone(selectedTone)) {
     return res.status(400).json({ error: 'Choose a recording and one of the four tones.' });
   }
   try {
-    const recording = await PinyinRecording.findById(recordingId).select('syllable tone audioUrl');
-    if (!recording?.audioUrl?.trim() || ![1, 2, 3, 4].includes(recording.tone)) return res.status(404).json({ error: 'This recording is no longer available. Skip it or start a new round.' });
-    const correct = selectedTone === recording.tone;
-    const itemKey = String(recording._id);
-    await saveFirstAnswer(req.user.id, itemKey, { correct, targetTone: recording.tone, selectedTone });
-    res.json({ recordingId: itemKey, syllable: recording.syllable, selectedTone, correctTone: recording.tone, correct });
+    const question = syllableQuestionById.get(recordingId);
+    if (!question) return res.status(404).json({ error: 'This recording is no longer available. Skip it or start a new round.' });
+    const correct = selectedTone === question.tone;
+    await saveFirstAnswer(req.user.id, recordingId, { correct, targetTone: question.tone, selectedTone });
+    res.json({ recordingId, syllable: question.syllable, selectedTone, correctTone: question.tone, correct });
   } catch { res.status(500).json({ error: 'Could not check and save your answer. Please try again.' }); }
 });
 

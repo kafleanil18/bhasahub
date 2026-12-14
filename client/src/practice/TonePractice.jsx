@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import useAnswerSound from './useAnswerSound';
 import { Link } from 'react-router-dom';
-import { mediaUrl } from '../utils/mediaUrl';
 import { shuffleSentences } from './sentenceQuiz';
 import SyllablePicker from './SingleSyllableStart';
 import TonePairSession from './TonePairSession';
@@ -9,13 +8,13 @@ import TonePairsExplore from './TonePairsExplore';
 import useMandarinSpeaker from './useMandarinSpeaker';
 import VoiceSwitch from './VoiceSwitch';
 import { markSyllable, pairRound } from './tonePairs';
+import ExternalPinyinCredit from './ExternalPinyinCredit';
 import { AdvanceBar, PlayButton, ProgressDots, ScoreRing, SlowButton, SoundToggle, ToneContour } from './ToneVisuals';
 import useToneKeys from './useToneKeys';
 import './SentencePractice.css';
 import './TonePractice.css';
 import { useInitialLoad } from '../navigation/pageLoad';
 import { apiFetch } from '../lib/apiClient';
-import { checkVoiceStatus, chosenSpeaker } from './naturalVoice';
 
 const tones = [1, 2, 3, 4].map(value => ({ value }));
 async function request(path, options = {}) {
@@ -50,14 +49,8 @@ function ToneSession({ questions, onRestart }) {
   const playbackRef = useRef(0);
   const question = questions[index];
   const finished = index >= questions.length;
-  // The AI voice says the syllable (made on the server, so the tone stays hidden); the teacher
-  // recording is the backup when the AI voice is off or its clip fails.
-  const [voice, setVoice] = useState(null);
-  const [failedSrc, setFailedSrc] = useState('');
-  useEffect(() => { let live = true; checkVoiceStatus().then(value => { if (live) setVoice(value); }); return () => { live = false; }; }, []);
-  const aiSrc = voice?.pinyin && question ? `${window.API_BASE_URL}/api/tone-practice/questions/${question._id}/audio?speaker=${chosenSpeaker()}` : '';
-  const recordingSrc = question ? mediaUrl(question.audioUrl) : '';
-  const audioSrc = aiSrc && aiSrc !== failedSrc ? aiSrc : recordingSrc;
+  // The server proxies external clips through opaque IDs, hiding the answer's tone number.
+  const audioSrc = question ? `${window.API_BASE_URL}/api/tone-practice/questions/${question._id}/audio` : '';
   useEffect(() => { activeRef.current = true; return () => { activeRef.current = false; }; }, []);
   useEffect(() => { advancingRef.current = false; headingRef.current?.focus(); }, [index]);
   const play = useCallback(async rate => {
@@ -80,7 +73,7 @@ function ToneSession({ questions, onRestart }) {
     void play(1);
     const playback = playbackRef;
     return () => { playback.current++; audio?.pause(); };
-  }, [question, play, voice, audioSrc]);
+  }, [question, play, audioSrc]);
 
   const submitAnswer = async tone => {
     if (!heard || lockedRef.current) return;
@@ -133,7 +126,7 @@ function ToneSession({ questions, onRestart }) {
     </div>
     <ProgressDots total={questions.length} current={index} statuses={statuses} />
     <h2 id="tone-question-title" ref={headingRef} tabIndex={-1} className="tone-question">Which tone do you hear?</h2>
-    {voice && <audio key={audioSrc} ref={audioRef} src={audioSrc} preload="none" onPlaying={() => { setHeard(true); setPlaying(true); setAudioError(''); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setPlaying(false); if (audioSrc === aiSrc && recordingSrc) setFailedSrc(aiSrc); else setAudioError('This audio is unavailable. Try again or skip it.'); }} />}
+    <audio key={audioSrc} ref={audioRef} src={audioSrc} preload="none" onPlaying={() => { setHeard(true); setPlaying(true); setAudioError(''); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setPlaying(false); setAudioError('This audio is unavailable. Try again or skip it.'); }} />
     <div className="tone-listen">
       <PlayButton playing={playing} onClick={() => play(1)} disabled={busy} label={audioError && !heard ? 'Play recording' : 'Replay recording'} />
       <p className="tone-listen-syllable">{result ? markSyllable(question.syllable, result.correctTone) : question.syllable}</p>
@@ -274,6 +267,7 @@ export default function TonePractice({ onBack }) {
           {showPicker && <SyllablePicker questions={questions} picked={picked} onChange={pickSyllables} />}
           {showChanges && <label className="tone-option-toggle"><input type="checkbox" checked={changesOnly} onChange={event => toggleChanges(event.target.checked)} /> Tone changes only ({changes} {changes === 1 ? 'word' : 'words'})</label>}
         </details>}
+        {(!round || round.mode === 'single') && <ExternalPinyinCredit />}
       </>}
   </main>;
 }

@@ -4,6 +4,9 @@ import useMandarinSpeaker from './useMandarinSpeaker';
 import VoiceSwitch from './VoiceSwitch';
 import SentenceText, { PinyinText } from './SentenceText';
 import MeasureSession from './MeasureSession';
+import useExternalPinyinPlayback from './useExternalPinyinPlayback';
+import Icon from '../components/Icon';
+import ExternalPinyinCredit from './ExternalPinyinCredit';
 import './SentencePractice.css';
 import './TonePractice.css';
 import './MeasureWordPractice.css';
@@ -22,6 +25,7 @@ export default function MeasureWordPractice({ onBack }) {
   const [session, setSession] = useState(null);
   const [sessionKey, setSessionKey] = useState(0);
   const speaker = useMandarinSpeaker();
+  const pronunciation = useExternalPinyinPlayback();
   const topic = session && (session.topic === 'mixed' ? { title: 'Mixed' } : MEASURE_TOPICS.find(item => item.id === session.topic));
   const start = id => { setSession({ topic: id, questions: measureRound(id) }); setSessionKey(value => value + 1); };
 
@@ -45,8 +49,10 @@ export default function MeasureWordPractice({ onBack }) {
       <details className="measure-reference"><summary>Review the {MEASURE_GROUPS.length} measure words</summary>
         <div className="measure-reference-grid">{MEASURE_GROUPS.map(group => {
           const example = MEASURE_QUESTIONS.find(question => question.measure === group.word);
-          return <article key={group.word}><h3><PinyinText text={group.word} readings={[group.pinyin]} /></h3><div><strong>{group.meaning}</strong><p><SentenceText sentence={example} /></p><p className="measure-reference-english">{example.english}</p></div></article>;
+          return <article key={group.word}><h3><PinyinText text={group.word} readings={[group.pinyin]} /></h3><div><strong>{group.meaning}</strong><p><SentenceText sentence={example} /></p><p className="measure-reference-english">{example.english}</p><button type="button" className="measure-reference-play" onClick={() => pronunciation.play(group.pinyin, group.word)} aria-label={`Listen to ${group.word} (${group.pinyin})`}><Icon name="speaker"/> {pronunciation.playingKey === group.word ? 'Playing…' : 'Listen'}</button></div></article>;
         })}</div>
+        {pronunciation.error && <p className="measure-reference-error" role="status">{pronunciation.error}</p>}
+        <ExternalPinyinCredit />
       </details>
       <VoiceSwitch speaker={speaker}/>
     </>}

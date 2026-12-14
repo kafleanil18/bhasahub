@@ -6,7 +6,7 @@ const HskAttempt = require('../models/HskAttempt');
 const Attempt = require('../models/Attempt');
 const PracticePaper = require('../models/PracticePaper');
 const PinyinTable = require('../models/PinyinTable');
-const PinyinRecording = require('../models/PinyinRecording');
+const syllableQuestions = require('../data/pinyinToneQuestions.json');
 const TonePairWord = require('../models/TonePairWord');
 const HanziTraceCharacter = require('../models/HanziTraceCharacter');
 const SentenceAudio = require('../models/SentenceAudio');
@@ -81,7 +81,6 @@ function summaries(rows = [], hsk = [], pairRows = []) {
 function questionPools({ courses = [] } = {}) {
   const lean = value => ({ select: () => ({ lean: async () => value }) });
   mock.method(PinyinTable, 'findOne', () => lean({ syllables: [{ syllable: 'ma' }, { syllable: 'MA' }, { syllable: 'ba' }] }));
-  mock.method(PinyinRecording, 'countDocuments', async () => 5);
   mock.method(TonePairWord, 'countDocuments', async () => 1);
   mock.method(HanziTraceCharacter, 'distinct', async () => ['中', '国', 'stroke']);
   mock.method(SentenceAudio, 'find', () => lean([{ sentenceId: sentenceCatalog.sentences[0].id }, { sentenceId: 'removed-sentence' }]));
@@ -94,6 +93,7 @@ test('summary returns all nine studios with accuracy only for graded answers', a
   summaries([{ _id: 'sentences', activities: 4, graded: 4, correct: 3, lastPracticed: '2026-11-12' }], [{ _id: 'h11226', completed: 2, unfinished: 1, bestScore: 36, score: 60, lastCompleted: '2026-11-12' }]);
   const res = response(); await handler('get', '/me')({ user }, res);
   assert.equal(res.body.studios.length, 9);
+  assert.equal(res.body.studios.find(row => row.studio === 'tones').total, syllableQuestions.length + builtInPairs.length + 1);
   assert.equal(res.body.studios.find(row => row.studio === 'sentences').accuracy, 75);
   assert.equal(res.body.studios.find(row => row.studio === 'trace').accuracy, null);
   assert.equal(res.body.hsk[0].bestPercent, 90);
@@ -115,7 +115,7 @@ test('each database-backed studio reports how many questions it offers', async (
   const res = response(); await handler('get', '/me')({ user: { ...user, role: 'admin' } }, res);
   const totals = Object.fromEntries(res.body.studios.map(row => [row.studio, row.total]));
   assert.deepEqual(totals, {
-    pinyin: 2, tones: 5 + builtInPairs.length + 1, trace: 2, listening: 7, sentences: sentenceCatalog.sentences.length, dictation: 1,
+    pinyin: 2, tones: syllableQuestions.length + builtInPairs.length + 1, trace: 2, listening: 7, sentences: sentenceCatalog.sentences.length, dictation: 1,
     measures: null, numbers: null, conversation: null,
   });
 });

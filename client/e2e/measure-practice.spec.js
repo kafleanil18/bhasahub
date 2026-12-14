@@ -1,4 +1,9 @@
 import { test, expect } from '@playwright/test';
+function audio() {
+  const b = Buffer.alloc(1644); b.write('RIFF'); b.writeUInt32LE(b.length - 8, 4); b.write('WAVEfmt ', 8);
+  b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(8000, 24);
+  b.writeUInt32LE(16000, 28); b.writeUInt16LE(2, 32); b.write('data', 36); b.writeUInt32LE(1600, 40); return b;
+}
 
 async function prepare(page) {
   await page.addInitScript(() => {
@@ -11,11 +16,22 @@ async function prepare(page) {
     window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
   });
   await page.route('https://**/*', route => route.abort());
+  await page.route('https://raw.githubusercontent.com/**', route => route.fulfill({ body: audio(), contentType: 'audio/wav' }));
   await page.route('**/api/**', route => {
     const path = new URL(route.request().url()).pathname;
     return route.fulfill({ json: path === '/api/access-requests/my' ? [{ scope: 'tests', status: 'approved' }] : [] });
   });
 }
+
+test('measure-word reference plays the isolated recorded reading', async ({ page }) => {
+  await prepare(page);
+  await page.goto('/practice/measure-words');
+  await page.getByText('Review the 10 measure words').click();
+  const request = page.waitForRequest('https://raw.githubusercontent.com/hugolpz/audio-cmn/master/64k/syllabs/cmn-ge4.mp3');
+  await page.getByRole('button', { name: 'Listen to 个 (gè)' }).click();
+  await request;
+  await expect(page.locator('.measure-reference-error')).toHaveCount(0);
+});
 
 test('a mixed round fills the gap, explains each answer and ends with results', async ({ page }) => {
   await prepare(page);

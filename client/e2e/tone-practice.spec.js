@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 const questions = [
-  { _id: '507f1f77bcf86cd799439012', syllable: 'ma', audioUrl: '/tone-test.wav' },
-  { _id: '507f1f77bcf86cd799439013', syllable: 'ba', audioUrl: '/tone-test.wav' },
+  { _id: `ext-${'a'.repeat(32)}`, syllable: 'ma' },
+  { _id: `ext-${'b'.repeat(32)}`, syllable: 'ba' },
 ];
 const key = { [questions[0]._id]: 2, [questions[1]._id]: 4 };
 function audio() {
@@ -16,12 +16,12 @@ async function prepare(page, { empty = false, broken = false, failSave = false, 
     if (signedIn) { localStorage.setItem('token', 'fixture'); localStorage.setItem('user', JSON.stringify({ id: 'student', name: 'Student', role: 'student' })); }
   }, signedIn);
   await page.route('https://**/*', r => r.abort());
-  await page.route('**/tone-test.wav', r => broken ? r.abort() : r.fulfill({ body: audio(), contentType: 'audio/wav' }));
   await page.route('**/api/**', async r => {
     const path = new URL(r.request().url()).pathname.replace('/api', ''); let data = [];
     if (path === '/access-requests/my') data = [{ scope: 'tests', status: 'approved' }];
     if (path === '/pinyin-table') data = { initials: ['m'], finals: ['a'], syllables: [{ initial: 'm', final: 'a', syllable: 'ma' }] };
     if (path === '/tone-practice/questions') data = { questions: empty ? [] : questions };
+    if (/^\/tone-practice\/questions\/ext-[a-f0-9]{32}\/audio$/.test(path)) return broken ? r.abort() : r.fulfill({ body: audio(), contentType: 'audio/wav' });
     if (path === '/tone-practice/pairs') data = { pairs: [] };
     if (path === '/tone-practice/answer') {
       posts++;

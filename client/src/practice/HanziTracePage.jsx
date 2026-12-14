@@ -4,6 +4,9 @@ import HanziWriter from 'hanzi-writer';
 import Icon from '../components/Icon';
 import { useInitialLoad } from '../navigation/pageLoad';
 import { apiFetch } from '../lib/apiClient';
+import { pinyinExternalAudioForReading } from './pinyinExternalAudio';
+import useExternalPinyinPlayback from './useExternalPinyinPlayback';
+import ExternalPinyinCredit from './ExternalPinyinCredit';
 
 const API = window.API_BASE_URL + '/api';
 
@@ -102,6 +105,7 @@ function HanziTracePage({ user, onBack }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeCharacterId, setActiveCharacterId] = useState(null);
+  const { play: playPronunciation, stop: stopPronunciation, playingKey: pronunciationPlayingKey, error: pronunciationError } = useExternalPinyinPlayback();
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingCharacter, setEditingCharacter] = useState(null);
@@ -139,6 +143,8 @@ function HanziTracePage({ user, onBack }) {
 
   const activeCharacter = characters.find((c) => c._id === activeCharacterId) || null;
   const activeGlyph = activeCharacter?.character || '';
+  const pronunciationClip = pinyinExternalAudioForReading(activeCharacter?.pinyin);
+  useEffect(() => { stopPronunciation(); }, [activeCharacterId, stopPronunciation]);
 
   // The writer maps pointer positions in screen pixels, so it is sized to the stage rather than scaled by CSS.
   useEffect(() => {
@@ -503,6 +509,11 @@ function HanziTracePage({ user, onBack }) {
         .trace-practice-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
         .trace-practice-pinyin { margin: 0; font-size: 1.5rem; font-weight: 800; color: var(--seal); line-height: 1.2; }
         .trace-practice-meaning { margin: 2px 0 0; color: var(--mist); }
+        .trace-audio-button { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; margin-top: 10px; padding: 6px 12px; border: 1px solid var(--seal); border-radius: 999px; background: var(--card); color: var(--seal); font: inherit; font-weight: 700; cursor: pointer; }
+        .trace-audio-button:hover { background: var(--rice); }
+        .trace-audio-button:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+        .trace-audio-button:disabled { opacity: .55; cursor: not-allowed; }
+        .trace-audio-error { margin: 6px 0 0; color: var(--seal); font-size: .85rem; }
         .trace-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; margin-bottom: 14px; border-radius: 12px; background: var(--rice); }
         .trace-mode { min-height: 40px; padding: 6px 8px; border: 0; border-radius: 9px; background: transparent; color: var(--mist); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .15s ease, color .15s ease; }
         .trace-mode:hover { color: var(--ink); }
@@ -750,9 +761,12 @@ function HanziTracePage({ user, onBack }) {
               <div>
                 {activeCharacter.pinyin && <p className="trace-practice-pinyin">{activeCharacter.pinyin}</p>}
                 {activeCharacter.meaning && <p className="trace-practice-meaning">{activeCharacter.meaning}</p>}
+                {activeCharacter.pinyin && <button type="button" className="trace-audio-button" disabled={!pronunciationClip} onClick={() => playPronunciation(activeCharacter.pinyin, activeCharacter._id)} aria-label={`Listen to ${activeCharacter.character} (${activeCharacter.pinyin})`}><Icon name="speaker"/> {pronunciationPlayingKey === activeCharacter._id ? 'Playing…' : 'Listen'}</button>}
+                {pronunciationError && <p className="trace-audio-error" role="status">{pronunciationError}</p>}
               </div>
               {activeCharacter.category && <span className="trace-chip">{activeCharacter.category}</span>}
             </header>
+            <ExternalPinyinCredit />
 
             {!demoUnavailable && (
               <div className="trace-modes" role="radiogroup" aria-label="Practice mode">

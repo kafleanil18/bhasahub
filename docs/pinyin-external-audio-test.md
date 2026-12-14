@@ -1,8 +1,14 @@
 # Pinyin chart external audio test
 
-This branch makes the pinyin chart play recordings from [audio-cmn](https://github.com/hugolpz/audio-cmn) and [PinYinSound](https://github.com/cmguo/PinYinSound). It does not request or play the app's AI pinyin voice, saved pinyin recordings, device speech, or generated tone beeps. The voice picker and admin recording controls are hidden on the chart. Other practice tools and the existing recording API are unchanged.
+This branch makes the pinyin chart play recordings from [audio-cmn](https://github.com/hugolpz/audio-cmn) and [PinYinSound](https://github.com/cmguo/PinYinSound). The chart does not request or play the app's AI pinyin voice, saved pinyin recordings, device speech, or generated tone beeps. The voice picker and admin recording controls are hidden on the chart. The same external clips also serve the single-syllable tone quiz, character writing pronunciation, and measure-word reference audio described below.
 
 The chart includes a local copy of its default syllable list. When the pinyin table API is unavailable on localhost, the default cells still render and their external recordings can play. When the API is available, its table replaces the local default.
+
+## Other Practice Studio uses
+
+The single-syllable tone quiz now uses the 1,588 default-chart clips as its question bank. The server assigns stable opaque IDs, proxies audio, and grades answers from its private catalog so the numbered filename does not reveal the tone in browser requests. Existing teacher pinyin recordings are not used in this quiz on this branch; their old answer records are excluded from this branch's tone progress. Tone-pair word playback remains separate.
+
+Character writing has a Listen button for entries with one marked or numbered pinyin reading and a matching clip. The measure-word reference has Listen buttons for its ten isolated measure words; the full example phrases still use their existing voice. These pages display source credit where the clips are played. The quiz requires the backend, while the chart's default cells can load without it.
 
 ## Coverage
 

@@ -9,7 +9,7 @@ const PracticePaper = require('../models/PracticePaper');
 const tonePairs = require('../data/tonePairs.json').pairs;
 const sentenceCatalog = require('../data/hsk1Sentences.json');
 const PinyinTable = require('../models/PinyinTable');
-const PinyinRecording = require('../models/PinyinRecording');
+const syllableQuestions = require('../data/pinyinToneQuestions.json');
 const TonePairWord = require('../models/TonePairWord');
 const HanziTraceCharacter = require('../models/HanziTraceCharacter');
 const SentenceAudio = require('../models/SentenceAudio');
@@ -29,9 +29,8 @@ const sentenceIds = new Set(sentenceCatalog.sentences.map(sentence => sentence.i
 // same way POST / and the tone routes key their answers. Measures, numbers and
 // conversation ship with the client, which counts those itself.
 async function studioTotals(user) {
-  const [table, recordings, customPairs, characters, sentenceAudio, courses] = await Promise.all([
+  const [table, customPairs, characters, sentenceAudio, courses] = await Promise.all([
     PinyinTable.findOne().select('syllables.syllable').lean(),
-    PinyinRecording.countDocuments({ tone: { $in: [1, 2, 3, 4] }, audioUrl: { $regex: '\\S' } }),
     TonePairWord.countDocuments(),
     HanziTraceCharacter.distinct('character'),
     SentenceAudio.find({ audioUrl: { $regex: '\\S' } }).select('sentenceId').lean(),
@@ -43,7 +42,7 @@ async function studioTotals(user) {
   const listening = lessons.length ? await Vocabulary.countDocuments({ lesson: { $in: lessons }, word: { $regex: '\\S' }, meaning: { $regex: '\\S' } }) : 0;
   return {
     pinyin: new Set((table?.syllables || []).map(row => row.syllable?.toLowerCase()).filter(Boolean)).size,
-    tones: recordings + tonePairs.length + customPairs,
+    tones: syllableQuestions.length + tonePairs.length + customPairs,
     trace: characters.filter(character => /^\p{Script=Han}$/u.test(character)).length,
     listening,
     sentences: sentenceIds.size,
@@ -91,7 +90,11 @@ router.get('/me', requireAuth, async (req, res) => {
     const [rows, papers, legacyTests, toneRows, pairRows, totals] = await Promise.all([
       Activity.aggregate([
         // Older events without a question identity cannot be counted uniquely.
-        { $match: { user, itemKey: { $type: 'string' } } },
+        { $match: { user, itemKey: { $type: 'string' }, $or: [
+          { studio: { $ne: 'tones' } },
+          { studio: 'tones', itemKey: { $regex: '^ext-' } },
+          { studio: 'tones', itemKey: { $regex: '^pair:' } },
+        ] } },
         { $sort: { createdAt: 1, _id: 1 } },
         { $group: { _id: { studio: '$studio', item: '$itemKey' }, correct: { $first: '$correct' }, lastPracticed: { $max: { $ifNull: ['$updatedAt', '$createdAt'] } } } },
         { $group: { _id: '$_id.studio', activities: { $sum: 1 }, graded: { $sum: { $cond: [{ $ne: ['$correct', null] }, 1, 0] } }, correct: { $sum: { $cond: [{ $eq: ['$correct', true] }, 1, 0] } }, lastPracticed: { $max: '$lastPracticed' } } },
@@ -103,7 +106,7 @@ router.get('/me', requireAuth, async (req, res) => {
       ]),
       Attempt.find({ user, type: 'test' }).select('test score total createdAt').populate('test', 'title').sort({ createdAt: -1 }).lean(),
       Activity.aggregate([
-        { $match: { user, studio: 'tones', targetTone: { $in: [1, 2, 3, 4] } } },
+        { $match: { user, studio: 'tones', itemKey: { $regex: '^ext-' }, targetTone: { $in: [1, 2, 3, 4] } } },
         { $sort: { createdAt: 1, _id: 1 } },
         { $group: { _id: '$itemKey', correct: { $first: '$correct' }, tone: { $first: '$targetTone' } } },
         { $group: { _id: '$tone', attempted: { $sum: 1 }, correct: { $sum: { $cond: ['$correct', 1, 0] } } } },

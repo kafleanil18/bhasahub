@@ -2,6 +2,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { recordStudioActivity } from './recordStudioActivity';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { pinyinExternalAudio } from './pinyinExternalAudio';
+import useMandarinSpeaker from './useMandarinSpeaker';
 import defaultValidSyllables from './pinyinDefaultSyllables.json';
 import SpotlightTour from '../components/SpotlightTour';
 import TonePairsExplore from './TonePairsExplore';
@@ -211,6 +212,11 @@ const DEFAULT_SYLLABLES = DEFAULT_INITIALS.flatMap((initial) =>
     return DEFAULT_VALID_SYLLABLES.has(syllable) ? [{ initial, final, syllable }] : [];
   }),
 );
+
+function TonePairExplorerWithSpeaker() {
+  const speech = useMandarinSpeaker();
+  return <TonePairsExplore speaker={speech} title="Explore tone pairs" intro="Tap a tone combination to hear examples and see how tone sandhi changes their pronunciation." />;
+}
 
 function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTones = false }) {
   const [params] = useSearchParams();
@@ -1605,7 +1611,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
 
           {view === 'learn' && <PinyinGuide />}
           {view === 'tones' && <div className="tone-practice pinyin-tone-explorer">
-            <TonePairsExplore speaker={speech} title="Explore tone pairs" intro="Tap a tone combination to hear examples and see how tone sandhi changes their pronunciation." />
+              <TonePairExplorerWithSpeaker />
             <p className="pinyin-tone-quiz-link"><Link className="sentence-secondary" to={toneQuizPath}>Practice tones for a score</Link></p>
           </div>}
 

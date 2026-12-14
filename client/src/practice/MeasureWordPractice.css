@@ -38,6 +38,10 @@
 .measure-reference strong { font-size: 14px; }
 .measure-reference p { margin: 4px 0 0; font-size: 15px; }
 .measure-reference .measure-reference-english { color: var(--mist); font-size: 13px; }
+.measure-reference-play { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 9px; padding: 5px 11px; border: 1px solid var(--accent-red); border-radius: 999px; background: var(--card); color: var(--accent-red); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.measure-reference-play:hover { background: var(--rice); }
+.measure-reference-play:focus-visible { outline: 2px solid var(--accent-red); outline-offset: 2px; }
+.measure-reference-error { color: var(--accent-red); font-size: 13px; }
 .measure-voice label { display: grid; gap: 8px; max-width: 420px; font-size: 14px; font-weight: 600; }
 .measure-voice select { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
 
