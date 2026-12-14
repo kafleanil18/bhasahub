@@ -1,15 +1,11 @@
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { recordStudioActivity } from './recordStudioActivity';
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { mediaUrl } from '../utils/mediaUrl';
-import { checkVoiceStatus, pinyinVoiceUrl } from './naturalVoice';
-import useMandarinSpeaker from './useMandarinSpeaker';
-import VoiceSwitch from './VoiceSwitch';
+import { pinyinExternalAudio } from './pinyinExternalAudio';
 import SpotlightTour from '../components/SpotlightTour';
 import TonePairsExplore from './TonePairsExplore';
 import PinyinLandscape from './PinyinLandscape';
 import { practicePaths, toneExplorerPath, toneQuizPath } from '../navigation/paths';
-import { toneCharacter } from './pinyinToneChars';
 import Icon from '../components/Icon';
 import { apiFetch } from '../lib/apiClient';
 
@@ -18,7 +14,6 @@ const API = (window.API_BASE_URL || '') + '/api';
 const PINYIN_TOUR_STEPS = [
   { selector: '[data-pinyin-tour="search"]', title: 'Find a syllable', tip: 'Type a syllable like ni. Use v for ü, and press Enter to play the first match.' },
   { selector: '[data-pinyin-tour="tones"]', title: 'Choose a tone', tip: 'Show tones opens all four tones for a syllable. Pick T1–T4 to hear just that tone.' },
-  { selector: '[data-pinyin-tour="voice"]', title: 'Choose a voice', tip: 'Switch between Female voice and Male voice. Your choice is saved across practice tools.' },
   { selector: '[data-pinyin-tour="chart"]', title: 'Play sounds from the chart', tip: 'Initials run down the left and finals run across the top. Tap a syllable to hear it. Swipe or scroll sideways for more finals.' },
   { selector: '[data-pinyin-tour="learn"]', title: 'Read the pinyin guide', tip: 'Open Learn for an introduction to initials, finals and the four tones.' },
   { selector: '[data-pinyin-tour="practice"]', title: 'Test your ear', tip: 'Open Identifying tones to explore how tones change in two-syllable words and hear examples.' },
@@ -208,60 +203,6 @@ function normalizeSyllable(initial, final) {
   return rawSyllable;
 }
 
-function playTone(syllable, tone) {
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextClass) return;
-  const audioCtx = new AudioContextClass();
-
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  osc.type = 'sine';
-  const now = audioCtx.currentTime;
-  const duration = 0.5;
-
-  if (tone === 1) {
-    osc.frequency.setValueAtTime(350, now);
-    osc.frequency.linearRampToValueAtTime(350, now + duration);
-  } else if (tone === 2) {
-    osc.frequency.setValueAtTime(260, now);
-    osc.frequency.linearRampToValueAtTime(360, now + duration);
-  } else if (tone === 3) {
-    osc.frequency.setValueAtTime(260, now);
-    osc.frequency.linearRampToValueAtTime(200, now + duration * 0.4);
-    osc.frequency.linearRampToValueAtTime(300, now + duration);
-  } else if (tone === 4) {
-    osc.frequency.setValueAtTime(380, now);
-    osc.frequency.linearRampToValueAtTime(210, now + duration);
-  }
-
-  gain.gain.setValueAtTime(0.15, now);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-  osc.start(now);
-  osc.stop(now + duration);
-}
-
-function keyFor(syllable, tone) {
-  return `${syllable}-${tone}`;
-}
-
-function getSupportedMimeType() {
-  if (!window.MediaRecorder) return '';
-  const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
-  return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || '';
-}
-
-function extForMimeType(mimeType) {
-  if (!mimeType) return 'webm';
-  if (mimeType.includes('mp4') || mimeType.includes('aac')) return 'm4a';
-  if (mimeType.includes('ogg')) return 'ogg';
-  if (mimeType.includes('wav')) return 'wav';
-  return 'webm';
-}
-
 function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTones = false }) {
   const [params] = useSearchParams();
   const { pathname } = useLocation();
@@ -317,17 +258,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
       cancelAnimationFrame(frame);
     };
   }, []);
-  const [recordings, setRecordings] = useState({});
-  // Whether the AI voice can say single syllables in a chosen tone (null while asking the server).
-  const [aiPinyin, setAiPinyin] = useState(null);
-  useEffect(() => { let live = true; checkVoiceStatus().then(status => { if (live) setAiPinyin(status.pinyin); }); return () => { live = false; }; }, []);
-  // The chosen voice: Google's female Mandarin voice (or the device's best), or the male voice.
-  const speech = useMandarinSpeaker();
-  const [recordingTone, setRecordingTone] = useState(null);
-  const [uploadingTone, setUploadingTone] = useState(null);
-  const [recordingSeconds, setRecordingSeconds] = useState(0);
-  const [micError, setMicError] = useState('');
-  const [successMsg, setSuccessMsg] = useState('');
+  const [audioError, setAudioError] = useState('');
 
   const [initials, setInitials] = useState(DEFAULT_INITIALS);
   const [finals, setFinals] = useState(DEFAULT_FINALS);
@@ -338,38 +269,10 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
   const [tableError, setTableError] = useState('');
   const [savingTable, setSavingTable] = useState(false);
 
-  useEffect(() => {
-    let interval = null;
-    if (recordingTone !== null) {
-      setRecordingSeconds(0);
-      interval = setInterval(() => {
-        setRecordingSeconds((prev) => prev + 1);
-      }, 1000);
-    } else {
-      setRecordingSeconds(0);
-    }
-    return () => {
-      if (interval) clearInterval(interval);
-    };
-  }, [recordingTone]);
-
   const audioPlayerRef = useRef(null);
-  const mediaRecorderRef = useRef(null);
-  const chunksRef = useRef([]);
-  const streamRef = useRef(null);
 
   useEffect(() => {
     if (!showChart) return;
-    apiFetch(`${API}/pinyin-recordings`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (!Array.isArray(data)) return;
-        const map = {};
-        data.forEach((rec) => { map[keyFor(rec.syllable, rec.tone)] = rec; });
-        setRecordings(map);
-      })
-      .catch(() => {});
-
     apiFetch(`${API}/pinyin-table`)
       .then((res) => res.json())
       .then((data) => {
@@ -412,6 +315,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
   const chooseSyllable = (syllable, cell) => {
     if (cell) lastCellRef.current = cell;
     setSelected(syllable);
+    setAudioError('');
     recordStudioActivity('pinyin', null, syllable);
     if (toneMode) playSyllable(syllable, toneMode);
     else setDialogOpen(true);
@@ -502,127 +406,27 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
     }));
   };
 
-  // Say the syllable in this tone by reading a character with that exact sound (妈 mā, 麻 má, 马 mǎ, 骂 mà).
-  const speakTone = (syllable, tone) => {
-    const character = toneCharacter(syllable, tone);
-    if (!character || !speech.available) return false;
-    return speech.speak(character, { rate: 0.75, onError: () => playTone(syllable, tone) });
-  };
-  const playFallback = (syllable, tone) => { if (!speakTone(syllable, tone)) playTone(syllable, tone); };
-
-  // Plays one source in the shared player; calls onFail if it cannot load or play.
-  const playSource = (src, onFail) => {
-    const player = audioPlayerRef.current;
-    if (!player) { onFail(); return; }
-    try {
-      player.pause();
-      player.currentTime = 0;
-      player.src = src;
-      player.load();
-      player.play()?.catch(err => { if (err?.name !== 'NotAllowedError') onFail(); });
-    } catch {
-      onFail();
-    }
-  };
-
-  // The AI voice says the exact syllable and tone first. If it is off or fails, the teacher
-  // recording plays, then a character with that sound, then a synthesized tone.
+  // This test branch plays only recordings from the two external collections.
   const playSyllable = (syllable, tone) => {
-    const rec = recordings[keyFor(syllable, tone)];
-    speech.stop();
-    const playRecording = () => {
-      if (rec) playSource(mediaUrl(rec.audioUrl), () => playFallback(syllable, tone));
-      else playFallback(syllable, tone);
-    };
-    if (aiPinyin) playSource(pinyinVoiceUrl(syllable, tone, { speaker: speech.gender === 'male' ? 'B' : 'A' }), playRecording);
-    else playRecording();
+    const audio = pinyinExternalAudio(syllable, tone);
+    const player = audioPlayerRef.current;
+    if (player) {
+      player.onerror = null;
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+    }
+    if (!audio || !player) {
+      setAudioError(`No recording is available for ${applyTone(syllable, tone)}.`);
+      return;
+    }
+    setAudioError('');
+    player.src = audio.url;
+    player.onerror = () => setAudioError(`Could not load ${applyTone(syllable, tone)}. Check your connection.`);
+    player.load();
+    player.play().catch(() => setAudioError(`Could not play ${applyTone(syllable, tone)}. Check your connection.`));
   };
   const handleToneClick = (tone) => playSyllable(selected, tone);
-
-  const startRecording = async (tone) => {
-    setMicError('');
-    setSuccessMsg('');
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      setMicError('Your browser does not support audio recording. Please use Chrome, Safari, or Firefox.');
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      streamRef.current = stream;
-      const mimeType = getSupportedMimeType();
-      const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
-      chunksRef.current = [];
-      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunksRef.current.push(e.data); };
-      recorder.onstop = () => {
-        stream.getTracks().forEach((track) => track.stop());
-        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
-        uploadRecording(tone, blob, recorder.mimeType || 'audio/webm');
-      };
-      mediaRecorderRef.current = recorder;
-      recorder.start();
-      setRecordingTone(tone);
-    } catch {
-      setMicError('Could not access the microphone. Check your browser permissions.');
-    }
-  };
-
-  const stopRecording = () => {
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-      mediaRecorderRef.current.stop();
-    }
-    setRecordingTone(null);
-  };
-
-  const uploadRecording = async (tone, blob, mimeType) => {
-    setUploadingTone(tone);
-    setMicError('');
-    try {
-      const activeToken = localStorage.getItem('token');
-      if (!activeToken) {
-        throw new Error('Please sign in with admin privileges to save recordings.');
-      }
-      const ext = extForMimeType(mimeType);
-      const fd = new FormData();
-      fd.append('file', blob, `${selected}-${tone}-${Date.now()}.${ext}`);
-      const uploadRes = await apiFetch(`${API}/upload`, { method: 'POST', body: fd });
-      const uploadData = await uploadRes.json();
-      if (!uploadRes.ok) throw new Error(uploadData.error || uploadData.details || 'Upload failed');
-
-      const saveRes = await apiFetch(`${API}/pinyin-recordings`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ syllable: selected, tone, audioUrl: uploadData.url }),
-      });
-      const saveData = await saveRes.json();
-      if (!saveRes.ok) throw new Error(saveData.error || 'Could not save recording');
-
-      setRecordings((prev) => ({ ...prev, [keyFor(selected, tone)]: saveData }));
-      setSuccessMsg(`Tone ${tone} voice recording saved for "${selected}"!`);
-      setTimeout(() => setSuccessMsg(''), 4000);
-    } catch (err) {
-      setMicError(err.message || 'Could not save the recording');
-    } finally {
-      setUploadingTone(null);
-    }
-  };
-
-  const deleteRecording = async (tone, id) => {
-    if (!window.confirm(`Delete teacher voice for tone ${tone} of "${selected}" and revert to default tone?`)) {
-      return;
-    }
-    try {
-      await apiFetch(`${API}/pinyin-recordings/${id}`, { method: 'DELETE' });
-      setRecordings((prev) => {
-        const next = { ...prev };
-        delete next[keyFor(selected, tone)];
-        return next;
-      });
-      setSuccessMsg(`Recording removed for tone ${tone}.`);
-      setTimeout(() => setSuccessMsg(''), 3000);
-    } catch {
-      setMicError('Could not delete the recording');
-    }
-  };
 
   return (
     <section className={`pinyin-table-page ${dialogOpen ? 'has-dialog' : ''}`} ref={pageRef}>
@@ -925,6 +729,12 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
         .pinyin-voice-switch {
           justify-self: end;
         }
+        .pinyin-audio-credit {
+          margin: 0.5rem 0 1rem;
+          color: var(--pz-muted);
+          font-size: 0.78rem;
+        }
+        .pinyin-audio-credit a { color: inherit; text-decoration: underline; }
         @media (max-width: 1100px) {
           .pinyin-controls-row {
             grid-template-columns: auto auto;
@@ -1085,6 +895,11 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
           transform: translateY(-1px);
         }
         .pinyin-tone-card:active {
+          transform: none;
+        }
+        .pinyin-tone-card:disabled {
+          cursor: not-allowed;
+          opacity: 0.55;
           transform: none;
         }
         .pinyin-tone-card-num {
@@ -1816,10 +1631,12 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
                   : 'Click any syllable below to hear all four tones'}
               </p>
             </div>
-            <div className="pinyin-voice-switch" data-pinyin-tour="voice">
-              <VoiceSwitch speaker={speech} label="Voice" showFallbackNote={false} />
-            </div>
+            {audioError && toneMode > 0 && <p className="pinyin-mic-error" role="status">{audioError}</p>}
           </div>
+
+          <p className="pinyin-audio-credit">
+            Syllable recordings: Chen Wang via <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noreferrer">audio-cmn</a> (CC BY-SA, version unspecified); additional sound via <a href="https://github.com/cmguo/PinYinSound" target="_blank" rel="noreferrer">PinYinSound</a>.
+          </p>
 
           {isSuperAdmin && (
             <div className="pinyin-admin-bar">
@@ -1897,69 +1714,27 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
                 <h2 id="pinyin-syllable-title">{selected}</h2>
                 <button type="button" className="pinyin-modal-close" onClick={closeDialog} aria-label="Close">×</button>
               </div>
-              {isSuperAdmin && (
-                <span className="pinyin-admin-mode-pill"><Icon name="mic"/> Admin Voice Studio</span>
-              )}
               <div className="pinyin-modal-tones">
                 {[1, 2, 3, 4].map((tone) => {
-                  const rec = recordings[keyFor(selected, tone)];
-                  const isRecordingThis = recordingTone === tone;
-                  const isUploadingThis = uploadingTone === tone;
-                  const character = toneCharacter(selected, tone);
+                  const audio = pinyinExternalAudio(selected, tone);
                   return (
                     <div key={tone} className="pinyin-tone-slot">
                       <button
                         type="button"
                         className="pinyin-tone-card"
                         onClick={() => handleToneClick(tone)}
-                        title={rec ? 'Play teacher recording' : character ? `Hear ${character} (${applyTone(selected, tone)})` : 'Play tone'}
+                        disabled={!audio}
+                        title={audio ? `Play ${applyTone(selected, tone)} (${audio.source})` : 'No recording available'}
                       >
                         <span className="pinyin-tone-card-num">{tone}</span>
                         <span className="pinyin-tone-card-mark">{applyTone(selected, tone)}</span>
-                        <span className="pinyin-tone-card-label">{TONE_ORDINALS[tone - 1]} tone</span>
-                        {character && <span className="pinyin-tone-char" lang="zh-CN">{character}</span>}
-                        {rec && <span className="pinyin-tone-recorded-badge" title="Teacher voice recorded" />}
+                        <span className="pinyin-tone-card-label">{audio ? `${TONE_ORDINALS[tone - 1]} tone` : 'Unavailable'}</span>
                       </button>
-                      {isSuperAdmin && (
-                        <div className="pinyin-record-controls">
-                          {isRecordingThis ? (
-                            <button
-                              type="button"
-                              className="pinyin-record-btn recording"
-                              onClick={stopRecording}
-                              title="Click to stop and save recording"
-                            >
-                              <Icon name="stop"/> Stop {recordingSeconds > 0 ? `(${recordingSeconds}s)` : ''}
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              className={`pinyin-record-btn ${rec ? 'has-recording' : ''}`}
-                              onClick={() => startRecording(tone)}
-                              disabled={recordingTone !== null || uploadingTone !== null}
-                              title={rec ? 'Record again to replace this sound' : 'Record teacher voice for this tone'}
-                            >
-                              {isUploadingThis ? 'Saving…' : rec ? <><Icon name="refresh"/> Replace</> : <><Icon name="mic"/> Record</>}
-                            </button>
-                          )}
-                          {rec && !isRecordingThis && !isUploadingThis && (
-                            <button
-                              type="button"
-                              className="pinyin-record-delete"
-                              onClick={() => deleteRecording(tone, rec._id)}
-                              title="Delete recording and revert to default tone"
-                            >
-                              <Icon name="trash"/>
-                            </button>
-                          )}
-                        </div>
-                      )}
                     </div>
                   );
                 })}
               </div>
-              {micError && <p className="pinyin-mic-error"><Icon name="warning"/> {micError}</p>}
-              {successMsg && <p className="pinyin-mic-success">✓ {successMsg}</p>}
+              {audioError && <p className="pinyin-mic-error" role="status"><Icon name="warning"/> {audioError}</p>}
             </PinyinModal>
           )}
 
