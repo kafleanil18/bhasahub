@@ -2,6 +2,8 @@
 
 This branch makes the pinyin chart play recordings from [audio-cmn](https://github.com/hugolpz/audio-cmn) and [PinYinSound](https://github.com/cmguo/PinYinSound). It does not request or play the app's AI pinyin voice, saved pinyin recordings, device speech, or generated tone beeps. The voice picker and admin recording controls are hidden on the chart. Other practice tools and the existing recording API are unchanged.
 
+The chart includes a local copy of its default syllable list. When the pinyin table API is unavailable on localhost, the default cells still render and their external recordings can play. When the API is available, its table replaces the local default.
+
 ## Coverage
 
 The default chart renders 397 distinct syllables, each with four tone choices: **1,588 sounds**. The `audio-cmn` 64k syllable directory contains 1,587 of those recordings. `PinYinSound` supplies `ju4.mp3`, the remaining sound. The generated [file manifest](../client/src/practice/pinyinAudioManifest.json) records the filenames in both upstream repositories so that missing tones in an edited chart appear unavailable instead of falling back to the app's audio.

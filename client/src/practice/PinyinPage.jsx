@@ -2,6 +2,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { recordStudioActivity } from './recordStudioActivity';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { pinyinExternalAudio } from './pinyinExternalAudio';
+import defaultValidSyllables from './pinyinDefaultSyllables.json';
 import SpotlightTour from '../components/SpotlightTour';
 import TonePairsExplore from './TonePairsExplore';
 import PinyinLandscape from './PinyinLandscape';
@@ -203,6 +204,14 @@ function normalizeSyllable(initial, final) {
   return rawSyllable;
 }
 
+const DEFAULT_VALID_SYLLABLES = new Set(defaultValidSyllables);
+const DEFAULT_SYLLABLES = DEFAULT_INITIALS.flatMap((initial) =>
+  DEFAULT_FINALS.flatMap((final) => {
+    const syllable = normalizeSyllable(initial, final);
+    return DEFAULT_VALID_SYLLABLES.has(syllable) ? [{ initial, final, syllable }] : [];
+  }),
+);
+
 function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTones = false }) {
   const [params] = useSearchParams();
   const { pathname } = useLocation();
@@ -262,7 +271,7 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
 
   const [initials, setInitials] = useState(DEFAULT_INITIALS);
   const [finals, setFinals] = useState(DEFAULT_FINALS);
-  const [syllables, setSyllables] = useState([]);
+  const [syllables, setSyllables] = useState(DEFAULT_SYLLABLES);
   const [editMode, setEditMode] = useState(false);
   const [newInitial, setNewInitial] = useState('');
   const [newFinal, setNewFinal] = useState('');
@@ -274,7 +283,10 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
   useEffect(() => {
     if (!showChart) return;
     apiFetch(`${API}/pinyin-table`)
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error('Pinyin table unavailable');
+        return res.json();
+      })
       .then((data) => {
         if (!data) return;
         if (Array.isArray(data.initials)) setInitials(data.initials);
