@@ -12,6 +12,8 @@ const { requireAuth, requireSuperAdmin } = require('../middleware/auth');
 const { uploadBufferToCloudinary } = require('../utils/cloudinary');
 const { logActivity } = require('../utils/auditLog');
 const { audioUpload, audioUploadErrors } = require('../utils/audioUpload');
+const tts = require('../utils/tts');
+const { cachedAudio, createAudio, sendAudio } = require('../utils/ttsAudio');
 const router = express.Router();
 const limiter = rateLimit({ windowMs: 60000, max: 120, standardHeaders: true, legacyHeaders: false });
 const uploadLimiter = rateLimit({
@@ -49,6 +51,26 @@ router.get('/questions', requireAuth, async (req, res) => {
     const questions = await PinyinRecording.find({ tone: { $in: [1, 2, 3, 4] }, audioUrl: { $regex: '\\S' } }).select('_id syllable audioUrl').lean();
     res.json({ questions });
   } catch { res.status(500).json({ error: 'Could not load tone recordings. Please try again.' }); }
+});
+
+// The AI voice saying a tone question's syllable, made on the server so the tone never appears in
+// the browser. Public so an <audio> element can load it; 404 means use the teacher recording.
+const questionAudioLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 600, standardHeaders: true, legacyHeaders: false });
+router.get('/questions/:id/audio', questionAudioLimiter, async (req, res) => {
+  const provider = tts.activeProvider();
+  if (!provider?.supportsPinyin) return res.status(404).json({ error: 'The AI voice cannot read this syllable.' });
+  if (!mongoose.isObjectIdOrHexString(req.params.id)) return res.status(404).json({ error: 'This question is not available.' });
+  try {
+    const recording = await PinyinRecording.findById(req.params.id).select('syllable tone').lean();
+    const request = recording && [1, 2, 3, 4].includes(recording.tone)
+      ? tts.normalizeRequest({ pinyin: `${recording.syllable}${recording.tone}`, speaker: req.query.speaker, speed: req.query.speed })
+      : null;
+    if (!request) return res.status(404).json({ error: 'This question is not available.' });
+    sendAudio(res, (await cachedAudio(provider, request)) || (await createAudio(provider, request)));
+  } catch (error) {
+    console.error('Tone question audio failed:', error.message);
+    res.status(502).json({ error: 'Could not create the audio. Please try again.' });
+  }
 });
 
 router.post('/answer', requireAuth, limiter, async (req, res) => {

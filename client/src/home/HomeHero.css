@@ -35,7 +35,7 @@
 /* Practice studio: each tool gets its own two-tone glass gradient mixed from the
    brand palette (seal red, gold, jade) plus two added accents (teal, violet), so the
    grid reads as a set of distinct, vibrant tools instead of one flat neutral surface. */
-.home-page .home-practice-directory { position: relative; z-index: 1; padding-block: 40px 48px; scroll-margin-top: 96px; background: var(--paper); border-radius: 24px 24px 0 0; box-shadow: 0 -16px 40px rgba(42, 35, 32, .12); --studio-teal: #2b8084; --studio-violet: #7d4f93; }
+.home-page .home-practice-directory { position: relative; z-index: 1; padding-block: 40px 48px; scroll-margin-top: 96px; background: var(--paper); --studio-teal: #2b8084; --studio-violet: #7d4f93; }
 #root .home-page .home-practice-directory .hero-practice-tools { padding: 0; border: 0; background: none; box-shadow: none; }
 .home-page .home-practice-directory .hero-practice-heading { margin-bottom: 20px; }
 .home-page .home-practice-directory .hero-practice-tools h2 { max-width: none; font-size: clamp(28px, 3vw, 36px); }
@@ -131,9 +131,8 @@
 .home-page .home-practice-directory .hero-practice-link.is-locked:not(.hero-practice-tests) .hero-practice-arrow { color: var(--mist); }
 @media (prefers-reduced-motion: reduce) { .home-page .home-practice-directory .hero-practice-link::after { transition: none; } }
 
-/* Falling characters behind the hero: slow, faint, and never in the way of the text or buttons. */
-.home-page .home-hero { position: fixed; top: 98px; left: 0; right: 0; z-index: 0; isolation: isolate; }
-.home-hero-spacer { min-height: 480px; }
+/* Falling characters stay within the hero as it scrolls with the page. */
+.home-page .home-hero { position: relative; isolation: isolate; }
 /* The characters fall over the painting but stay behind the headline and buttons. */
 .home-page .home-hero-intro { position: relative; z-index: 2; }
 .character-rain { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 80%, transparent); }

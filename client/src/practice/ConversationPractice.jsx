@@ -9,6 +9,7 @@ import './ConversationPractice.css';
 import Icon from '../components/Icon';
 import { mediaUrl } from '../utils/mediaUrl';
 import { apiFetch } from '../lib/apiClient';
+import RealtimeConversation from './RealtimeConversation';
 
 const lessons = [
   {
@@ -120,6 +121,8 @@ function ConversationPracticePage({ onBack }) {
   const [availableLessons, setAvailableLessons] = useState(lessons);
   const [selectedLessonId, setSelectedLessonId] = useState(() => readLastLesson() || lessons[0].id);
   const [step, setStep] = useState(-1); // -1 intro, 0..n-1 lines, n done
+  const [liveOpen, setLiveOpen] = useState(false);
+  const [liveAvailable, setLiveAvailable] = useState(null);
   // Characters, pinyin and English can each be hidden, but one always stays on.
   const [shown, setShown] = useState({ chinese: true, pinyin: true, english: true });
   const onlyShown = key => shown[key] && Object.values(shown).filter(Boolean).length === 1;
@@ -136,6 +139,13 @@ function ConversationPracticePage({ onBack }) {
   const audioRef = useRef(null);
 
   useEffect(() => { let live = true; checkNaturalVoice().then(ok => { if (live) setNatural(ok); }); return () => { live = false; }; }, []);
+  useEffect(() => {
+    let active = true;
+    apiFetch('/api/realtime-practice/status').then(response => response.json()).then(result => {
+      if (active) setLiveAvailable(Boolean(result.enabled));
+    }).catch(() => { if (active) setLiveAvailable(false); });
+    return () => { active = false; };
+  }, []);
   useEffect(() => () => { runRef.current++; window.speechSynthesis?.cancel(); audioRef.current?.pause(); }, []);
   useEffect(() => {
     apiFetch(`${window.API_BASE_URL}/api/settings`).then(response => response.json()).then(settings => {
@@ -160,36 +170,25 @@ function ConversationPracticePage({ onBack }) {
   useEffect(() => { document.querySelector('.cp-turn.is-current')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [step, lesson.id]);
 
   const stop = () => { runRef.current++; window.speechSynthesis?.cancel(); audioRef.current?.pause(); audioRef.current = null; setPlayingKey(''); };
-  // A line's own recording plays first. Without one (or if it can't load), the server voice reads
-  // the line, and the browser voice is the last resort.
+  // The AI voice reads each line first (female for speaker A, male for B). If it is not set up or a
+  // clip can't load, the line's teacher recording plays, and the browser voice is the last resort.
   const say = (key, text, speaker = 'A', recording = '') => {
     stop();
     const run = runRef.current;
     recordStudioActivity('conversation', null, text.trim().replace(/\s+/g, ' '));
-    if (recording) {
-      const audio = new Audio(mediaUrl(recording));
-      audioRef.current = audio;
-      audio.onended = () => { if (run === runRef.current) setPlayingKey(''); };
-      audio.onerror = () => { if (run === runRef.current) speakGenerated(key, text, speaker, run); };
-      setPlayingKey(key);
-      audio.play().catch(error => { if (error?.name === 'NotAllowedError' && run === runRef.current) setPlayingKey(''); });
-      return;
-    }
-    speakGenerated(key, text, speaker, run);
+    const sources = [natural && naturalVoiceUrl(text, { speaker }), recording && mediaUrl(recording)].filter(Boolean);
+    playFrom(key, text, sources, run);
   };
-  const speakGenerated = (key, text, speaker, run) => {
-    if (natural) {
-      // Natural Azure voice; if the clip can't load, the browser voice reads it instead.
-      const audio = new Audio(naturalVoiceUrl(text, { speaker }));
-      audioRef.current = audio;
-      const finish = () => { if (run === runRef.current) setPlayingKey(''); };
-      audio.onended = finish;
-      audio.onerror = () => { if (run === runRef.current) browserSay(key, text, run); };
-      setPlayingKey(key);
-      audio.play().catch(error => { if (error?.name === 'NotAllowedError') finish(); }); // load failures go through onerror
-      return;
-    }
-    browserSay(key, text, run);
+  const playFrom = (key, text, sources, run) => {
+    if (!sources.length) { browserSay(key, text, run); return; }
+    const [src, ...rest] = sources;
+    const audio = new Audio(src);
+    audioRef.current = audio;
+    const finish = () => { if (run === runRef.current) setPlayingKey(''); };
+    audio.onended = finish;
+    audio.onerror = () => { if (run === runRef.current) playFrom(key, text, rest, run); };
+    setPlayingKey(key);
+    audio.play().catch(error => { if (error?.name === 'NotAllowedError') finish(); }); // load failures go through onerror
   };
   const browserSay = (key, text, run) => {
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) { setPlayingKey(''); return; }
@@ -211,7 +210,7 @@ function ConversationPracticePage({ onBack }) {
     if (target >= 0 && target < lines.length) say(`line-${target}`, lines[target].chinese, lines[target].speaker, lines[target].audioUrl); else stop();
   };
   const selectLesson = id => {
-    stop(); setStep(-1); setSelectedLessonId(id); window.scrollTo({ top: 0, behavior: 'instant' });
+    stop(); setLiveOpen(false); setStep(-1); setSelectedLessonId(id); window.scrollTo({ top: 0, behavior: 'instant' });
     const chosen = availableLessons.find(item => item.id === id);
     try {
       localStorage.setItem(LAST_LESSON_KEY, id);
@@ -261,7 +260,7 @@ function ConversationPracticePage({ onBack }) {
         </label>
       </div>
 
-      <section className={`cp-card${step < 0 ? ' is-intro' : done ? ' is-done' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-live="polite">
+      {liveOpen ? <RealtimeConversation lesson={lesson} level={level} onClose={() => setLiveOpen(false)} /> : <section className={`cp-card${step < 0 ? ' is-intro' : done ? ' is-done' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} aria-live="polite">
         {step < 0 && <div className="cp-intro">
           <div className="cp-intro-image"><img src={lesson.image} alt={lesson.imageAlt} width="1672" height="942" /></div>
           <div className="cp-intro-body">
@@ -270,6 +269,8 @@ function ConversationPracticePage({ onBack }) {
             <p className="cp-intro-text">{lesson.intro}</p>
             <p className="cp-intro-meta"><span><Icon name="chat"/> {lines.length} lines</span><span>文 {lesson.words.length} words</span></p>
             <button type="button" className="cp-primary cp-start" onClick={() => goTo(0)}><Icon name="play"/> Start conversation</button>
+            <button type="button" className="cp-secondary cp-live-entry" disabled={!liveAvailable} onClick={() => { stop(); setLiveOpen(true); }}>Practise live with AI</button>
+            {liveAvailable === false && <p className="cp-voice-note">Live speaking practice will be available when an OpenAI API key is configured.</p>}
             {voiceNote && <p className="cp-voice-note"><Icon name="speaker"/> {voiceNote}</p>}
           </div>
         </div>}
@@ -327,7 +328,7 @@ function ConversationPracticePage({ onBack }) {
               : <button type="button" className="cp-primary" onClick={onBack}>Back to studio</button>}
           </div>
         </div>}
-      </section>
+      </section>}
     </main>
   );
 }

@@ -6,6 +6,11 @@ export function recordedSentences(sentences) {
   return sentences.filter(sentence => typeof sentence.audioUrl === 'string' && sentence.audioUrl.trim());
 }
 
+// With the AI voice on, every sentence can be read aloud; otherwise only recorded ones can.
+export function playableSentences(sentences, aiVoice) {
+  return aiVoice ? sentences.filter(sentence => typeof sentence.chinese === 'string' && sentence.chinese.trim()) : recordedSentences(sentences);
+}
+
 // Align characters so one missing character does not mark every later one wrong.
 export function compareDictation(expectedText, typedText) {
   const expected = Array.from(normalizeDictation(expectedText));

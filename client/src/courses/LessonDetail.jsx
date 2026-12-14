@@ -36,11 +36,12 @@ function LessonDetail({ course, lesson, nextLesson, user, token, isCompleted, co
     const currentWord = words[indexToPlay];
     if (!currentWord) return;
     const url = currentWord.audioUrl;
-    if (url) {
-      const fullUrl = (url.startsWith('http://') || url.startsWith('https://')) ? url : `${SERVER || ''}${url.startsWith('/') ? '' : '/'}${url}`;
+    const fullUrl = url ? ((url.startsWith('http://') || url.startsWith('https://')) ? url : `${SERVER || ''}${url.startsWith('/') ? '' : '/'}${url}`) : '';
+    if (course?.language === 'chinese') {
+      // The AI voice comes first; the teacher recording is the backup.
+      void playMandarin(currentWord.word, { recording: fullUrl });
+    } else if (fullUrl) {
       new Audio(fullUrl).play().catch(() => {});
-    } else if (course?.language === 'chinese') {
-      void playMandarin(currentWord.word);
     } else if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(currentWord.word);

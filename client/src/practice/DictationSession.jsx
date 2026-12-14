@@ -1,6 +1,6 @@
 import { recordStudioActivity } from './recordStudioActivity';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { mediaUrl } from '../utils/mediaUrl';
+import useVoiceSource from './useVoiceSource';
 import SentenceText from './SentenceText';
 import DictationFeedback from './DictationFeedback';
 import { compareDictation, normalizeDictation } from './dictationQuiz';
@@ -26,6 +26,8 @@ export default function DictationSession({ initialSentences, onRestart, onExit }
   const composingRef = useRef(false);
   const playAttemptRef = useRef(0);
   const sentence = sentences[index];
+  // The AI voice reads the sentence; the teacher recording is the backup.
+  const voice = useVoiceSource({ text: sentence?.chinese || '', recording: sentence?.audioUrl || '' });
   const missed = results.filter(result => !result.comparison.correct);
 
   const play = useCallback(async (rate = 1) => {
@@ -39,7 +41,7 @@ export default function DictationSession({ initialSentences, onRestart, onExit }
     try { await audio.play(); }
     catch (err) {
       if (audioRef.current === audio && attempt === playAttemptRef.current) setAudioError(err.name === 'NotAllowedError'
-        ? 'Tap Play recording to hear the sentence.' : 'Could not play this recording. Try again or skip it.');
+        ? 'Tap Play sentence to hear it.' : 'Could not play this audio. Try again or skip it.');
     }
   }, []);
 
@@ -55,7 +57,7 @@ export default function DictationSession({ initialSentences, onRestart, onExit }
     const audio = audioRef.current;
     void play();
     return () => stopAudio(audio);
-  }, [sentence, finished, play, stopAudio]);
+  }, [sentence, finished, play, stopAudio, voice.ready, voice.src]);
 
   const mark = status => setStatuses(previous => { const copy = [...previous]; copy[index] = status; return copy; });
   function check(event) {
@@ -115,12 +117,12 @@ export default function DictationSession({ initialSentences, onRestart, onExit }
     <div className="tone-topbar"><span className="tone-count">{index + 1} / {sentences.length}</span></div>
     <ProgressDots total={sentences.length} current={index} statuses={statuses} />
     <h2 id="dictation-question-title" ref={titleRef} tabIndex={-1} className="tone-question">Listen, then write what you hear.</h2>
-    <audio key={sentence.id} ref={audioRef} src={mediaUrl(sentence.audioUrl)} preload="none" onPlaying={() => { setHeard(true); setPlaying(true); setAudioError(''); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setPlaying(false); setAudioError('This recording is unavailable. Try again or skip it.'); }} />
+    {voice.ready && voice.src && <audio key={`${sentence.id}-${voice.src}`} ref={audioRef} src={voice.src} preload="none" onPlaying={() => { setHeard(true); setPlaying(true); setAudioError(''); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setPlaying(false); if (!voice.fallback()) setAudioError('This audio is unavailable. Try again or skip it.'); }} />}
     <div className="tone-listen dictation-listen">
-      <PlayButton playing={playing} onClick={() => play(1)} label="Play recording" />
+      <PlayButton playing={playing} onClick={() => play(1)} label="Play sentence" />
       <SlowButton onClick={() => play(0.75)} />
     </div>
-    {audioError && <div className="tone-alert" role="alert"><p>{audioError}</p>{!feedback && <button type="button" className="tone-skip" onClick={skip}>Skip this recording</button>}</div>}
+    {audioError && <div className="tone-alert" role="alert"><p>{audioError}</p>{!feedback && <button type="button" className="tone-skip" onClick={skip}>Skip this sentence</button>}</div>}
     <form className="dictation-form" onSubmit={check}>
       <label className="tone-visually-hidden" htmlFor="dictation-answer">Your answer in Chinese characters</label>
       <textarea id="dictation-answer" lang="zh-CN" value={answer} disabled={Boolean(feedback)} maxLength={200} rows={2} autoComplete="off" autoCapitalize="off" spellCheck={false} placeholder="用中文写…" aria-describedby="dictation-input-help" onCompositionStart={() => { composingRef.current = true; }} onCompositionEnd={() => { composingRef.current = false; }} onChange={event => setAnswer(event.target.value)} />

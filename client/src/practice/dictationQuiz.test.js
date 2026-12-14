@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compareDictation, normalizeDictation, recordedSentences } from './dictationQuiz.js';
+import { compareDictation, normalizeDictation, playableSentences, recordedSentences } from './dictationQuiz.js';
 
 test('ignores spaces and punctuation while preserving characters and typed mistakes', () => {
   assert.equal(normalizeDictation(' 我 在学校，学习！\n'), '我在学校学习');
@@ -46,4 +46,11 @@ test('handles repeated characters, empty answers, and transposed order', () => {
 test('only sentences with a teacher recording can enter dictation', () => {
   const ready = { id: 'recorded', audioUrl: 'https://example.test/audio.webm' };
   assert.deepEqual(recordedSentences([ready, { audioUrl: '' }, { audioUrl: '  ' }, {}, { audioUrl: null }]), [ready]);
+});
+
+test('with the AI voice on, every sentence with Chinese text is playable', () => {
+  const recorded = { chinese: '你好。', audioUrl: '/a.mp3' };
+  const unrecorded = { chinese: '谢谢。', audioUrl: '' };
+  assert.deepEqual(playableSentences([recorded, unrecorded, { chinese: ' ' }], true), [recorded, unrecorded]);
+  assert.deepEqual(playableSentences([recorded, unrecorded], false), [recorded]);
 });

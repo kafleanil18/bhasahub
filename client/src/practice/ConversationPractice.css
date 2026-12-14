@@ -171,3 +171,16 @@
   .cp-back-text { display: none; }
   .cp-back-arrow { display: inline; }
 }
+.cp-live-entry { margin: 0.7rem 0 0 0.7rem; }
+.cp-live { width: min(100%, 780px); margin: 2rem auto 4rem; padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px solid #e5ded3; border-radius: 22px; background: #fffdf9; box-shadow: 0 15px 45px rgba(40, 30, 20, .07); }
+.cp-live-head { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+.cp-live-head h2 { margin: .3rem 0 0; font-size: clamp(1.5rem, 4vw, 2.3rem); }
+.cp-live-close { border: 0; background: transparent; font-size: 2rem; line-height: 1; cursor: pointer; }
+.cp-live-intro { margin: 1rem 0 .4rem; }
+.cp-live-disclosure { color: #645e55; font-size: .85rem; }
+.cp-live-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
+.cp-live-state { font-weight: 600; color: #2b6653; }
+.cp-live-error { margin-top: 1rem; color: #a33125; }
+.cp-live-transcript { display: grid; gap: .7rem; list-style: none; padding: 0; margin: 2rem 0 0; }
+.cp-live-transcript li { display: grid; gap: .2rem; padding: .8rem 1rem; background: #f7f4ee; border-radius: 12px; }
+.cp-live-transcript strong { font-size: .8rem; color: #665b4d; }

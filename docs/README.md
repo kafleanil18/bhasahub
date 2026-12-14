@@ -72,13 +72,17 @@ The home page has a public **Explore tone pairs** chart, collapsed by default. T
 New students can take a guided studio tour (`client/src/home/StudioTour.jsx`). It's offered after sign-in and from the footer.
 
 ### Mandarin voices
-Pinyin, tones, listening, numbers and measure-word practice use the shared speaker (`client/src/practice/useMandarinSpeaker.js`), which tries voices in this order:
+Every learner page plays Mandarin in this order (`client/src/practice/naturalVoice.js`, `useVoiceSource.js` and `useMandarinSpeaker.js`):
 
-1. **Uploaded teacher recordings**, where a page has them: the pinyin chart, tone pairs, sentences and conversations.
-2. **The server's Azure voice**, when `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` are set: female `zh-CN-XiaoxiaoNeural` or male `zh-CN-YunxiNeural`. It sounds the same on every browser and device.
-3. **The browser's own Mandarin voice**, as a backup: Google's voice in Chrome, or a voice built into the operating system. Some browsers have none, such as Brave or Firefox on Linux.
+1. **The server's AI voice**, when one is set up (`server/utils/tts.js`). MiniMax is used when `MINIMAX_API_KEY` is set, otherwise Azure when `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` are set; `TTS_PROVIDER` can force one. Speaker A is female and B is male. Each clip is made once and saved in the `TtsAudio` collection, so it is only paid for once. MiniMax can also say single pinyin syllables in a chosen tone, which the pinyin chart and the tone quiz use (the tone quiz asks the server by question id, so the tone is never shown in the browser).
+2. **Uploaded teacher recordings**, as a backup when the AI voice is off or a clip fails to load.
+3. **The browser's own Mandarin voice**, as a last resort: Google's voice in Chrome, or a voice built into the operating system. Some browsers have none, such as Brave or Firefox on Linux.
 
-Students choose the female or male voice with the switch on each page, and the choice is remembered.
+With the AI voice on, listening dictation offers every sentence, not only recorded ones. Students choose the female or male voice with the switch on each page, and the choice is remembered.
+
+### Live Mandarin speaking practice
+
+The Conversations page offers a separate live speaking mode powered by OpenAI Realtime. Set `OPENAI_API_KEY` in `server/.env` to enable it. The browser asks for microphone access when the student starts, then connects over WebRTC through the authenticated `/api/realtime-practice/session` endpoint. The API key stays on the server. Sessions end after ten minutes, and the browser displays a conversation transcript. This mode uses `gpt-realtime-2.1-mini`; the lesson playback and its existing voice fallback remain available.
 
 ### HSK 1 mock tests
 - The repo bundles 27 HSK 1 papers. The 4-paper and 18-paper batches are unpublished by default. Superadmins can add papers in **Test Studio**.

@@ -1,6 +1,6 @@
 import { recordStudioActivity } from './recordStudioActivity';
 import { useEffect, useRef, useState } from 'react';
-import { mediaUrl } from '../utils/mediaUrl';
+import useVoiceSource from './useVoiceSource';
 import SentenceText, { PinyinText } from './SentenceText';
 import { isCorrectSentence, sentenceTiles, shuffleSentences } from './sentenceQuiz';
 import Icon from '../components/Icon';
@@ -20,6 +20,8 @@ export default function SentenceSession({ initialSentences, onExit, onMastered }
   const playbackRef = useRef(0);
   const feedbackRef = useRef(null);
   const sentence = sentences[index];
+  // The AI voice reads the sentence; the teacher recording is the backup.
+  const voice = useVoiceSource({ text: sentence?.chinese || '', recording: sentence?.audioUrl || '' });
 
   useEffect(() => { titleRef.current?.focus(); }, [index, finished, sentences]);
   useEffect(() => {
@@ -77,7 +79,7 @@ export default function SentenceSession({ initialSentences, onExit, onMastered }
     audio.currentTime = 0;
     try { await audio.play(); }
     catch {
-      if (audioRef.current === audio && attempt === playbackRef.current) setAudioError('Could not play the recording. Tap Replay sentence to try again.');
+      if (audioRef.current === audio && attempt === playbackRef.current) setAudioError('Could not play the audio. Tap Replay sentence to try again.');
     }
   }
 
@@ -126,9 +128,9 @@ export default function SentenceSession({ initialSentences, onExit, onMastered }
       {feedback === 'incorrect' && <p>Compare your answer with this correct sentence:</p>}
       <p className="sentence-chinese"><SentenceText sentence={sentence} /></p>
       <p className="sb-explanation"><Icon name="bulb"/> {sentence.explanation}</p>
-      {sentence.audioUrl ? <div className="sentence-recording sb-recording"><button className="sentence-secondary" onClick={listen}>▷ Replay sentence</button>{audioError && <p role="alert" className="sb-audio-error">{audioError}</p>}</div> : <p className="sentence-muted sentence-recording">Audio has not been added for this sentence yet.</p>}
+      {voice.src ? <div className="sentence-recording sb-recording"><button className="sentence-secondary" onClick={listen}>▷ Replay sentence</button>{audioError && <p role="alert" className="sb-audio-error">{audioError}</p>}</div> : <p className="sentence-muted sentence-recording">Audio has not been added for this sentence yet.</p>}
     </div>}
-    {sentence.audioUrl && <audio key={sentence.id} ref={audioRef} src={mediaUrl(sentence.audioUrl)} preload="none" onError={() => setAudioError('The recording is unavailable. Please try again later.')} />}
+    {voice.src && <audio key={`${sentence.id}-${voice.src}`} ref={audioRef} src={voice.src} preload="none" onError={() => { if (voice.fallback()) setAudioError(''); else setAudioError('The audio is unavailable. Please try again later.'); }} />}
     <div className="sb-actionbar">
       {!feedback ? <>
         <button className="sentence-secondary sb-icon-action" disabled={!selected.length} onClick={removeLast} aria-label="Undo last word" title="Undo last word"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg></button>

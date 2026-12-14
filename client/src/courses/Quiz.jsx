@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { mediaUrl } from '../utils/mediaUrl';
 import Icon from '../components/Icon';
 import { apiFetch } from '../lib/apiClient';
+import { playMandarin } from '../practice/naturalVoice';
 
 const API = window.API_BASE_URL + '/api';
 
@@ -70,10 +71,13 @@ function Quiz({ words, language, lessonId, token, onExit, muted, onToggleMute })
   useEffect(() => {
     if (muted) return;
     const audioUrl = q?.word?.audioUrl;
-    if (audioUrl) {
+    if (language === 'chinese' && q?.word?.word) {
+      // The AI voice comes first; the teacher recording is the backup.
+      void playMandarin(q.word.word, { recording: audioUrl ? mediaUrl(audioUrl) : '' });
+    } else if (audioUrl) {
       new Audio(mediaUrl(audioUrl)).play().catch(() => {});
     }
-  }, [q, muted]);
+  }, [q, muted, language]);
 
   const handleAnswer = useCallback((choice) => {
     if (selected) return; // already answered

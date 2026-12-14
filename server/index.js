@@ -83,6 +83,7 @@ app.use('/api/tone-practice', require('./routes/tonePractice'));
 app.use('/api/hanzi-trace', hanziTraceRoutes);
 app.use('/api/ai', aiToneRoutes);
 app.use('/api/tts', require('./routes/tts'));
+app.use('/api/realtime-practice', require('./routes/realtimePractice'));
 
 
 const TeamMember = require('./models/TeamMember');

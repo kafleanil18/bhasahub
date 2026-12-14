@@ -6,10 +6,12 @@ import { markSyllable, toneRuleNote } from './tonePairs';
 import { AdvanceBar, PlayButton, ProgressDots, ScoreRing, SlowButton, SoundToggle, ToneContour } from './ToneVisuals';
 import useToneKeys from './useToneKeys';
 import { apiFetch } from '../lib/apiClient';
+import { checkNaturalVoice } from './naturalVoice';
 
 const spokenTones = tones => tones.join(' + ');
 
-// Plays the teacher recording when there is one, otherwise the chosen Mandarin voice (female or male).
+// Plays the AI voice (female or male, as chosen) when it is set up. The teacher recording is used
+// only when the AI voice is off, and the device voice is the last resort.
 function usePairAudio(pair, speaker) {
   const audioRef = useRef(null);
   const activeRef = useRef(true);
@@ -26,7 +28,9 @@ function usePairAudio(pair, speaker) {
     const attempt = ++playbackRef.current;
     const stale = () => !activeRef.current || attempt !== playbackRef.current;
     setAudioError('');
-    if (pair.audioUrl) {
+    const ai = await checkNaturalVoice();
+    if (stale()) return;
+    if (pair.audioUrl && !ai) {
       const audio = audioRef.current;
       if (!audio) return;
       audio.pause(); audio.currentTime = 0; audio.playbackRate = rate;

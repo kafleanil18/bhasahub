@@ -40,11 +40,12 @@ function SrsReview({ lessonId, language, token, onExit }) {
   const playCurrentCardAudio = useCallback(() => {
     if (!card) return;
     const url = card.audioUrl;
-    if (url) {
-      const fullUrl = (url.startsWith('http://') || url.startsWith('https://')) ? url : `${window.API_BASE_URL || ''}${url.startsWith('/') ? '' : '/'}${url}`;
+    const fullUrl = url ? ((url.startsWith('http://') || url.startsWith('https://')) ? url : `${window.API_BASE_URL || ''}${url.startsWith('/') ? '' : '/'}${url}`) : '';
+    if (language === 'chinese') {
+      // The AI voice comes first; the teacher recording is the backup.
+      void playMandarin(card.word, { recording: fullUrl });
+    } else if (fullUrl) {
       new Audio(fullUrl).play().catch(() => {});
-    } else if (language === 'chinese') {
-      void playMandarin(card.word);
     } else if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(card.word);

@@ -36,7 +36,7 @@ async function prepare(page, { role = 'student', access = 'none', customTests = 
   });
 }
 
-const freeBar = page => page.locator('#practice-studio .hero-practice-tests');
+const freeBar = page => page.locator('#practice-studio .studio-map-test');
 const mockTests = page => page.getByRole('region', { name: /HSK \d mock tests/ });
 
 test('a guest sees the HSK 1 free mock test, signs in, and lands on the free paper without the access prompt', async ({ page }) => {

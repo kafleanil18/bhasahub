@@ -2,6 +2,7 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { recordStudioActivity } from './recordStudioActivity';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { mediaUrl } from '../utils/mediaUrl';
+import { checkVoiceStatus, pinyinVoiceUrl } from './naturalVoice';
 import useMandarinSpeaker from './useMandarinSpeaker';
 import VoiceSwitch from './VoiceSwitch';
 import SpotlightTour from '../components/SpotlightTour';
@@ -317,6 +318,9 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
     };
   }, []);
   const [recordings, setRecordings] = useState({});
+  // Whether the AI voice can say single syllables in a chosen tone (null while asking the server).
+  const [aiPinyin, setAiPinyin] = useState(null);
+  useEffect(() => { let live = true; checkVoiceStatus().then(status => { if (live) setAiPinyin(status.pinyin); }); return () => { live = false; }; }, []);
   // The chosen voice: Google's female Mandarin voice (or the device's best), or the male voice.
   const speech = useMandarinSpeaker();
   const [recordingTone, setRecordingTone] = useState(null);
@@ -506,31 +510,34 @@ function PinyinPage({ onBack, isSuperAdmin, backLabel = 'Back to home', viewTone
   };
   const playFallback = (syllable, tone) => { if (!speakTone(syllable, tone)) playTone(syllable, tone); };
 
-  const handleToneClick = (tone) => playSyllable(selected, tone);
+  // Plays one source in the shared player; calls onFail if it cannot load or play.
+  const playSource = (src, onFail) => {
+    const player = audioPlayerRef.current;
+    if (!player) { onFail(); return; }
+    try {
+      player.pause();
+      player.currentTime = 0;
+      player.src = src;
+      player.load();
+      player.play()?.catch(err => { if (err?.name !== 'NotAllowedError') onFail(); });
+    } catch {
+      onFail();
+    }
+  };
 
+  // The AI voice says the exact syllable and tone first. If it is off or fails, the teacher
+  // recording plays, then a character with that sound, then a synthesized tone.
   const playSyllable = (syllable, tone) => {
     const rec = recordings[keyFor(syllable, tone)];
     speech.stop();
-    if (rec && audioPlayerRef.current) {
-      try {
-        audioPlayerRef.current.pause();
-        audioPlayerRef.current.currentTime = 0;
-        audioPlayerRef.current.src = mediaUrl(rec.audioUrl);
-        audioPlayerRef.current.load();
-        const playPromise = audioPlayerRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise.catch((err) => {
-            console.warn('Audio play error, falling back to synth tone:', err);
-            playFallback(syllable, tone);
-          });
-        }
-      } catch {
-        playFallback(syllable, tone);
-      }
-    } else {
-      playFallback(syllable, tone);
-    }
+    const playRecording = () => {
+      if (rec) playSource(mediaUrl(rec.audioUrl), () => playFallback(syllable, tone));
+      else playFallback(syllable, tone);
+    };
+    if (aiPinyin) playSource(pinyinVoiceUrl(syllable, tone, { speaker: speech.gender === 'male' ? 'B' : 'A' }), playRecording);
+    else playRecording();
   };
+  const handleToneClick = (tone) => playSyllable(selected, tone);
 
   const startRecording = async (tone) => {
     setMicError('');

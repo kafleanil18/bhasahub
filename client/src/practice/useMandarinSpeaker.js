@@ -100,6 +100,8 @@ export default function useMandarinSpeaker() {
 
   return {
     gender, setGender, speak, stop,
+    // True when the AI voice from our server is speaking (not a device voice).
+    server: useServer,
     // True when something can speak Mandarin right now.
     available: useServer || !!deviceVoice,
     // Still finding out what can speak: the server has not answered and no device voice is ready yet.
