@@ -6,7 +6,7 @@ const course = { _id: 'c1', title: 'HSK 1 Chinese', level: 'HSK 1', language: 'c
 
 // `access`: 'course' (a course subscription), 'plan' (a whole-platform plan) or 'freeWeek'.
 async function prepare(page, role, { access = 'course' } = {}) {
-  const subscriptions = access === 'plan' ? [{ _id: 'plan-c1', course, expiresAt: '2099-01-01T00:00:00.000Z', plan: true }]
+  const subscriptions = access === 'plan' ? [{ _id: 'plan-c1', course, expiresAt: null, lifetime: true, plan: true }]
     : access === 'course' ? [{ _id: 's1', course, expiresAt: '2099-01-01T00:00:00.000Z' }] : [];
   const requests = access === 'freeWeek' ? [{ scope: 'tests', status: 'approved', expiresAt: new Date(Date.now() + 6 * 864e5).toISOString() }] : [];
   if (role) await page.addInitScript(role => {
@@ -78,7 +78,7 @@ for (const [role, labels] of [
   await prepare(page, role, { access: 'plan' });
   await page.setViewportSize({ width: 1361, height: 900 });
   await page.goto('/');
-  if (role === 'student') await expect(page.locator('.access-badge.nav-desktop-only')).toBeVisible();
+  if (role === 'student') await expect(page.locator('.access-badge.nav-desktop-only')).toHaveCount(0);
   const links = mainNav(page).locator('.nav-links > :is(.nav-link, .nav-group):visible');
   await expect(links).toHaveText(labels);
   const rows = await links.evaluateAll(items => new Set(items.map(item => Math.round(item.getBoundingClientRect().top))).size);
@@ -136,7 +136,7 @@ test('an admin’s tools sit together on the right, and About HSK is left out', 
   await page.goto('/');
   await expect(mainNav(page).getByRole('button', { name: 'About HSK' })).toHaveCount(0);
   const tools = page.locator('.header-right > .nav-link:visible');
-  await expect(tools).toHaveText(['Manage tests', 'Subscriptions']);
+  await expect(tools).toHaveText(['Manage tests', 'Student access']);
   await tools.first().click();
   await expect(page).toHaveURL(/\/admin\/tests$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Test Studio' })).toBeVisible();
@@ -145,7 +145,7 @@ test('an admin’s tools sit together on the right, and About HSK is left out', 
   await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
   const drawer = page.locator('.mobile-drawer-actions');
   await expect(drawer.getByRole('button', { name: 'Manage tests' })).toBeVisible();
-  await expect(drawer.getByRole('button', { name: 'Subscriptions' })).toBeVisible();
+  await expect(drawer.getByRole('button', { name: 'Student access' })).toBeVisible();
   await expect(mainNav(page).locator('.nav-links').getByRole('button', { name: /Manage tests|About HSK/ })).toHaveCount(0);
 });
 
@@ -196,7 +196,7 @@ for (const [access, shown] of [['plan', false], ['freeWeek', true], ['course', t
   await prepare(page, 'student', { access });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/my-courses');
-  await expect(page.locator('.access-badge.nav-desktop-only')).toBeVisible();
+  await expect(page.locator('.access-badge.nav-desktop-only')).toHaveCount(shown ? 1 : 0);
   await expect(mainNav(page).getByRole('button', { name: 'Pricing' })).toHaveCount(shown ? 1 : 0);
   // The footer always links to the plans.
   await expect(page.getByRole('navigation', { name: 'Footer navigation' }).getByRole('link', { name: /Pricing/ })).toBeVisible();
@@ -318,22 +318,48 @@ test('the home page always shows every practice tool, for guests too', async ({ 
   await expect(page.getByRole('button', { name: /Show all .* practice tools/ })).toHaveCount(0);
 });
 
-test('the burgundy landscape is confined to dark mode on home and the student dashboard', async ({ page }, testInfo) => {
+test('home hero artwork matches the dark layout across themes', async ({ page }, testInfo) => {
   await prepare(page, 'student');
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await page.reload();
   const hero = page.locator('.home-hero');
   const welcome = page.locator('.learning-welcome');
   const landscape = /midnight-burgundy-landscape\.webp/;
 
-  await expect(hero).toHaveCSS('background-image', 'none');
-  await page.locator('.header-right .theme-toggle-compact').click();
-  await expect.poll(() => hero.evaluate(element => getComputedStyle(element, '::before').backgroundImage)).toMatch(landscape);
-  await expect.poll(() => hero.evaluate(element => getComputedStyle(element, '::before').maskImage)).toContain('rgba(0, 0, 0, 0)');
+  const artwork = () => hero.evaluate(element => {
+    const style = getComputedStyle(element, '::before');
+    const layers = style.backgroundImage.split(/, (?=linear-gradient|url|none)/);
+    const artworkIndex = layers.findIndex(layer => layer.startsWith('url('));
+    return {
+      image: layers[artworkIndex],
+      size: style.backgroundSize.split(', ')[artworkIndex],
+      position: style.backgroundPosition.split(', ')[artworkIndex],
+      mask: style.maskImage,
+      height: element.offsetHeight,
+    };
+  });
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect.poll(artwork).toMatchObject({ image: expect.stringContaining('chinese-ink-landscape.jpg') });
+    await page.evaluate(() => document.fonts.ready);
+    const { size, position, mask, height } = await artwork();
+    const menu = page.getByRole('button', { name: 'Toggle navigation menu' });
+    if (width === 390) await menu.click();
+    await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+    await expect.poll(artwork).toMatchObject({ size, position, mask, height, image: expect.stringMatching(landscape) });
+    if (width === 390) {
+      await page.getByRole('button', { name: 'Switch to light mode' }).click();
+      await menu.click();
+    }
+  }
   const courseSection = page.locator('#courses');
   await expect(courseSection).toHaveCSS('opacity', '1');
   await expect(courseSection.locator('.course-card')).toHaveCSS('opacity', '1');
   await expect(page.locator('#practice-studio')).toHaveCSS('background-image', /linear-gradient/);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await page.screenshot({ path: testInfo.outputPath('landing-burgundy.png') });
   const artworkOpacity = () => hero.evaluate(element => Number(getComputedStyle(element, '::before').opacity));
   await expect(hero).toHaveCSS('position', 'relative');
@@ -349,4 +375,24 @@ test('the burgundy landscape is confined to dark mode on home and the student da
   await page.screenshot({ path: testInfo.outputPath('my-courses-burgundy.png') });
   await page.locator('.header-right .theme-toggle-compact').click();
   await expect(welcome).toHaveCSS('background-image', 'none');
+});
+
+for (const { role, routes } of [
+  { role: 'guest', routes: [['/pricing', '.pricing-steps'], ['/sign-in', '.login-form-panel']] },
+  { role: 'student', routes: [['/practice/numbers', '.number-mode-card'], ['/tests', '.course-page']] },
+  { role: 'superadmin', routes: [['/admin/conversations', '.conversation-manager']] },
+]) test(`the burgundy theme carries across ${role} pages`, async ({ page }) => {
+  await prepare(page, role === 'guest' ? undefined : role, { access: 'plan' });
+  await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
+
+  for (const [path, selector] of routes) {
+    await page.goto(path);
+    const content = page.locator(selector).first();
+    await expect(content).toBeVisible();
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(46, 13, 14)');
+    await expect(content).toHaveCSS('color', 'rgb(245, 235, 221)');
+    if (role === 'guest' || path === '/practice/numbers') {
+      await expect(content).toHaveCSS('background-color', 'rgb(66, 22, 23)');
+    }
+  }
 });

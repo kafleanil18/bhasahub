@@ -70,17 +70,17 @@ test('each method switches to real details on its own', () => {
   assert.equal(partial.bank.sample, true, 'a half-filled account stays the sample');
 });
 
-test('a super admin changes the plan and live class prices; bad prices are refused', () => withApp(async ({ base, as }) => {
+test('superadmin sets a whole-rupee lifetime price', () => withApp(async ({ base, as }) => {
   const save = body => fetch(base, { method: 'PUT', headers: as('boss'), body: JSON.stringify(body) });
-  const full = { '1-month': { plan: 1200, liveClass: 7500 }, '3-months': { plan: 2400, liveClass: 9600 }, '6-months': { plan: 3300, liveClass: 12500 } };
-  assert.equal((await save({ prices: { ...full, '3-months': { plan: 0, liveClass: 9600 } } })).status, 400);
-  assert.equal((await save({ prices: { ...full, '6-months': { plan: 12.5, liveClass: 1 } } })).status, 400);
-  assert.equal((await save({ prices: { '1-month': full['1-month'] } })).status, 400, 'every plan needs both prices');
+  const full = { lifetime: { plan: 6400 } };
+  for (const plan of [0, 12.5, -5, 1000001, undefined]) {
+    assert.equal((await save({ prices: { lifetime: { plan } } })).status, 400);
+  }
   assert.equal((await save({ prices: [] })).status, 400);
   const saved = await save({ prices: full });
   assert.equal(saved.status, 200);
   const body = await saved.json();
-  assert.deepEqual(body.plans.map(plan => [plan.id, plan.price, plan.liveClassPrice]), [['1-month', 1200, 7500], ['3-months', 2400, 9600], ['6-months', 3300, 12500]]);
+  assert.deepEqual(body.plans.map(plan => [plan.id, plan.price]), [['lifetime', 6400]]);
   const forBoss = await (await fetch(base, { headers: as('boss') })).json();
-  assert.equal(forBoss.plans[1].price, 2400);
+  assert.equal(forBoss.plans[0].price, 6400);
 }));

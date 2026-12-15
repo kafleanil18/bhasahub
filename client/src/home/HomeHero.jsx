@@ -31,9 +31,7 @@ export default function HomeHero({ onContinueLearning, onPinyinPractice, user, h
             <li>Full timed mock tests</li>
           </ul>}
         </div>
-        <div className="home-hero-artwork">
-          <div className="home-hero-landscape"><img src="/images/chinese-ink-landscape.jpg" width="1200" height="800" alt="" aria-hidden="true" decoding="async" fetchPriority="high"/></div>
-        </div>
+        <div className="home-hero-artwork" aria-hidden="true" />
       </div>
     </section>
     <TonePairsPreview user={user} />

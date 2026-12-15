@@ -23,7 +23,7 @@
 
 .record-btn:hover:not(:disabled) {
   background: var(--jade);
-  color: #fff;
+  color: var(--on-gold, #fff);
 }
 
 .record-btn:disabled {
@@ -170,9 +170,9 @@
 }
 
 .flash-repeat-word-btn:hover {
-  background: var(--seal) !important;
+  background: var(--accent-fill, var(--seal)) !important;
   color: #ffffff !important;
-  border-color: var(--seal) !important;
+  border-color: var(--accent-fill, var(--seal)) !important;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(201, 154, 60, 0.25);
 }
@@ -194,9 +194,9 @@
 }
 
 .flash-repeat-icon-btn:hover {
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   color: #ffffff;
-  border-color: var(--seal);
+  border-color: var(--accent-fill, var(--seal));
   transform: scale(1.05);
 }
 
@@ -364,8 +364,8 @@
 }
 
 .quiz-choice.wrong {
-  background: var(--seal);
-  border-color: var(--seal);
+  background: var(--accent-fill, var(--seal));
+  border-color: var(--accent-fill, var(--seal));
   color: #fff;
 }
 
@@ -628,7 +628,7 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   color: #fff;
   display: flex;
   align-items: center;
@@ -733,8 +733,8 @@
 
 .hero-audio-btn:hover,
 .hero-audio-btn.is-playing {
-  background: var(--seal);
-  border-color: var(--seal);
+  background: var(--accent-fill, var(--seal));
+  border-color: var(--accent-fill, var(--seal));
   color: #fff;
   transform: scale(1.02);
 }
@@ -1432,7 +1432,6 @@
   color: var(--mist);
 }
 
-
-
-
-
+:root.dark .course-card:where(:not(.is-completed)) { background: var(--card); border-color: var(--line); }
+:root.dark .course-progress-bar { background: var(--rice); }
+:root.dark .course-progress-fill { background: var(--status-success); }

@@ -5,17 +5,17 @@ import { Link } from 'react-router-dom';
 const PAGES = {
   courses: {
     title: 'My Courses opens with a plan',
-    text: 'Once you have a plan or a course subscription, My Courses shows your HSK courses and your progress in each one.',
+    text: 'Once you have lifetime access or individual course access, My Courses shows your HSK courses and your progress in each one.',
     links: [['/pricing', 'See plans', true], ['/#courses', 'Browse HSK courses']],
   },
   recorded: {
     title: 'Recorded sessions are for live class students',
-    text: 'Recordings of live classes open when you join live classes: add them when you pay for a plan, or message us and we’ll add you.',
-    links: [['/pricing', 'Add live classes to a plan', true], ['/', 'Back to home']],
+    text: 'Recordings of live classes open when you join live classes. Message us to arrange a class.',
+    links: [['/pricing', 'Enquire about live classes', true], ['/', 'Back to home']],
   },
   practice: {
     title: 'My Progress opens with practice access',
-    text: 'My Progress tracks your practice studio activity and mock test results. It opens with a free week of practice, a plan or a course subscription.',
+    text: 'My Progress tracks your practice studio activity and mock test results. It opens with a free week of practice, lifetime access or individual course access.',
     links: [['/tests', 'Get a free week', true], ['/pricing', 'See plans']],
   },
 };

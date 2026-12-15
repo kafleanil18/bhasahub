@@ -5,7 +5,7 @@
   --tone-1: #c8372d; --tone-2: #c46d00; --tone-3: #23855a; --tone-4: #2563c9;
 }
 :root.dark .tone-practice {
-  --tone-correct: #86d6a4; --tone-incorrect: #ffa99b;
+  --tone-correct: var(--status-success); --tone-incorrect: var(--status-danger);
   --tone-1: #ff8a80; --tone-2: #ffb74d; --tone-3: #7fd6a6; --tone-4: #8ab4ff;
 }
 .tone-practice [data-tone="1"] { --tone: var(--tone-1); }
@@ -104,7 +104,7 @@
 .tone-feedback p { margin: 4px 0; }
 .tone-feedback-icon { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; color: #fff; font-weight: 800; font-size: 20px; background: var(--tone-correct); }
 .tone-feedback.incorrect .tone-feedback-icon { background: var(--tone-incorrect); }
-:root.dark .tone-feedback-icon { color: #111; }
+:root.dark .tone-feedback-icon { color: var(--burgundy-canvas); }
 .tone-next { color: var(--mist); font-size: 14px; }
 .tone-advance { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; transform-origin: left; background: color-mix(in srgb, var(--ink) 25%, transparent); animation: tone-advance var(--advance) linear forwards; }
 @keyframes tone-advance { from { transform: scaleX(1); } to { transform: scaleX(0); } }
@@ -121,7 +121,7 @@
 .tone-pair-row.is-wrong { border-color: var(--tone-incorrect); }
 .tone-pair-row legend { float: left; width: 100%; grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 4px 8px; margin: 0; }
 .tone-slot-step { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--mist); }
-.tone-pair-row.is-active .tone-slot-step { background: var(--seal); border-color: var(--seal); color: #fff; }
+.tone-pair-row.is-active .tone-slot-step { background: var(--accent-fill, var(--seal)); border-color: var(--accent-fill, var(--seal)); color: #fff; }
 .tone-slot-hanzi { font-size: 30px; line-height: 1; }
 .tone-slot-pinyin { font-size: 20px; font-weight: 700; }
 .tone-slot-contour { margin-left: auto; }
@@ -209,7 +209,7 @@
 .tone-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .tone-header .sentence-back { margin: 0; }
 .tone-mode-toggle { display: inline-flex; gap: 8px; }
-.tone-mode-toggle button { min-height: 44px; padding: 10px 20px; border: 2px solid var(--accent-red); border-radius: 999px; background: transparent; color: var(--accent-red); font: inherit; font-weight: 700; cursor: pointer; transition: background .15s, color .15s; }
+.tone-mode-toggle button { min-height: 44px; padding: 10px 20px; border: 2px solid var(--accent-red); border-radius: 999px; background: transparent; color: var(--accent-red-text); font: inherit; font-weight: 700; cursor: pointer; transition: background .15s, color .15s; }
 .tone-mode-toggle button:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-red) 10%, transparent); }
 .tone-mode-toggle button[aria-pressed="true"], .tone-mode-toggle button[aria-pressed="true"]:hover { background: var(--accent-red); color: #fff; }
 .tone-minimal [tabindex="-1"]:focus { outline: none; }

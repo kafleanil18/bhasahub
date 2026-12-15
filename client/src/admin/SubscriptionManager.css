@@ -11,9 +11,9 @@
 .access-button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font-size: clamp(12px, calc(12px + 0.4vw), 14px) !important; font-weight: 650 !important; line-height: 1.5; text-decoration: none; transition: background .18s cubic-bezier(.2,.8,.2,1), transform .18s cubic-bezier(.2,.8,.2,1); }
 .access-button:hover:not(:disabled) { background: var(--rice); }
 .access-button:active:not(:disabled) { transform: translateY(1px); }
-.access-button.is-primary { background: var(--jade); border-color: var(--jade); color: white; }
+.access-button.is-primary { background: var(--jade); border-color: var(--jade); color: var(--on-gold, white); }
 .access-button.is-primary:hover:not(:disabled) { background: color-mix(in srgb,var(--jade) 88%,black); }
-.access-button.is-destructive { background: var(--seal); border-color: var(--seal); color: white; }
+.access-button.is-destructive { background: var(--accent-fill, var(--seal)); border-color: var(--accent-fill, var(--seal)); color: white; }
 .access-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 0; padding: 8px; background: transparent; color: var(--jade); font-size: clamp(12px, calc(12px + 0.4vw), 14px) !important; font-weight: 650 !important; text-decoration: underline; text-underline-offset: 3px; }
 .access-link.is-danger { color: var(--seal); }
 .access-feedback { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px 20px; margin-bottom: 20px; border: 1px solid var(--line); border-radius: 8px; font-size: clamp(12px, calc(13px + 0.4vw), 14px); line-height: 1.7; }
@@ -95,7 +95,7 @@
 .access-selected > div { min-width: 0; flex: 1; }
 .access-duration-presets { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin-bottom: 16px; }
 .access-duration-presets button { min-height: 44px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--card); font-size: clamp(12px, calc(11px + 0.4vw), 14px); }
-.access-duration-presets button[aria-pressed=true] { background: var(--jade); border-color: var(--jade); color: white; }
+.access-duration-presets button[aria-pressed=true] { background: var(--jade); border-color: var(--jade); color: var(--on-gold, white); }
 .access-grant-form .access-custom-days { display: flex; align-items: center; gap: 12px; }
 .access-custom-days input { width: 112px; }
 .access-help { color: var(--mist); font-size: clamp(12px, calc(11px + 0.4vw), 14px); line-height: 1.6; font-weight: 400; margin-top: 8px; }

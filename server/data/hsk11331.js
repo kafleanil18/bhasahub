@@ -1,7 +1,7 @@
 // Questions transcribed from the user-supplied H11331.pdf; answers from H11331答案.pdf;
 // listening text from H11331听力材料.pdf; recording H11331.wma supplied by the user, converted to 64 kbps mono MP3 with ffmpeg.
 // Pictures are cut out of the booklet for now (see docs/hsk1-papers-batch-2026-11-30.md).
-const asset = name => `/hsk1/h11331/${name}.jpg`;
+const asset = name => `/hsk1/h11331/${name}.webp`;
 const letters = count => Array.from({ length: count }, (_, i) => ({ text: String.fromCharCode(65 + i) }));
 const word = (text, pinyin) => ({ text, pinyin });
 const trueFalse = [{ text: '✓ Matches' }, { text: '✕ Does not match' }];

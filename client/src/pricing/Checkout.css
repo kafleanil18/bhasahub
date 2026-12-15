@@ -33,7 +33,7 @@
 .checkout-qr img { display: block; width: min(240px, 100%); height: auto; margin: 0 auto; }
 .checkout-qr figcaption { margin-top: 10px; color: #4a4038; font-size: 14px; font-weight: 600; }
 .checkout-sample { margin: 0 0 14px; padding: 12px 14px; border: 1px solid #e8c77c; border-radius: 8px; background: #fff4d7; color: #493b22; font-size: 14px; line-height: 1.5; }
-.dark .checkout-sample { border-color: #665332; background: #352e20; color: #f1dfb1; }
+.dark .checkout-sample { border-color: var(--status-warning-line); background: var(--status-warning-surface); color: var(--status-warning); }
 
 .checkout-required { margin: 0 0 14px; padding: 12px 14px; border-left: 4px solid var(--accent-red); border-radius: 6px; background: color-mix(in srgb, var(--accent-red) 7%, var(--card)); font-size: 14px; line-height: 1.55; }
 .checkout-upload { margin-bottom: 14px; padding: 14px; border: 1.5px dashed var(--line); border-radius: 10px; }

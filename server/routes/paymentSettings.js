@@ -40,15 +40,15 @@ router.put('/', requireAuth, requireSuperAdmin, async (req, res) => {
   if (qr.image !== undefined && (typeof qr.image !== 'string' || (qr.image.trim() && !/^https:\/\/[^\s]{1,2000}$/.test(qr.image.trim())))) {
     return res.status(400).json({ error: 'Upload the QR as an image.' });
   }
-  // Prices: for each plan, the subscription and live class prices in whole rupees.
+  // Prices: for each plan, the one-time price in whole rupees.
   let prices;
   if (body.prices !== undefined) {
     if (!body.prices || typeof body.prices !== 'object' || Array.isArray(body.prices)) return res.status(400).json({ error: 'Prices must be set for each plan.' });
     prices = {};
     for (const id of PLAN_IDS) {
       const row = body.prices[id] || {};
-      if (!validPrice(row.plan) || !validPrice(row.liveClass)) return res.status(400).json({ error: `Enter whole-rupee prices from 1 to ${MAX_PRICE.toLocaleString('en-IN')} for every plan and its live classes.` });
-      prices[id] = { plan: row.plan, liveClass: row.liveClass };
+      if (!validPrice(row.plan)) return res.status(400).json({ error: `Enter whole-rupee prices from 1 to ${MAX_PRICE.toLocaleString('en-IN')} for lifetime access.` });
+      prices[id] = { plan: row.plan };
     }
   }
   const text = value => (typeof value === 'string' ? value.trim() : '');

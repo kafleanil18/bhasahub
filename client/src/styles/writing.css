@@ -536,9 +536,9 @@
 }
 
 .dash-course-card:hover .dash-card-cta {
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   color: #ffffff;
-  border-color: var(--seal);
+  border-color: var(--accent-fill, var(--seal));
 }
 
 /* ---------- Analytics & Progress Styles ---------- */
@@ -728,7 +728,7 @@
 }
 
 .tone-speaker-btn:hover {
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   color: #ffffff;
 }
 

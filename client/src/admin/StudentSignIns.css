@@ -33,7 +33,7 @@
 .sign-ins-pagination { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 28px; font-size: 15px; }
 .student-sign-ins button:disabled { opacity: .5; cursor: default; }
 .student-sign-ins :is(button, input):focus-visible { outline: 3px solid var(--seal); outline-offset: -3px; }
-:root.dark .student-sign-ins thead th { background: #302b25; }
+:root.dark .student-sign-ins thead th { background: var(--rice); }
 :root.dark .student-sign-ins tbody tr:nth-child(even) { background: color-mix(in srgb, var(--rice) 16%, var(--card)); }
 :root.dark .student-sign-ins tbody tr:hover { background: color-mix(in srgb, var(--seal) 18%, var(--card)); }
 @media (max-width: 480px) { .student-sign-ins { padding: 20px 16px; }.student-sign-ins th, .student-sign-ins td { padding: 14px 10px; }.sign-ins-sort { padding: 12px 10px; } }

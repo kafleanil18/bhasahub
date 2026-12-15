@@ -1,7 +1,7 @@
 // Questions transcribed from the user-supplied H11007试题.pdf; answers from H11007答案.pdf;
 // listening text from H11007听力文本.pdf; recording HSK1 - H11007.mp3 supplied by the user, copied byte for byte.
 // Pictures are cut out of the booklet for now (see docs/hsk1-papers-batch-2026-11-30.md).
-const asset = name => `/hsk1/h11007/${name}.jpg`;
+const asset = name => `/hsk1/h11007/${name}.webp`;
 const letters = count => Array.from({ length: count }, (_, i) => ({ text: String.fromCharCode(65 + i) }));
 const word = (text, pinyin) => ({ text, pinyin });
 const trueFalse = [{ text: '✓ Matches' }, { text: '✕ Does not match' }];

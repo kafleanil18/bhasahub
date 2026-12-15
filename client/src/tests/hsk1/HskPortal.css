@@ -102,7 +102,7 @@
 .mock-test-filter-group > span { margin-right: 4px; color: var(--ink); font-size: 14px; font-weight: 700; }
 .mock-test-filter-group button { min-height: 38px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease; }
 .mock-test-filter-group button:hover:not(:disabled) { border-color: var(--jade); }
-.mock-test-filter-group button.is-selected { border-color: var(--jade); background: var(--jade); color: #fff; }
+.mock-test-filter-group button.is-selected { border-color: var(--jade); background: var(--jade); color: var(--on-gold, #fff); }
 .mock-test-filter-group button:focus-visible, .mock-test-card:focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; }
 .mock-test-filter-group button:disabled { cursor: wait; opacity: .55; }
 .mock-test-filter-count { margin: 0 0 0 auto; color: var(--mist); font-size: 14px; }
@@ -117,13 +117,13 @@
 .hsk-featured-test .hsk-featured-actions .hsk-retake-button { border-color: rgba(255,255,255,.7); background: transparent; color: #fff; }
 .hsk-featured-test.is-completed .hsk-featured-actions .hsk-retake-button { border-color: #7da988; background: transparent; color: #315c3b; }
 .hsk-featured-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.mock-test-card.is-completed { background: linear-gradient(180deg, #eff8f0, #e2f1e5); border-color: #9bc6a4; box-shadow: 0 12px 28px rgba(47, 115, 65, .14); }
+.mock-test-card.is-completed { background: var(--status-success-surface, linear-gradient(180deg, #eff8f0, #e2f1e5)); border-color: var(--status-success-line, #9bc6a4); box-shadow: 0 12px 28px rgba(47, 115, 65, .14); }
 .mock-test-card.is-completed::before { background: #5c9b71; }
-.mock-test-card.is-completed .course-card-title { color: #244b31; }
+.mock-test-card.is-completed .course-card-title { color: var(--status-success, #244b31); }
 .mock-test-completion { display: inline-flex; align-items: center; width: fit-content; padding: 5px 11px; margin: 0 8px 9px 0; border: 1px solid currentColor; border-radius: 999px; color: #fff0be; font-size: 13px; font-weight: 700; line-height: 1.35; }
-.mock-test-completion.is-done { border-color: #b8edce; background: #d8f3e2; color: #185a38; }
+.mock-test-completion.is-done { border-color: var(--status-success-line, #b8edce); background: var(--status-success-surface, #d8f3e2); color: var(--status-success, #185a38); }
 .course-card-body .mock-test-completion { border-color: #d8d0c4; background: #f1ece5; color: #5d5145; }
-.course-card-body .mock-test-completion.is-done { border-color: #b8edce; background: #d8f3e2; color: #185a38; }
+.course-card-body .mock-test-completion.is-done { border-color: var(--status-success-line, #b8edce); background: var(--status-success-surface, #d8f3e2); color: var(--status-success, #185a38); }
 .test-filter-label { margin-left: 10px; color: var(--ink, #29231e); font-size: 14px; font-weight: 700; }
 .test-progress-loading, .test-progress-error { color: var(--mist, #69615a); font-size: 14px; }
 .test-progress-error { color: #8b3f35; }
@@ -153,33 +153,33 @@
 
 /* Paper card tags stay legible on every card: a general rule tints small text in the red card pale
    yellow, so each tag sets its own colours. */
-.hsk-featured-test .mock-test-free-tag { border-color: #b8edce; background: #d8f3e2; color: #185a38; }
+.hsk-featured-test .mock-test-free-tag { border-color: var(--status-success-line, #b8edce); background: var(--status-success-surface, #d8f3e2); color: var(--status-success, #185a38); }
 .hsk-featured-test .mock-test-completion { border-color: rgba(255, 255, 255, .7); background: transparent; color: #fff; }
-.hsk-featured-test .mock-test-completion.is-done { border-color: #b8edce; background: #d8f3e2; color: #185a38; }
+.hsk-featured-test .mock-test-completion.is-done { border-color: var(--status-success-line, #b8edce); background: var(--status-success-surface, #d8f3e2); color: var(--status-success, #185a38); }
 .hsk-featured-test.is-locked .mock-test-lock-tag { border-color: #cfc4b1; background: #e9e1d2; color: #4f4538; }
 .hsk-featured-test.is-locked .mock-test-completion:not(.is-done) { border-color: #b9ad99; color: #5d5145; }
 
 /* Dark mode: locked papers and the access banner turn a deep ochre, and completed papers a deep
    green, instead of light cards on a dark page. */
-.dark .hsk-featured-test.is-locked { background: #2d2717; border-color: #5a4b2c; color: #e9dcbc; }
-.dark .hsk-featured-test.is-locked h2 { color: #f3e7c8; }
-.dark .hsk-featured-test.is-locked :is(p, .hsk-featured-meta, .hsk-featured-meta span, small), .dark .hsk-featured-locked-note { color: #cdbf9e; }
-.dark .hsk-featured-test.is-locked .mock-test-lock-tag { border-color: #6b5a35; background: #3d3420; color: #f1dfb1; }
-.dark .hsk-featured-test.is-locked .mock-test-completion:not(.is-done) { border-color: #7a6a48; color: #e3d3ad; }
-.dark .hsk-featured-test.is-completed:not(.is-locked) { background: #18352a; color: #cfe9d6; }
-.dark .hsk-featured-test.is-completed:not(.is-locked) h2 { color: #e2f4e7; }
-.dark .hsk-featured-test.is-completed:not(.is-locked) :is(p, .hsk-featured-meta, .hsk-featured-meta span, small), .dark .hsk-featured-test.is-completed:not(.is-locked) > div > span:not(.mock-test-completion):not(.mock-test-lock-tag):not(.mock-test-free-tag) { color: #a9d4b6; }
-.dark .hsk-featured-test.is-completed:not(.is-locked) .hsk-featured-actions .hsk-retake-button { border-color: #5d9a6e; color: #cfe9d6; }
-.dark .test-access-banner { border-color: #665332; background: #2d2717; color: #f1dfb1; }
-.dark .test-access-banner p { color: #dccba3; }
-.dark .test-access-banner.is-pending { border-color: #34506b; background: #172433; color: #d4e4f4; }
+.dark .hsk-featured-test.is-locked { background: var(--status-warning-surface); border-color: var(--status-warning-line); color: var(--status-warning); }
+.dark .hsk-featured-test.is-locked h2 { color: var(--status-warning); }
+.dark .hsk-featured-test.is-locked :is(p, .hsk-featured-meta, .hsk-featured-meta span, small), .dark .hsk-featured-locked-note { color: var(--mist); }
+.dark .hsk-featured-test.is-locked .mock-test-lock-tag { border-color: var(--status-warning-line); background: var(--status-warning-surface); color: var(--status-warning); }
+.dark .hsk-featured-test.is-locked .mock-test-completion:not(.is-done) { border-color: var(--status-warning-line); color: var(--status-warning); }
+.dark .hsk-featured-test.is-completed:not(.is-locked) { background: var(--status-success-surface); color: var(--status-success); }
+.dark .hsk-featured-test.is-completed:not(.is-locked) h2 { color: var(--ink); }
+.dark .hsk-featured-test.is-completed:not(.is-locked) :is(p, .hsk-featured-meta, .hsk-featured-meta span, small), .dark .hsk-featured-test.is-completed:not(.is-locked) > div > span:not(.mock-test-completion):not(.mock-test-lock-tag):not(.mock-test-free-tag) { color: var(--status-success); }
+.dark .hsk-featured-test.is-completed:not(.is-locked) .hsk-featured-actions .hsk-retake-button { border-color: var(--status-success-line); color: var(--status-success); }
+.dark .test-access-banner { border-color: var(--status-warning-line); background: var(--status-warning-surface); color: var(--status-warning); }
+.dark .test-access-banner p { color: var(--mist); }
+.dark .test-access-banner.is-pending { border-color: var(--status-info-line); background: var(--status-info-surface); color: var(--status-info); }
 
 /* Staff view: a hidden paper is a dull, desaturated grey card; live papers stay red. */
 .hsk-featured-test.is-hidden { background: #8a8580; color: #f4f2ef; }
 .hsk-featured-test.is-hidden h2 { color: #fff; }
 .hsk-featured-test.is-hidden :is(p, small, .hsk-featured-meta, .hsk-featured-meta span) { color: #ecebe8; }
 .hsk-featured-test.is-hidden button { border-color: #e9e6e2; background: #e9e6e2; color: #3f3b37; }
-.dark .hsk-featured-test.is-hidden { background: #4a4744; color: #dedbd7; }
-.dark .hsk-featured-test.is-hidden h2 { color: #f1efec; }
-.dark .hsk-featured-test.is-hidden :is(p, small, .hsk-featured-meta, .hsk-featured-meta span) { color: #cfcbc6; }
-.dark .hsk-featured-test.is-hidden button { border-color: #cfcbc6; background: #cfcbc6; color: #2a2724; }
+.dark .hsk-featured-test.is-hidden { background: var(--card); color: var(--ink); }
+.dark .hsk-featured-test.is-hidden h2 { color: var(--ink); }
+.dark .hsk-featured-test.is-hidden :is(p, small, .hsk-featured-meta, .hsk-featured-meta span) { color: var(--mist); }
+.dark .hsk-featured-test.is-hidden button { border-color: var(--mist); background: var(--mist); color: var(--paper); }

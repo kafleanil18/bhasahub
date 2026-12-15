@@ -280,7 +280,7 @@
   font-size: 15px;
   font-weight: 600;
   font-family: 'Inter', sans-serif;
-  color: #fff !important;
+  color: var(--on-gold, #fff) !important;
   background: var(--jade);
   border: none;
   border-radius: 10px;
@@ -343,7 +343,7 @@
 }
 
 .login-switch-view button:hover {
-  color: var(--accent-red);
+  color: var(--accent-red-text);
 }
 
 /* Responsive Breakpoints */
@@ -852,7 +852,7 @@
 
 /* Keep the full-page sign-in surfaces and artwork legible in dark mode. */
 .dark .signin-page {
-  --signin-welcome-surface: #211e19;
+  --signin-welcome-surface: var(--paper);
   --signin-form-surface: var(--card);
   --signin-badge-surface: color-mix(in srgb, var(--gold) 18%, var(--card));
   --signin-badge-ink: var(--ink);
@@ -876,3 +876,14 @@
 .login-secondary-btn:hover:not(:disabled) { border-color: var(--seal); color: var(--seal); background: color-mix(in srgb, var(--seal) 5%, var(--card)); }
 .login-secondary-btn:disabled { opacity: .55; cursor: not-allowed; }
 @media (max-width: 360px) { .login-verify-actions { grid-template-columns: 1fr; } }
+
+:root.dark .login-error-banner {
+  background: var(--status-danger-surface);
+  border-color: var(--status-danger-line);
+  color: var(--status-danger);
+}
+:root.dark .login-success-banner {
+  background: var(--status-success-surface);
+  border-color: var(--status-success-line);
+  color: var(--status-success);
+}

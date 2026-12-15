@@ -2,7 +2,7 @@
 
 H10901 appears alongside H11226 under **Mock Tests** and **Manage tests**. It uses the same portal, question navigation, browser recovery, listening/reading transitions, private results, and server grading. Staff can hide or publish the paper in **Manage tests**, and superadmins can edit it or restore the bundled version.
 
-The source is the user-provided `H10901_1.pdf` (14 pages) and `HSK1 - H10901.mp3`. All forty questions, pinyin, shared A–F answer banks, private listening transcripts, and the printed answer key were transcribed into `server/data/hsk10901.js`. Questions and examples retain the source's original color photographs and choice order. Seventeen question/shared images and five example images are cropped from pages 2–8 into `client/public/hsk1/h10901/`. The complete paper, listening transcript pages, and answer-key page are not served to students.
+The source is the user-provided `H10901_1.pdf` (14 pages) and `HSK1 - H10901.mp3`. All forty questions, pinyin, shared A–F answer banks, private listening transcripts, and the printed answer key were transcribed into `server/data/hsk10901.js`. Seventeen question images and five worked-example images use the Xiao Ao illustration style and preserve the source's choice order. The WebP files are bundled in `client/public/hsk1/h10901/`. The complete paper, listening transcript pages, and answer-key page are not served to students.
 
 The recording is copied without conversion to `listening.mp3`. Its duration is approximately 873.953 seconds, so listening is timed at 874 seconds, followed by the paper's three-minute answer review and seventeen-minute reading section. The timer begins when playback starts. All eight parts include worked examples; example answers do not count toward the score.
 

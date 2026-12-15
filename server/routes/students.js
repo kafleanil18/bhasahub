@@ -83,7 +83,7 @@ async function studentSummaries(filter = {}) {
     return {
       ...student,
       trial: trialSummary(latestTrial.get(key), now),
-      plan: pass && new Date(pass.expiresAt).getTime() > now ? { plan: pass.plan, label: findPlan(pass.plan)?.label || pass.plan || 'Plan', expiresAt: pass.expiresAt } : null,
+      plan: pass && (pass.plan === 'lifetime' || new Date(pass.expiresAt).getTime() > now) ? { plan: pass.plan, label: findPlan(pass.plan)?.label || 'Limited access', expiresAt: pass.expiresAt } : null,
       subscriptions: subsBy.get(key) || [],
       liveClass: liveClassSummary(student.liveClassAccess, liveClassBy.get(key) || [], now),
     };
@@ -214,25 +214,20 @@ router.delete('/:id/trial', async (req, res) => {
   }
 });
 
-// PUT /api/students/:id/plan — { planId, days? } grant a whole-platform plan, extending one that is running
+// PUT /api/students/:id/plan — grant lifetime access
 router.put('/:id/plan', async (req, res) => {
   try {
     const student = await findStudent(req, res);
     if (!student) return;
     const plan = findPlan(req.body.planId);
     if (!plan) return res.status(400).json({ error: 'Choose one of the available plans' });
-    const days = readDays(req.body.days, plan.days);
-    if (!validDays(days)) return res.status(400).json({ error: 'Days must be a whole number between 1 and 3650' });
-    const now = Date.now();
-    const existing = await PlatformPass.findOne({ user: student._id });
-    const base = existing && existing.expiresAt.getTime() > now ? existing.expiresAt.getTime() : now;
-    const expiresAt = new Date(base + days * DAY_MS);
+    const expiresAt = null;
     await PlatformPass.findOneAndUpdate(
       { user: student._id },
       { $set: { expiresAt, plan: plan.id, grantedBy: req.user.id }, $setOnInsert: { user: student._id } },
       { upsert: true }
     );
-    logActivity(req, { action: 'grant', resourceType: 'plan', resourceId: student._id, label: `${student.name} → ${plan.label} plan (${days}d)` });
+    logActivity(req, { action: 'grant', resourceType: 'plan', resourceId: student._id, label: `${student.name} → ${plan.label}` });
     res.json(await publicStudent(student._id));
   } catch {
     res.status(500).json({ error: 'Could not grant the plan' });
@@ -244,7 +239,7 @@ router.delete('/:id/plan', async (req, res) => {
   try {
     const student = await findStudent(req, res);
     if (!student) return;
-    await PlatformPass.updateOne({ user: student._id }, { $set: { expiresAt: new Date() } });
+    await PlatformPass.updateOne({ user: student._id }, { $set: { plan: '', expiresAt: new Date() } });
     logActivity(req, { action: 'revoke', resourceType: 'plan', resourceId: student._id, label: `${student.name} → Plan revoked` });
     res.json(await publicStudent(student._id));
   } catch {

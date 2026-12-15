@@ -16,7 +16,7 @@
 .about-principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .about-principles li { padding: 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
 .about-principles p { margin: 0; color: var(--mist); font-size: .9375rem; }
-.about-principle-mark { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 1rem; border-radius: 6px; background: var(--seal); color: #fff; font: 700 22px/1 'Noto Serif SC', serif; }
+.about-principle-mark { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 1rem; border-radius: 6px; background: var(--accent-fill, var(--seal)); color: #fff; font: 700 22px/1 'Noto Serif SC', serif; }
 
 .about-offer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2.5rem; margin: 1.5rem 0 0; }
 .about-offer div { padding-top: 1rem; border-top: 1px solid var(--line); }

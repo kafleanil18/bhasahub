@@ -6,8 +6,8 @@ const planRequestSchema = new mongoose.Schema(
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     plan: { type: String, enum: PLAN_IDS, required: true },
     price: { type: Number, required: true },
-    days: { type: Number, required: true },
-    // Live classes for the same length, added at checkout, and their price at the time.
+    days: { type: Number, default: null },
+    // Historical timed purchases only.
     liveClass: { type: Boolean, default: false },
     liveClassPrice: { type: Number, default: 0 },
     status: { type: String, enum: ['pending', 'approved', 'denied'], default: 'pending' },

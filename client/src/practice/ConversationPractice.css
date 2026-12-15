@@ -13,7 +13,7 @@
 }
 /* Beats the generic .container width so the card stays a readable column. */
 #root main.cp-page { width: 100%; max-width: 720px; margin-inline: auto; padding: 16px 24px 32px; overflow-anchor: none; }
-:root.dark .cp-page { --cp-a: #ee9386; --cp-b: #91b2d1; }
+:root.dark .cp-page { --cp-a: var(--accent-red-text); --cp-b: #91b2d1; }
 .cp-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cp-page button, .cp-page select { font: inherit; }
 .cp-page :is(button, select):focus-visible { outline: 3px solid var(--cp-red); outline-offset: 3px; }
@@ -65,13 +65,13 @@
 .cp-line.speaker-b { --who: var(--cp-b); }
 @keyframes cp-in { from { opacity: 0; transform: translateY(10px); } }
 .cp-speaker { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 8px; border-radius: 50%; background: var(--who); color: #fff; font-weight: 800; }
-:root.dark .cp-speaker { color: #1b1916; }
+:root.dark .cp-speaker { color: var(--burgundy-canvas); }
 .cp-pinyin { margin: 0; color: var(--cp-muted); font-size: clamp(18px, 4.5vw, 22px); }
 .cp-chinese { margin: 0; font-family: var(--font-chinese, 'Noto Serif SC', serif); font-size: clamp(40px, 11vw, 64px); line-height: 1.2; overflow-wrap: anywhere; }
 .cp-english { margin: 2px 0 0; color: var(--cp-ink); font-size: clamp(16px, 4vw, 19px); }
 .cp-listen { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; margin-top: 18px; padding: 10px 24px; border: 2px solid var(--who); border-radius: 999px; background: color-mix(in srgb, var(--who) 10%, var(--cp-card)); color: var(--who); font-size: 16px; font-weight: 750; cursor: pointer; }
 .cp-listen.is-playing { background: var(--who); color: #fff; }
-:root.dark .cp-listen.is-playing { color: #1b1916; }
+:root.dark .cp-listen.is-playing { color: var(--burgundy-canvas); }
 .cp-eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
 .cp-eq i { width: 4px; height: 100%; border-radius: 2px; background: currentColor; animation: cp-eq .8s ease-in-out infinite; }
 .cp-eq i:nth-child(2) { animation-delay: -.25s; }

@@ -37,7 +37,8 @@ test('H11221 preserves the printed key, all eight examples, recreated pictures, 
     assert.ok(image.startsWith('/hsk1/h11221/'));
     const data = fs.readFileSync(path.join(__dirname, '../../client/public', image));
     assert.ok(data.length > 1000, image);
-    assert.equal(data.subarray(0, 3).toString('hex'), 'ffd8ff', image);
+    assert.equal(data.toString('ascii', 0, 4), 'RIFF', image);
+    assert.equal(data.toString('ascii', 8, 12), 'WEBP', image);
   }
   const crypto = require('node:crypto');
   const audio = fs.readFileSync(path.join(__dirname, '../../client/public', h11221.audioUrl));
@@ -53,7 +54,7 @@ test('H11221 preserves the printed key, all eight examples, recreated pictures, 
   for (const privateField of ['correctIndex', 'explanation', 'listeningText']) assert.ok(!json.includes(privateField));
 });
 
-test('H10901 preserves the printed key, original pictures, examples, and its own recording', () => {
+test('H10901 preserves the printed key, picture choices, examples, and its own recording', () => {
   const questions = h10901.groups.flatMap(group => group.questions);
   assert.equal(h10901.groups.length, 8);
   assert.ok(h10901.groups.every(group => group.questions.length === 5 && group.example));
@@ -152,7 +153,7 @@ async function setup({ testsUnlocked = true } = {}) {
   return { app, settings, base: `http://127.0.0.1:${server.address().port}/api/hsk1/h11226`, headers: headers('507f1f77bcf86cd799439011'), other: headers('507f1f77bcf86cd799439012'), admin: headers('admin'), superadmin: headers('superadmin') };
 }
 
-test('H11112 preserves the printed key and original audio', () => {
+test('H11112 preserves the printed key, has bundled artwork, and retains the original audio', () => {
   const questions = h11112.groups.flatMap(group => group.questions);
   assert.equal(h11112.groups.length, 8);
   assert.ok(h11112.groups.every(group => group.questions.length === 5 && group.example));
@@ -163,7 +164,12 @@ test('H11112 preserves the printed key and original audio', () => {
   assert.ok(questions.every(q => q.explanation));
   const images = [...h11112.groups, ...questions].flatMap(row => [row.image, row.exampleImage]).filter(Boolean);
   assert.equal(new Set(images).size, 20);
-  assert.ok(images.every(image => image.startsWith('/hsk1/h11112/')));
+  for (const image of images) {
+    assert.match(image, /^\/hsk1\/h11112\/[\w-]+\.webp$/);
+    const bytes = fs.readFileSync(path.join(__dirname, '../../client/public', image));
+    assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', image);
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', image);
+  }
   const crypto = require('node:crypto');
   const audio = fs.readFileSync(path.join(__dirname, '../../client/public', h11112.audioUrl));
   assert.equal(crypto.createHash('sha256').update(audio).digest('hex'), 'abb0680e126b15589a87e8108bc39f3870ffaf017c4626d73fdc93dc991c0478');
@@ -220,7 +226,8 @@ for (const { id, key, audio, seconds } of newPapers) test(`${id.toUpperCase()} k
   for (const image of images) {
     assert.ok(image.startsWith(`/hsk1/${id}/`), image);
     const bytes = fs.readFileSync(path.join(__dirname, '../../client/public', image));
-    assert.deepEqual([...bytes.subarray(0, 3)], [0xff, 0xd8, 0xff], `${image} is a JPEG`);
+    assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', image);
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', image);
   }
   if (audio) {
     const crypto = require('node:crypto');
@@ -332,7 +339,7 @@ test('resuming an older H11226 snapshot includes new examples without changing i
   for (const group of resumed.paperDefinition.groups) {
     assert.equal(group.example, paper.groups.find(current => current.id === group.id).example);
   }
-  assert.equal(resumed.paperDefinition.groups[0].exampleImage, '/hsk1/h11226/examples/l1.png');
+  assert.equal(resumed.paperDefinition.groups[0].exampleImage, '/hsk1/h11226/examples/l1.webp');
   assert.ok(!JSON.stringify(resumed).includes('correctIndex'));
   assert.ok(!JSON.stringify(resumed).includes('explanation'));
   assert.ok(!resumed.user);

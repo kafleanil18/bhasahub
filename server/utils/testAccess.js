@@ -1,7 +1,7 @@
 const { isValidObjectId } = require('mongoose');
 const AccessRequest = require('../models/AccessRequest');
 const Subscription = require('../models/Subscription');
-const { activePassExpiry } = require('./platformAccess');
+const { activePass } = require('./platformAccess');
 
 const FREE_PAPER_ID = 'h11226';
 const FREE_ACCESS_DAYS = 7;
@@ -15,7 +15,7 @@ async function hasTestAccess(user) {
   if (['admin', 'superadmin'].includes(user.role)) return true;
   if (await AccessRequest.exists(activeFreeAccessFilter(user.id))) return true;
   if (!isValidObjectId(user.id)) return false;
-  if (await activePassExpiry(user.id)) return true;
+  if (await activePass(user.id)) return true;
   return !!await Subscription.exists({ user: user.id, expiresAt: { $gt: new Date() } });
 }
 

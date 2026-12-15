@@ -4,7 +4,7 @@
 .mock-test-pager > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .mock-test-pager button { min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease; }
 .mock-test-pager button:hover:not(:disabled) { border-color: var(--jade); }
-.mock-test-pager button.is-current { border-color: var(--jade); background: var(--jade); color: #fff; font-weight: 700; }
+.mock-test-pager button.is-current { border-color: var(--jade); background: var(--jade); color: var(--on-gold, #fff); font-weight: 700; }
 .mock-test-pager button:disabled { cursor: not-allowed; opacity: .45; }
 .mock-test-pager button:focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; }
 .mock-test-pager.is-light p { color: #fff; }

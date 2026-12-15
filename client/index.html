@@ -29,7 +29,7 @@
     />
     <script>
       // Apply the saved theme before first paint so the loader matches it.
-      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+      try { if (localStorage.getItem('theme') !== 'light') document.documentElement.classList.add('dark'); } catch (e) {}
     </script>
     <style>
       /* Ink loading screen. Shared by this first-paint copy and src/components/InkLoader.jsx. */

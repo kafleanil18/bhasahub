@@ -521,7 +521,7 @@
   font-size: 15px;
   font-weight: 600;
   font-family: 'Inter', sans-serif;
-  color: #fff !important;
+  color: var(--on-gold, #fff) !important;
   background: var(--jade);
   border: none;
   border-radius: 10px;
@@ -584,7 +584,7 @@
 }
 
 .register-switch-view button:hover {
-  color: var(--accent-red);
+  color: var(--accent-red-text);
 }
 
 /* Responsive Breakpoints */

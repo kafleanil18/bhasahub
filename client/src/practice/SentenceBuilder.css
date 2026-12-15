@@ -1,6 +1,6 @@
 /* Sentence builder layer on top of the shared sentence-practice styles. */
 .sentence-builder { --sb-right: #28734e; --sb-wrong: var(--seal); }
-:root.dark .sentence-builder { --sb-right: #86d6a4; }
+:root.dark .sentence-builder { --sb-right: var(--status-success); }
 .sentence-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Landing hero */
@@ -46,7 +46,7 @@
 .sb-topic-bar { display: block; height: 5px; margin-top: 8px; border-radius: 999px; background: var(--rice); overflow: hidden; }
 .sentence-builder .sb-topic small { margin-top: 6px; font-size: 13px; }
 .sb-topic-go { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; color: var(--mist); transition: background .15s, color .15s; }
-.sb-topic:hover .sb-topic-go { background: var(--seal); color: #fff; }
+.sb-topic:hover .sb-topic-go { background: var(--accent-fill, var(--seal)); color: #fff; }
 .sb-topic.is-done .sb-topic-go { color: var(--sb-right); }
 .sb-show-all { display: flex; margin: 16px auto 0; }
 .sb-empty { padding: 24px; border-radius: 14px; background: var(--rice); color: var(--mist); text-align: center; }
@@ -83,7 +83,7 @@
 .sb-actionbar { display: flex; gap: 10px; margin-top: 16px; }
 .sb-actionbar .sb-main-action { flex: 1; max-width: 320px; margin-left: auto; }
 .sb-actionbar .sb-main-action.is-correct { background: var(--sb-right); border-color: var(--sb-right); }
-:root.dark .sb-actionbar .sb-main-action.is-correct { color: #111; }
+:root.dark .sb-actionbar .sb-main-action.is-correct { color: var(--burgundy-canvas); }
 .sb-icon-action { display: inline-grid; place-items: center; min-width: 48px; padding-inline: 12px !important; }
 
 /* Results */

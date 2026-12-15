@@ -1,13 +1,13 @@
 // Transcribed from the user-supplied H10901_1.pdf. Printed answer key: page 14.
-// Original color photos are cropped from the question pages, in printed choice order.
-const asset = name => `/hsk1/h10901/${name}.jpg`;
+// Bundled illustrations follow the printed choice order.
+const asset = name => `/hsk1/h10901/${name}.webp`;
 const letters = count => Array.from({ length: count }, (_, i) => ({ text: String.fromCharCode(65 + i) }));
 const trueFalse = [{ text: '✓ Matches' }, { text: '✕ Does not match' }];
 const word = (text, pinyin) => ({ text, pinyin });
 const groups = [
   { id: 'l1', section: 'listening', title: 'Part 1 · Listen & match', instruction: 'Listen to each phrase twice. Does it match the picture?',
     example: '很高兴 (hěn gāoxìng, very happy) matches the smiling woman (✓). 看电影 (kàn diànyǐng, watch a film) does not match the man reading a newspaper (✕).',
-    exampleImage: asset('example-l1'), exampleImageAlt: 'Original examples: a smiling woman marked ✓ and a man reading a newspaper marked ✕.',
+    exampleImage: asset('example-l1'), exampleImageAlt: 'Illustrated examples: a smiling woman marked ✓ and a man reading a newspaper marked ✕.',
     questions: [
       { number: 1, image: asset('l1-1'), options: trueFalse, correctIndex: 0, listeningText: '打电话', explanation: '打电话 means “make a phone call”; the man is speaking on a phone.' },
       { number: 2, image: asset('l1-2'), options: trueFalse, correctIndex: 1, listeningText: '我和儿子', explanation: '我和儿子 means “my son and I”; the picture shows a woman and a girl.' },
@@ -26,7 +26,7 @@ const groups = [
       { number: 10, image: asset('l2-10'), options: letters(3), correctIndex: 2, listeningText: '他下个月去中国。', explanation: '“He is going to China next month.” Choose C, the Great Wall in China.' },
     ] },
   { id: 'l3', section: 'listening', title: 'Part 3 · Match the dialogues', instruction: 'Listen to each dialogue twice. Choose its picture from A–F. Picture C is used in the example.',
-    image: asset('listening-pictures'), imageCaption: 'A–F picture choices from the original H10901 paper. C is the worked example.',
+    image: asset('listening-pictures'), imageCaption: 'A–F picture choices in the H10901 paper order. C is the worked example.',
     example: '女：你好！男：你好！很高兴认识你。 (Nǐ hǎo! Hěn gāoxìng rènshi nǐ.) → C · Two people greeting each other.',
     exampleImage: asset('example-l3'), exampleImageAlt: 'Example picture C: two people shaking hands.', exampleImageCompact: true,
     questions: [
@@ -47,7 +47,7 @@ const groups = [
     ] },
   { id: 'r1', section: 'reading', title: 'Part 1 · Words & pictures', instruction: 'Does the word match the picture? Choose matches or does not match.',
     example: '电视 (diànshì, television) does not match the laptop (✕). 飞机 (fēijī, airplane) matches the airplane (✓).',
-    exampleImage: asset('example-r1'), exampleImageAlt: 'Original examples: a laptop labelled television and marked ✕; an airplane labelled airplane and marked ✓.',
+    exampleImage: asset('example-r1'), exampleImageAlt: 'Illustrated examples: a laptop marked ✕ and an airplane marked ✓.',
     questions: [
       { number: 21, text: '写', pinyin: 'xiě', image: asset('r1-21'), options: trueFalse, correctIndex: 0, explanation: '写 means “write”; the boy is writing at a desk.' },
       { number: 22, text: '听', pinyin: 'tīng', image: asset('r1-22'), options: trueFalse, correctIndex: 0, explanation: '听 means “listen”; the woman is listening through headphones.' },
@@ -56,7 +56,7 @@ const groups = [
       { number: 25, text: '狗', pinyin: 'gǒu', image: asset('r1-25'), options: trueFalse, correctIndex: 0, explanation: '狗 means “dog”; the picture shows a dog.' },
     ] },
   { id: 'r2', section: 'reading', title: 'Part 2 · Match sentences to pictures', instruction: 'Choose the matching picture from A–F. Picture E is used in the example.',
-    image: asset('reading-pictures'), imageCaption: 'A–F picture choices from the original H10901 paper. E is the worked example.',
+    image: asset('reading-pictures'), imageCaption: 'A–F picture choices in the H10901 paper order. E is the worked example.',
     example: '我很喜欢这本书。 (Wǒ hěn xǐhuan zhè běn shū.) → E · “I like this book very much.”',
     exampleImage: asset('example-r2'), exampleImageAlt: 'Example picture E: a woman reading a book.', exampleImageCompact: true,
     questions: [

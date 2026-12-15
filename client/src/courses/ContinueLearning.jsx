@@ -28,7 +28,7 @@ export default function ContinueLearning() {
       try {
         const [courses, subscriptions] = await Promise.all([request('/courses'), request('/subscriptions/my')]);
         if (!Array.isArray(courses) || !Array.isArray(subscriptions)) throw new Error('Invalid course data');
-        const active = new Set(subscriptions.filter(sub => new Date(sub.expiresAt) > new Date()).map(sub => sub.course?._id));
+        const active = new Set(subscriptions.filter(sub => sub.lifetime || new Date(sub.expiresAt) > new Date()).map(sub => sub.course?._id));
         const available = courses.filter(course => active.has(course._id) && (!courseId || course._id === courseId));
         const candidates = await Promise.all(available.map(async course => {
           const [lessons, progress] = await Promise.all([

@@ -39,7 +39,7 @@
 .tone-pairs-preview-title-text { font-family: var(--font-body); font-size: clamp(22px, 2.6vw, 27px); font-weight: 700; letter-spacing: -.02em; color: var(--ink); transition: color .15s ease; }
 .tone-pairs-preview-toggle:hover .tone-pairs-preview-title-text, .tone-pairs-preview-toggle:focus-visible .tone-pairs-preview-title-text { color: var(--seal); }
 .tone-pairs-preview-chevron { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: color-mix(in srgb, var(--seal) 10%, var(--card)); color: var(--seal); transition: transform .2s ease, background .2s ease, color .2s ease; }
-.tone-pairs-preview-toggle[aria-expanded="true"] .tone-pairs-preview-chevron { transform: rotate(180deg); background: var(--seal); color: #fff; }
+.tone-pairs-preview-toggle[aria-expanded="true"] .tone-pairs-preview-chevron { transform: rotate(180deg); background: var(--accent-fill, var(--seal)); color: #fff; }
 .tone-pairs-preview-toggle:focus-visible { outline: 3px solid var(--seal); outline-offset: 4px; border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .tone-pairs-preview-chevron, .tone-pairs-preview-card { transition: none; } }
 

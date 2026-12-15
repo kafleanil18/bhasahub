@@ -37,7 +37,7 @@ The client finds the API through `window.API_BASE_URL`, which is set in `client/
 ### Access, free week and plans
 - The full practice studio and published mock tests are open during a free week, an active plan or an active course subscription. Otherwise the practice pages show a lock panel. One published HSK 1 paper is free to signed-in students. H11226 is the default and a superadmin can change the selection.
 - Students request the free week when they sign in. It lasts 7 days, can be used once, and starts when a superadmin approves it.
-- Paid plans (1, 3 or 6 months, in Nepali rupees) use bank transfer or merchant QR checkout on `/pricing`, with a required payment screenshot and optional live-class add-on. Superadmins review the proof, start the plan, and can edit pricing and payment details. A plan unlocks all published courses, the practice studio and all published mock tests.
+- Lifetime access costs NPR 5,999 by default. Superadmins can set the one-time price in Payment details. Students pay by bank transfer or merchant QR and upload proof. Existing students retain their remaining [limited access](deprecated-subscription-architecture.md) until expiry or a superadmin-approved upgrade.
 - Details: [practice-access.md](practice-access.md).
 
 ### Admin notifications
@@ -46,7 +46,7 @@ The client finds the API through `window.API_BASE_URL`, which is set in `client/
   - access requests;
   - student testimonials awaiting approval;
   - unread feedback.
-- Each item has a tag, and the tags filter the list. Clicking an item opens the page where it's handled. Plan and access requests open Subscriptions with that list selected, using `?view=plans` or `?view=requests`.
+- Each item has a tag, and the tags filter the list. Clicking an item opens the page where it's handled. Plan and access requests open Student access with that list selected, using `?view=plans` or `?view=requests`.
 - The list refreshes every 15 seconds. Code: `client/src/components/AdminNotifications.jsx`. The counts are loaded in `App.jsx`.
 
 ### Student management

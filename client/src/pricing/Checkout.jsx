@@ -39,15 +39,13 @@ function CopyRow({ label, value }) {
   </div>;
 }
 
-export default function Checkout({ plan, onClose, onSubmitted, onChangePlan }) {
+export default function Checkout({ plan, onClose, onSubmitted }) {
   const dialog = useRef(null);
   const heading = useRef(null);
   const [step, setStep] = useState('method');
   const [method, setMethod] = useState('');
-  // Live classes for the same length can be added to the plan on the confirm step.
-  const [liveClass, setLiveClass] = useState(false);
-  const total = plan.price + (liveClass ? plan.liveClassPrice : 0);
-  const totalLabel = liveClass ? `${plan.label} plan + live classes` : `${plan.label} plan`;
+  const total = plan.price;
+  const totalLabel = plan.label;
   const [details, setDetails] = useState(null);
   const [detailsError, setDetailsError] = useState('');
   const [proof, setProof] = useState({ url: '', name: '', preview: '', uploading: false, error: '' });
@@ -97,7 +95,7 @@ export default function Checkout({ plan, onClose, onSubmitted, onChangePlan }) {
     if (!proof.url || sending) return;
     setSending(true); setError('');
     try {
-      const request = await readJson(await apiFetch('/api/plans/requests', { method: 'POST', json: { planId: plan.id, liveClass, method, screenshot: proof.url, reference, note } }), 'Could not send your payment. Please try again.');
+      const request = await readJson(await apiFetch('/api/plans/requests', { method: 'POST', json: { planId: plan.id, method, screenshot: proof.url, reference, note } }), 'Could not send your payment. Please try again.');
       setStep('done');
       onSubmitted(request);
     } catch (err) { setError(err.message); }
@@ -116,7 +114,7 @@ export default function Checkout({ plan, onClose, onSubmitted, onChangePlan }) {
     {step !== 'method' && step !== 'done' && <p className="checkout-total" aria-live="polite"><span>Total, {totalLabel}</span><strong>{formatRs(total)}</strong></p>}
 
     {step === 'method' && <div className="checkout-body">
-      <p className="checkout-intro">{plan.label} plan, {formatRs(plan.price)}. You can add live classes on the next step. How would you like to pay?</p>
+      <p className="checkout-intro">{plan.label}, {formatRs(plan.price)} once. How would you like to pay?</p>
       <div className="checkout-methods" role="radiogroup" aria-label="Payment method">
         {Object.entries(METHODS).map(([id, item]) => <button key={id} type="button" role="radio" aria-checked={method === id} className={`checkout-method${method === id ? ' is-selected' : ''}`} onClick={() => setMethod(id)}>
           <span className="checkout-method-icon">{id === 'bank' ? <BankIcon /> : <QrIcon />}</span>
@@ -133,18 +131,10 @@ export default function Checkout({ plan, onClose, onSubmitted, onChangePlan }) {
     {step === 'confirm' && <div className="checkout-body">
       <dl className="checkout-summary">
         <div><dt>Plan</dt><dd className="checkout-line"><span>{plan.label}: every HSK course, the practice studio and every mock test</span><span>{formatRs(plan.price)}</span></dd></div>
-        {liveClass && <div><dt>Live classes</dt><dd className="checkout-line"><span>Live classes with a teacher for {plan.label}</span><span>{formatRs(plan.liveClassPrice)}</span></dd></div>}
         <div><dt>Paying by</dt><dd>{METHODS[method].title}</dd></div>
         <div className="checkout-summary-total"><dt>Total</dt><dd className="checkout-amount">{formatRs(total)}</dd></div>
       </dl>
-      <label className={`checkout-addon${liveClass ? ' is-checked' : ''}`}>
-        <input type="checkbox" checked={liveClass} onChange={event => setLiveClass(event.target.checked)} />
-        <span>
-          <strong>Also pay for live classes: {formatRs(plan.liveClassPrice)} for {plan.label}</strong>
-          <small>Learn with a teacher in live classes for the same {plan.months === 1 ? 'month' : `${plan.months} months`}, alongside your plan. We’ll be in touch to arrange your classes.</small>
-        </span>
-      </label>
-      <p className="checkout-hint">Billed once. It doesn’t renew automatically. <button type="button" className="checkout-link" onClick={onChangePlan}>Choose a different plan</button></p>
+      <p className="checkout-hint">One payment for lifetime access. No automatic renewals.</p>
       <div className="checkout-actions">
         <button type="button" className="checkout-secondary" onClick={() => setStep('method')}>Back</button>
         <button type="button" className="checkout-primary" onClick={() => setStep('pay')}>Confirm and see payment details</button>
@@ -152,7 +142,7 @@ export default function Checkout({ plan, onClose, onSubmitted, onChangePlan }) {
     </div>}
 
     {step === 'pay' && <div className="checkout-body">
-      <p className="checkout-intro">Pay <strong>{formatRs(total)}</strong>{liveClass ? ` (plan ${formatRs(plan.price)} + live classes ${formatRs(plan.liveClassPrice)})` : ''} {method === 'bank' ? 'to this account' : 'with this QR code'} using your own app. Then take a screenshot of the payment confirmation: you’ll upload it next.</p>
+      <p className="checkout-intro">Pay <strong>{formatRs(total)}</strong> {method === 'bank' ? 'to this account' : 'with this QR code'} using your own app. Then take a screenshot of the payment confirmation: you’ll upload it next.</p>
       {detailsError ? <p className="checkout-error" role="alert">{detailsError}</p>
         : !chosen ? <p className="checkout-status" role="status">Loading the payment details…</p>
           : <>
@@ -201,7 +191,7 @@ export default function Checkout({ plan, onClose, onSubmitted, onChangePlan }) {
     </form>}
 
     {step === 'done' && <div className="checkout-body">
-      <p className="checkout-intro">We’ll check your {METHODS[method].title.toLowerCase()} of {formatRs(total)} and start your {plan.label} plan, usually within a day. Your plan appears on the pricing page as soon as it starts.{liveClass ? ' We’ll also be in touch to arrange your live classes.' : ''}</p>
+      <p className="checkout-intro">We’ll check your {METHODS[method].title.toLowerCase()} of {formatRs(total)} and activate lifetime access after superadmin approval, usually within a day.</p>
       <div className="checkout-actions"><button type="button" className="checkout-primary" onClick={onClose}>Done</button></div>
     </div>}
   </dialog>;

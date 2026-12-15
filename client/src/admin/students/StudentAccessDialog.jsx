@@ -13,8 +13,7 @@ function DaysField({ id, value, onChange, label = 'Days' }) {
 // One place to grant, extend or revoke a student's free trial, plan and course access.
 export default function StudentAccessDialog({ student, plans, courses, busy, error, onAction, onClose }) {
   const [trialDays, setTrialDays] = useState(FREE_DAYS);
-  const [planId, setPlanId] = useState(plans[0]?.id || '');
-  const [planDays, setPlanDays] = useState(plans[0]?.days || 30);
+  const planId = plans.find(plan => plan.id === 'lifetime')?.id;
   const [courseId, setCourseId] = useState('');
   const [courseDays, setCourseDays] = useState(30);
   const [confirm, setConfirm] = useState('');
@@ -39,12 +38,10 @@ export default function StudentAccessDialog({ student, plans, courses, busy, err
 
     <section className="student-access-block" aria-labelledby="student-plan-title">
       <div className="student-access-head"><h3 id="student-plan-title">Plan</h3>
-        <span className={`student-chip is-${student.plan ? 'paid' : 'muted'}`}>{student.plan ? `${student.plan.label}, ${daysUntil(student.plan.expiresAt)} days left, ends ${formatDate(student.plan.expiresAt)}` : 'No plan'}</span></div>
-      <p className="access-help">Unlocks every published course. Granting while a plan runs adds the days to it.</p>
+        <span className={`student-chip is-${student.plan ? 'paid' : 'muted'}`}>{student.plan?.plan === 'lifetime' ? 'Lifetime access' : student.plan ? `${student.plan.label}, ${daysUntil(student.plan.expiresAt)} days left, ends ${formatDate(student.plan.expiresAt)}` : 'No plan'}</span></div>
+      <p className="access-help">Lifetime access unlocks every published course and replaces any remaining limited access.</p>
       <div className="student-access-row">
-        <label className="student-days" htmlFor="plan-choice">Plan<select id="plan-choice" value={planId} onChange={event => { setPlanId(event.target.value); setPlanDays(plans.find(plan => plan.id === event.target.value)?.days || 30); }}>{plans.map(plan => <option key={plan.id} value={plan.id}>{plan.label}, Rs {plan.price.toLocaleString()}</option>)}</select></label>
-        <DaysField id="plan-days" value={planDays} onChange={setPlanDays}/>
-        <button className="access-button is-primary" disabled={!!busy || !planId || !validDays(planDays)} onClick={() => onAction('plan', { method: 'PUT', body: { planId, days: Number(planDays) } }, `${student.plan ? 'Extended' : 'Granted'} the plan by ${planDays} days.`)}>{busy === 'plan' ? 'Saving…' : student.plan ? 'Extend plan' : 'Grant plan'}</button>
+        {student.plan?.plan !== 'lifetime' && <button className="access-button is-primary" disabled={!!busy || !planId} onClick={() => ask('grant-lifetime', () => onAction('plan', { method: 'PUT', body: { planId } }, 'Lifetime access granted.'))}>{confirm === 'grant-lifetime' ? 'Confirm lifetime access' : 'Grant lifetime access'}</button>}
         {student.plan && <button className="access-link is-danger" disabled={!!busy} onClick={() => ask('plan', () => onAction('plan', { method: 'DELETE' }, 'Plan revoked.'))}>{confirm === 'plan' ? 'Confirm revoke' : 'Revoke'}</button>}
       </div>
     </section>
@@ -62,7 +59,7 @@ export default function StudentAccessDialog({ student, plans, courses, busy, err
     <section className="student-access-block" aria-labelledby="student-live-title">
       <div className="student-access-head"><h3 id="student-live-title">Live classes</h3>
         <span className={`student-chip is-${student.liveClass?.allowed ? 'paid' : 'muted'}`}>{student.liveClass?.allowed ? 'Can watch recorded sessions' : 'No recorded sessions'}</span></div>
-      <p className="access-help">Students in live classes see Recorded sessions. Live classes paid for at checkout count automatically{student.liveClass?.paidUntil ? `, and ${student.name}'s run until ${formatDate(student.liveClass.paidUntil)}` : ''}.</p>
+      <p className="access-help">Students in live classes see Recorded sessions. Earlier live class purchases count automatically{student.liveClass?.paidUntil ? `, and ${student.name}'s run until ${formatDate(student.liveClass.paidUntil)}` : ''}.</p>
       <label className="student-live-toggle">
         <input type="checkbox" checked={!!student.liveClass?.granted} disabled={!!busy} onChange={event => onAction('live-class', { method: 'PUT', body: { joined: event.target.checked } }, event.target.checked ? 'Marked as joined in live classes. Recorded sessions are open.' : 'No longer marked as joined in live classes.')} />
         <span>Joined live classes, so can watch recorded sessions</span>

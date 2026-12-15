@@ -28,6 +28,10 @@ export default function AccessCountdown({ token, onSettled }) {
     // Paid access (plan or per course) plus a free week granted from an access request.
     Promise.all([load('/subscriptions/my'), load('/access-requests/my')])
       .then(([subs, requests]) => {
+        if (subs.some(sub => sub.lifetime)) {
+          setAccess({ loading: false, lifetime: true, entries: [] });
+          return;
+        }
         const entries = [
           ...subs.map(sub => ({ expiresAt: new Date(sub.expiresAt).getTime(), title: sub.course?.title, plan: !!sub.plan })),
           ...requests.filter(row => row.scope === 'tests' && row.status === 'approved' && row.expiresAt).map(row => ({ expiresAt: new Date(row.expiresAt).getTime(), free: true })),
@@ -51,6 +55,7 @@ export default function AccessCountdown({ token, onSettled }) {
     return () => window.clearInterval(timer);
   }, [next, left < DAY]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if (access.lifetime) return <div className="learning-overview-item learning-access-timer"><span>Course access</span><strong>Lifetime</strong><small>No renewals needed</small></div>;
   const allPlan = access.entries.length > 0 && access.entries.every(entry => entry.plan);
   const allFree = access.entries.length > 0 && access.entries.every(entry => entry.free);
   const others = new Set(access.entries.filter(entry => entry.expiresAt > now).map(entry => entry.expiresAt)).size - 1;
@@ -58,7 +63,7 @@ export default function AccessCountdown({ token, onSettled }) {
   const note = access.loading ? 'Checking your access…'
     : access.error ? 'Couldn’t check your access right now'
     : !next ? (access.entries.length ? 'Your access has ended' : 'No active course access')
-    : `${allPlan ? 'Plan' : next.free ? 'Free access' : next.title ? `${next.title} access` : 'Access'} ends ${formatDate(next.expiresAt)}${!allPlan && !allFree && others > 0 ? `, plus ${others} more ${others === 1 ? 'date' : 'dates'}` : ''}`;
+    : `${allPlan ? 'Limited access' : next.free ? 'Free access' : next.title ? `${next.title} access` : 'Access'} ends ${formatDate(next.expiresAt)}${!allPlan && !allFree && others > 0 ? `, plus ${others} more ${others === 1 ? 'date' : 'dates'}` : ''}`;
 
   return <div className={`learning-overview-item learning-access-timer ${tone}`} role="timer" aria-live="off" aria-label={next ? `Course access ends ${formatDate(next.expiresAt)}` : 'Course access'}>
     <span>{next?.free ? <>Access expires in <span className="learning-free-tag">Free</span></> : 'Access expires in'}</span>

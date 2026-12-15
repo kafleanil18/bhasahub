@@ -18,11 +18,11 @@ async function prepare(page, role, state = {}) {
     let body = null;
     try { body = route.request().postDataJSON?.() ?? null; } catch { body = null; }
     if (path === '/plans/my') return route.fulfill({ json: { pass: state.pass || null, request } });
-    if (path === '/plans' && method === 'GET' && state.plans) return route.fulfill({ json: state.plans });
+    if (path === '/plans' && method === 'GET') return route.fulfill({ json: state.plans || [{ id: 'lifetime', price: 5999 }] });
     if (path === '/plans/requests' && method === 'POST') {
       calls.push({ method, path, body });
       if (!body.screenshot) return route.fulfill({ status: 400, json: { error: 'Upload a screenshot of your payment. It’s required to check your payment.' } });
-      const prices = { '1-month': 1000, '3-months': 2000, '6-months': 3000 };
+      const prices = { lifetime: 5999 };
       const created = !request;
       request = { _id: 'r1', plan: body.planId, price: prices[body.planId], status: 'pending', payment: { method: body.method, screenshot: body.screenshot, reference: body.reference, submittedAt: '2026-11-28T09:00:00.000Z' } };
       return route.fulfill({ status: created ? 201 : 200, json: request });
@@ -35,8 +35,7 @@ async function prepare(page, role, state = {}) {
     } });
     if (path === '/payment-settings' && method === 'PUT') {
       calls.push({ method, path, body });
-      const defaults = [['1-month', 1, 30], ['3-months', 3, 90], ['6-months', 6, 180]];
-      const plans = defaults.map(([id, months, days]) => ({ id, months, days, label: months === 1 ? '1 month' : `${months} months`, price: body.prices[id].plan, liveClassPrice: body.prices[id].liveClass }));
+      const plans = [{ id: 'lifetime', price: body.prices.lifetime.plan }];
       return route.fulfill({ json: { bank: { ...body.bank, sample: !body.bank.bankName }, qr: { image: body.qr.image || '/payments/sample-qr.svg', label: body.qr.label || 'Merchant QR', sample: !body.qr.image }, note: body.note, saved: body, plans } });
     }
     if (path === '/upload' && method === 'POST') { calls.push({ method, path }); return route.fulfill({ status: 201, json: { url: 'https://res.cloudinary.com/demo/image/upload/qr.png' } }); }
@@ -62,19 +61,15 @@ async function prepare(page, role, state = {}) {
   return calls;
 }
 
-test('visitors see the three plans with monthly savings and sign in to choose', async ({ page }) => {
+test('visitors see one lifetime price and sign in to pay', async ({ page }) => {
   await prepare(page, null);
   await page.goto('/pricing');
-  await expect(page.getByRole('heading', { name: /One plan\.\s*Every course\./ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Pay once/ })).toBeVisible();
   const cards = page.locator('.pricing-card');
-  await expect(cards).toHaveCount(3);
-  await expect(page.getByRole('article', { name: '1 month' })).toContainText('Rs 1,000');
-  await expect(page.getByRole('article', { name: '3 months' })).toContainText('Rs 667 a month, save 33%');
-  const six = page.getByRole('article', { name: '6 months' });
-  await expect(six).toContainText('Rs 3,000');
-  await expect(six).toContainText('Rs 500 a month, save 50%');
-  await expect(six).toContainText('Best value');
-  await six.getByRole('button', { name: /Pay for the 6 months plan/ }).click();
+  await expect(cards).toHaveCount(1);
+  await expect(cards).toContainText('NPR 5,999');
+  await expect(cards.getByRole('button')).toBeEnabled();
+  await cards.getByRole('button').click();
   await expect(page).toHaveURL(/\/sign-in\?next=%2Fpricing/);
 });
 
@@ -83,7 +78,7 @@ const PNG = { name: 'receipt.png', mimeType: 'image/png', buffer: Buffer.from('8
 test('a student pays by merchant QR: choose, confirm, pay, then upload the required screenshot', async ({ page }) => {
   const calls = await prepare(page, 'student');
   await page.goto('/pricing');
-  await page.getByRole('button', { name: /Pay for the 3 months plan/ }).click();
+  await page.getByRole('button', { name: 'Get lifetime access' }).click();
   const checkout = page.getByRole('dialog', { name: 'Choose how to pay' });
   await expect(checkout).toContainText('Step 1 of 4');
   await expect(checkout.getByRole('button', { name: 'Continue' })).toBeDisabled();
@@ -91,8 +86,8 @@ test('a student pays by merchant QR: choose, confirm, pay, then upload the requi
   await checkout.getByRole('button', { name: 'Continue' }).click();
 
   const confirm = page.getByRole('dialog', { name: 'Confirm your plan' });
-  await expect(confirm).toContainText('3 months');
-  await expect(confirm).toContainText('Rs 2,000');
+  await expect(confirm).toContainText('Lifetime access');
+  await expect(confirm).toContainText('NPR 5,999');
   await expect(confirm).toContainText('Merchant QR');
   await confirm.getByRole('button', { name: 'Confirm and see payment details' }).click();
 
@@ -114,21 +109,20 @@ test('a student pays by merchant QR: choose, confirm, pay, then upload the requi
   await send.click();
 
   const done = page.getByRole('dialog', { name: 'Thank you, we’ve got your payment' });
-  await expect(done).toContainText('start your 3 months plan');
+  await expect(done).toContainText('activate lifetime access');
   const sent = calls.find(call => call.path === '/plans/requests');
-  expect(sent.body).toEqual({ planId: '3-months', liveClass: false, method: 'qr', screenshot: 'https://res.cloudinary.com/demo/image/upload/payment-proofs/receipt.png', reference: 'TX-778', note: '' });
+  expect(sent.body).toEqual({ planId: 'lifetime', method: 'qr', screenshot: 'https://res.cloudinary.com/demo/image/upload/payment-proofs/receipt.png', reference: 'TX-778', note: '' });
   await done.getByRole('button', { name: 'Done' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page.locator('.pricing-banner.is-pending')).toContainText('We’re checking your payment for the 3 months plan');
-  await expect(page.getByRole('button', { name: '3 months plan, payment being checked' })).toBeDisabled();
-  await expect(page.getByRole('button', { name: /6 months plan, available after we’ve checked your payment/ })).toBeDisabled();
+  await expect(page.locator('.pricing-banner.is-pending')).toContainText('We’re checking your payment');
+  await expect(page.getByRole('button', { name: 'Payment being checked' })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Cancel request' })).toHaveCount(0);
 });
 
 test('paying by bank transfer shows the account to copy, and cancelling sends nothing', async ({ page }) => {
   const calls = await prepare(page, 'student');
   await page.goto('/pricing');
-  await page.getByRole('button', { name: /Pay for the 1 month plan/ }).click();
+  await page.getByRole('button', { name: 'Get lifetime access' }).click();
   await page.getByRole('radio', { name: /Bank transfer/ }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Confirm and see payment details' }).click();
@@ -142,36 +136,24 @@ test('paying by bank transfer shows the account to copy, and cancelling sends no
   expect(calls.filter(call => call.method === 'POST')).toEqual([]);
 });
 
-test('a request from before checkout asks the student to finish paying', async ({ page }) => {
-  await prepare(page, 'student', { request: { _id: 'r0', plan: '6-months', price: 3000, status: 'pending' } });
+test('limited access keeps the original remaining days while an upgrade is available', async ({ page }) => {
+  await prepare(page, 'student', { pass: { expiresAt: new Date(Date.now() + 5 * 86400000).toISOString(), plan: '6-months' } });
   await page.goto('/pricing');
-  await expect(page.locator('.pricing-banner.is-pending')).toContainText('Finish paying for your 6 months plan');
-  await page.getByRole('button', { name: 'Pay now' }).click();
-  await expect(page.getByRole('dialog', { name: 'Choose how to pay' })).toContainText('6 months plan, Rs 3,000');
+  await expect(page.locator('.pricing-banner.is-active')).toContainText('Limited access · 5 days left');
+  await expect(page.getByRole('button', { name: 'Get lifetime access' })).toBeEnabled();
 });
 
-test('a student with an active plan sees when it ends', async ({ page }) => {
-  await prepare(page, 'student', { pass: { expiresAt: '2027-03-12T00:00:00.000Z', plan: '6-months' } });
+test('lifetime students see no expiry or repeat checkout', async ({ page }) => {
+  await prepare(page, 'student', { pass: { expiresAt: null, plan: 'lifetime' } });
   await page.goto('/pricing');
-  await expect(page.locator('.pricing-banner.is-active')).toContainText('Your 6 months plan is active until');
-  const active = page.getByRole('article', { name: '6 months' });
-  await expect(active).toHaveClass(/is-active/);
-  await expect(active).toContainText('Active plan');
-  await expect(active).toContainText('Active until');
-  await expect(active.getByRole('button')).toHaveCount(0);
-  await expect(active).toHaveCSS('border-top-color', 'rgb(31, 122, 69)');
-  for (const name of ['1 month', '3 months']) {
-    const card = page.getByRole('article', { name });
-    await expect(card).toHaveClass(/is-locked/);
-    await expect(card.getByRole('button', { name: new RegExp(`${name} plan, available when your current plan ends`) })).toBeDisabled();
-  }
+  await expect(page.locator('.pricing-card')).toContainText('Lifetime access confirmed');
+  await expect(page.locator('.pricing-card button')).toHaveCount(0);
 });
-
 test('the pricing page fits a phone without sideways scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await prepare(page, 'student');
   await page.goto('/pricing');
-  await expect(page.getByRole('article', { name: '6 months' })).toBeVisible();
+  await expect(page.locator('.pricing-card')).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
@@ -181,7 +163,7 @@ test('an admin starts a plan once payment is received', async ({ page }) => {
   await page.goto('/admin/subscriptions');
   await page.getByRole('button', { name: 'Review plans' }).click();
   const row = page.getByRole('article', { name: 'Plan request from Sita Rai' });
-  await expect(row).toContainText('3 months, Rs 2,000');
+  await expect(row).toContainText('3 months, NPR 2,000');
   await row.getByRole('button', { name: 'Payment received, start plan' }).click();
   await expect(page.locator('.access-feedback.is-success')).toContainText('3 months plan started for Sita Rai');
   expect(calls).toEqual([{ method: 'PUT', path: '/plans/requests/r9/approve' }]);
@@ -260,75 +242,29 @@ test('a super admin replaces the sample payment details with real ones', async (
   await expect(page.getByText('Students see your details')).toHaveCount(2);
 });
 
-test('live classes can be added on the confirm step, and the total follows through checkout', async ({ page }) => {
-  const calls = await prepare(page, 'student');
-  await page.goto('/pricing');
-  await page.getByRole('button', { name: /Pay for the 3 months plan/ }).click();
-  await page.getByRole('radio', { name: /Bank transfer/ }).click();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  const confirm = page.getByRole('dialog', { name: 'Confirm your plan' });
-  const total = confirm.locator('.checkout-total');
-  await expect(total).toContainText('Rs 2,000');
-  const addon = confirm.getByRole('checkbox', { name: /Also pay for live classes: Rs 9,000 for 3 months/ });
-  await expect(addon).not.toBeChecked();
-  await addon.check();
-  await expect(total).toContainText('3 months plan + live classes');
-  await expect(total).toContainText('Rs 11,000');
-  await expect(confirm.locator('.checkout-summary')).toContainText('Rs 9,000');
-  await expect(confirm.locator('.checkout-summary-total')).toContainText('Rs 11,000');
-  await confirm.getByRole('button', { name: 'Confirm and see payment details' }).click();
-  const pay = page.getByRole('dialog', { name: 'Pay' });
-  await expect(pay).toContainText('Pay Rs 11,000 (plan Rs 2,000 + live classes Rs 9,000)');
-  await expect(pay.locator('.checkout-detail').filter({ hasText: 'Amount' })).toContainText('11000');
-  await pay.getByRole('button', { name: 'I’ve paid, upload screenshot' }).click();
-  await page.getByLabel(/Payment screenshot/).setInputFiles(PNG);
-  await expect(page.getByText('receipt.png uploaded')).toBeVisible();
-  await expect(page.locator('.checkout-total')).toContainText('Rs 11,000');
-  await page.getByRole('button', { name: 'Send payment for checking' }).click();
-  await expect(page.getByRole('dialog', { name: 'Thank you, we’ve got your payment' })).toContainText('arrange your live classes');
-  expect(calls.find(call => call.path === '/plans/requests').body.liveClass).toBe(true);
-});
-
 test('prices a super admin set show on the pricing page and in checkout', async ({ page }) => {
   await prepare(page, 'student', { plans: [
-    { id: '1-month', label: '1 month', months: 1, days: 30, price: 1500, liveClassPrice: 7500 },
-    { id: '3-months', label: '3 months', months: 3, days: 90, price: 3000, liveClassPrice: 9900 },
-    { id: '6-months', label: '6 months', months: 6, days: 180, price: 4500, liveClassPrice: 12900 },
+    { id: 'lifetime', price: 6500 },
   ] });
   await page.goto('/pricing');
-  await expect(page.getByRole('article', { name: '1 month' })).toContainText('Rs 1,500');
-  await expect(page.getByRole('article', { name: '6 months' })).toContainText('Rs 750 a month, save 50%');
-  await page.getByRole('button', { name: /Pay for the 6 months plan, Rs 4,500/ }).click();
+  await expect(page.locator('.pricing-card')).toContainText('NPR 6,500');
+  await page.getByRole('button', { name: 'Get lifetime access' }).click();
   await page.getByRole('radio', { name: /Merchant QR/ }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('checkbox', { name: /Rs 12,900 for 6 months/ }).check();
-  await expect(page.locator('.checkout-total')).toContainText('Rs 17,400');
+  await expect(page.locator('.checkout-total')).toContainText('NPR 6,500');
 });
 
-test('a super admin changes the subscription and live class prices', async ({ page }) => {
+test('a superadmin changes the lifetime price', async ({ page }) => {
   const calls = await prepare(page, 'superadmin');
   await page.goto('/admin/payment-details');
-  const subscription = page.getByLabel('3 months subscription price in rupees');
-  const live = page.getByLabel('6 months live classes price in rupees');
-  await expect(subscription).toHaveValue('2000');
-  await expect(live).toHaveValue('12000');
-  await subscription.fill('2500');
-  await live.fill('13000');
-  await page.getByLabel('1 month live classes price in rupees').fill('');
+  const price = page.getByLabel('Lifetime access price in rupees');
+  await expect(price).toHaveValue('5999');
+  await price.fill('');
   await page.getByRole('button', { name: 'Save payment details' }).click();
   await expect(page.getByRole('alert')).toContainText('whole rupees');
-  await page.getByLabel('1 month live classes price in rupees').fill('7000');
+  await price.fill('6500');
   await page.getByRole('button', { name: 'Save payment details' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'prices saved' })).toBeVisible();
   const saved = calls.find(call => call.method === 'PUT' && call.path === '/payment-settings');
-  expect(saved.body.prices).toEqual({ '1-month': { plan: 1000, liveClass: 7000 }, '3-months': { plan: 2500, liveClass: 9000 }, '6-months': { plan: 3000, liveClass: 13000 } });
-});
-
-test('on a phone the plans run 6 months, 3 months, then 1 month', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await prepare(page, 'student');
-  await page.goto('/pricing');
-  const tops = await Promise.all(['6 months', '3 months', '1 month'].map(async name => (await page.getByRole('article', { name }).boundingBox()).y));
-  expect(tops[0]).toBeLessThan(tops[1]);
-  expect(tops[1]).toBeLessThan(tops[2]);
+  expect(saved.body.prices).toEqual({ lifetime: { plan: 6500 } });
 });

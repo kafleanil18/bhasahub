@@ -58,7 +58,7 @@
   font-size: 15px;
   font-weight: 500;
   font-family: 'Inter', sans-serif;
-  color: #fff;
+  color: var(--on-gold, #fff);
   background: var(--jade);
   border: none;
   border-radius: 8px;
@@ -98,7 +98,7 @@
 }
 
 .toast-error {
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   color: #fff;
 }
 
@@ -291,8 +291,8 @@
 
 .recording-pill {
   color: #fff;
-  background: var(--seal);
-  border-color: var(--seal);
+  background: var(--accent-fill, var(--seal));
+  border-color: var(--accent-fill, var(--seal));
   animation: pill-recording-pulse 1s ease-in-out infinite;
 }
 
@@ -546,7 +546,7 @@
 }
 
 .play-btn:hover {
-  background: var(--seal);
+  background: var(--accent-fill, var(--seal));
   color: #fff;
   transform: scale(1.08);
 }

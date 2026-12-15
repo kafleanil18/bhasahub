@@ -137,7 +137,7 @@ export default function AdminSidebar({ activeView, onNavigate, adminSidebarOpen,
                   <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
                   <line x1="2" y1="10" x2="22" y2="10"></line>
                 </svg>
-                Subscriptions
+                Student access
                 {pendingAccessRequestsCount > 0 && (
                   <span className="sidebar-badge">{pendingAccessRequestsCount}</span>
                 )}

@@ -16,7 +16,7 @@ const paymentSettingsSchema = new mongoose.Schema({
     label: { type: String, default: '' },
   },
   note: { type: String, default: '' },
-  // Prices a super admin set, by plan id: { plan, liveClass } in rupees. Missing ones use the defaults.
+  // Prices a super admin set, by plan id: { plan } in rupees. Missing ones use the defaults.
   prices: { type: mongoose.Schema.Types.Mixed, default: {} },
 }, { timestamps: true, minimize: false });
 

@@ -139,7 +139,7 @@ test('students not in live classes have no Recorded sessions link, and the page 
   await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Recorded sessions' })).toHaveCount(0);
   await page.goto('/recorded-sessions');
   await expect(page.getByRole('heading', { level: 1, name: 'Recorded sessions are for live class students' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Add live classes to a plan' })).toHaveAttribute('href', '/pricing');
+  await expect(page.getByRole('link', { name: 'Enquire about live classes' })).toHaveAttribute('href', '/pricing');
 });
 
 test('students in live classes see Recorded sessions in the header', async ({ page }) => {

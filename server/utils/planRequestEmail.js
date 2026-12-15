@@ -9,7 +9,8 @@ const METHODS = { bank: 'Bank transfer', qr: 'Merchant QR / eSewa' };
 
 function planRequestMessage({ student, request, changedFrom, adminUrl }) {
   const plan = findPlan(request.plan);
-  const label = plan ? plan.label : request.plan;
+  const label = plan ? plan.label : request.plan.replace('-', ' ');
+  const coverage = request.plan === 'lifetime' ? 'every course, no expiry' : `${request.days} days, every course`;
   const payment = request.payment?.screenshot ? request.payment : null;
   const heading = payment ? `${student.name} paid for the ${label} plan` : changedFrom ? `${student.name} switched to the ${label} plan` : `${student.name} chose the ${label} plan`;
   const live = request.liveClass && request.liveClassPrice > 0;
@@ -20,7 +21,7 @@ function planRequestMessage({ student, request, changedFrom, adminUrl }) {
     '',
     `Student: ${student.name}`,
     `Email: ${student.email}`,
-    `Plan: ${label} (${request.days} days, every course)`,
+    `Plan: ${label} (${coverage})`,
     live ? `Breakdown: plan ${rupees(request.price)} + live classes (${label}) ${rupees(request.liveClassPrice)}` : '',
     `${payment ? 'Amount paid' : 'Amount to collect'}: ${rupees(total)}`,
     payment ? `Paid by: ${METHODS[payment.method] || payment.method}` : '',
@@ -43,7 +44,7 @@ function planRequestMessage({ student, request, changedFrom, adminUrl }) {
       <table style="border-collapse:collapse;margin-bottom:16px;">
         ${row('Student', escapeHtml(student.name))}
         ${row('Email', `<a href="mailto:${escapeHtml(student.email)}" style="color:#a92316;">${escapeHtml(student.email)}</a>`)}
-        ${row('Plan', `${escapeHtml(label)} · ${request.days} days, every course`)}
+        ${row('Plan', `${escapeHtml(label)} · ${coverage}`)}
         ${live ? row('Live classes', `Yes, ${escapeHtml(label)} · ${rupees(request.liveClassPrice)}`) : ''}
         ${row(payment ? 'Amount paid' : 'Amount to collect', live ? `${rupees(total)} (plan ${rupees(request.price)} + live classes ${rupees(request.liveClassPrice)})` : rupees(total))}
         ${payment ? row('Paid by', escapeHtml(METHODS[payment.method] || payment.method)) : ''}

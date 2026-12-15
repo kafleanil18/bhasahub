@@ -1,7 +1,7 @@
 // Questions transcribed from the user-supplied H11332.pdf; answers from H11332答案.pdf;
 // listening text from H11332听力材料.pdf; recording H11332.wma supplied by the user, converted to 64 kbps mono MP3 with ffmpeg.
 // Pictures are cut out of the booklet for now (see docs/h11332-test-portal.md).
-const asset = name => `/hsk1/h11332/${name}.jpg`;
+const asset = name => `/hsk1/h11332/${name}.webp`;
 const letters = count => Array.from({ length: count }, (_, i) => ({ text: String.fromCharCode(65 + i) }));
 const word = (text, pinyin) => ({ text, pinyin });
 const trueFalse = [{ text: '✓ Matches' }, { text: '✕ Does not match' }];
