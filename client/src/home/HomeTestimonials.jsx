@@ -3,9 +3,8 @@ import useScrollReveal from '../hooks/useScrollReveal';
 
 // At most three reviews, side by side. With none yet, only signed-in learners see the section, to write the first one.
 export default function HomeTestimonials({ loaded = true, setShowTestimonial, testimonials, user }) {
-  if (loaded && !testimonials.length && !user) return null;
-
   const revealRef = useScrollReveal();
+  if (loaded && !testimonials.length && !user) return null;
   return (
     <section ref={revealRef} className="worlds reveal">
             <div className="container">

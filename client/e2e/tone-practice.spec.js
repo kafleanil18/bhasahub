@@ -64,7 +64,7 @@ test('audio unlocks four choices, a full round shows correct/wrong results and p
   await expect(page.getByRole('radio').first()).toBeEnabled();
   await answer(page, 2); await expect(page.getByRole('status')).toContainText('Correct!');
   await expect(page.locator('.tone-choice.is-correct')).toContainText('Tone 2');
-  await expect(page.locator('.tone-choice.is-correct strong')).toHaveCSS('color', 'rgb(40, 115, 78)');
+  await expect(page.locator('.tone-choice.is-correct strong')).toHaveCSS('color', 'rgb(163, 221, 186)');
   await expect(page.getByText('2 / 2', { exact: true })).toBeVisible();
   await expect(page.getByRole('radio').first()).toBeEnabled();
   await answer(page, 1); await expect(page.getByRole('status')).toContainText('Tone 4');
