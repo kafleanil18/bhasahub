@@ -5,7 +5,7 @@ import HskFaq from './HskFaq';
 import { useAboutPage } from '../about/aboutContent';
 import './AboutHsk.css';
 
-const advanced = { level: '7–9', words: 11092, goodFor: 'Research, interpreting and professional work in Chinese', can: 'Work, study and translate in Chinese at a near-native level.' };
+const advanced = { level: '7–9', words: 11000, goodFor: 'Research, interpreting and professional work in Chinese', can: 'Work, study and translate in Chinese at a near-native level.' };
 const levels = [...hskLevels, advanced];
 // Section ids stay fixed (other pages link to them); their titles are editable in Admin > About pages.
 const sectionIds = { levels: 'hsk-levels-title', exam: 'hsk-sections-title', scoring: 'hsk-pass-title', booking: 'hsk-steps-title', update: 'hsk-new-title', faq: 'hsk-faq-title' };
@@ -108,8 +108,8 @@ export function AboutHskView({ text }) {
               <p><strong>60%</strong> of the total score</p>
               <div className="hsk-pass-track" role="img" aria-label="You pass with 60 percent of the total score for HSK 1 to 6" />
               <dl>
-                <div><dt>HSK 1–2</dt><dd>120 / 200</dd></div>
-                <div><dt>HSK 3–6</dt><dd>180 / 300</dd></div>
+                <div><dt>HSK 1</dt><dd>120 / 200</dd></div>
+                <div><dt>HSK 2–6</dt><dd>180 / 300</dd></div>
               </dl>
             </div>
             <ul className="hsk-facts">

@@ -26,7 +26,7 @@ test('visitors open About HSK from the main navigation and compare exam levels',
   await expect(page.locator('.hsk-detail h3')).toHaveText('HSK 1');
   await levels.getByRole('radio', { name: 'HSK 4' }).click();
   await expect(page.locator('.hsk-detail h3')).toHaveText('HSK 4');
-  await expect(page.locator('.hsk-numbers')).toContainText('1,200');
+  await expect(page.locator('.hsk-numbers')).toContainText('2,000');
   await expect(page.locator('.hsk-numbers')).toContainText('180 / 300');
   await expect(page.getByRole('list', { name: 'Sections in this exam' }).getByRole('listitem')).toHaveCount(3);
   await expect(page.locator('.hsk-detail')).toContainText('Most bachelor’s degrees taught in Chinese');
@@ -54,7 +54,7 @@ test('About HSK fits a phone screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/about-hsk');
   await page.getByRole('radio', { name: 'HSK 7–9' }).click();
-  await expect(page.locator('.hsk-numbers')).toContainText('11,092');
+  await expect(page.locator('.hsk-numbers')).toContainText('11,000');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   await page.waitForTimeout(600);
