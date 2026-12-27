@@ -30,7 +30,7 @@ test('mixed dictation grades characters, explains mistakes and shows results', a
   await page.goto('/practice/dictation');
   await expect(page.getByRole('heading', { name: 'Listening dictation' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'No audio yet' })).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'People and identity' })).toContainText('1 recording');
+  await expect(page.getByRole('button', { name: 'People and identity' })).toContainText('1 sentence');
   await page.getByRole('button', { name: 'Mixed dictation' }).click();
   await expect(page.locator('.dictation-chip')).toHaveText('Mixed');
   const box = page.getByLabel('Your answer in Chinese characters');
