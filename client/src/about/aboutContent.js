@@ -63,7 +63,7 @@ export const ABOUT_PAGES = {
       ]],
       ['Exam', [
         ['examTitle', 'Section title', 'What’s in the exam'],
-        ['examIntro', 'Introduction', 'HSK 1–6 all test listening and reading. Writing starts at HSK 3.', true],
+        ['examIntro', 'Introduction', 'HSK 1–6 all test listening and reading. Writing starts at HSK 2.', true],
       ]],
       ['Scoring and booking', [
         ['scoringTitle', 'Scoring section title', 'How you pass'],
@@ -71,8 +71,8 @@ export const ABOUT_PAGES = {
       ]],
       ['HSK 3.0', [
         ['updateTitle', 'Section title', 'HSK 3.0'],
-        ['updateText', 'First paragraph', 'The new standard expands the HSK from six levels to nine and adds speaking and translation. The advanced HSK 7–9 exam is already running. Check which version your test centre uses.', true],
-        ['updateNote', 'Second paragraph', 'The vocabulary target at the highest level rises from 5,000 to 11,092 words.', true],
+        ['updateText', 'First paragraph', 'HSK 3.0 replaced the older exam worldwide on 13 December 2026. It has nine levels instead of six, and HSK 7–9 is a single advanced exam that includes speaking and translation.', true],
+        ['updateNote', 'Second paragraph', 'Each level now expects more words: HSK 1 rises from 150 to 300, HSK 2 from 300 to 500 and HSK 3 from 600 to 1,000. The highest level reaches 11,000.', true],
       ]],
       ['Questions and closing', [
         ['faqTitle', 'FAQ section title', 'Learning Chinese with Xiao Ao'],
