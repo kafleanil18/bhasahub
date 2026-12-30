@@ -14,11 +14,11 @@ const shortest = sentences => sentences.reduce((best, sentence) => !best || sent
 
 export default function ListeningDictation({ onBack, onRecordAudio }) {
   const { catalog, error, reload } = useSentenceCatalog();
-  useInitialLoad((!catalog || aiVoice === null) && !error, 'Loading sentences…');
   const [session, setSession] = useState(null);
   const [sessionKey, setSessionKey] = useState(0);
   // null while asking the server whether the AI voice is on.
   const [aiVoice, setAiVoice] = useState(null);
+  useInitialLoad((!catalog || aiVoice === null) && !error, 'Loading sentences…');
   useEffect(() => { let live = true; checkNaturalVoice().then(on => { if (live) setAiVoice(on); }); return () => { live = false; }; }, []);
   const ready = catalog && aiVoice !== null ? playableSentences(catalog.sentences, aiVoice) : [];
   const topics = catalog?.topics.map(topic => ({ ...topic, sentences: ready.filter(sentence => sentence.topicId === topic.id) })).filter(topic => topic.sentences.length) || [];
