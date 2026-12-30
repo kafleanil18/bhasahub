@@ -72,6 +72,8 @@ app.use('/api/settings', settingsRoutes);
 app.use('/api/settings/email', require('./routes/emailSettings'));
 app.use('/api/settings/email-api', require('./routes/emailApiSettings'));
 app.use('/api/practice-reminders', require('./routes/practiceReminders'));
+// The VooV upload API uses its own key, not a sign-in, so it is mounted before the signed-in routes.
+app.use('/api/recorded-sessions/ingest', require('./routes/recordingIngest'));
 app.use('/api/recorded-sessions', require('./routes/recordedSessions'));
 app.use('/api/push', require('./routes/push'));
 app.use('/api/srs', srsRoutes);

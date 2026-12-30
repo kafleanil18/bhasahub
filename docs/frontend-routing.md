@@ -12,7 +12,7 @@ React state. Route components remain lazy loaded.
 | Authentication | `/sign-in`, `/register`, `/forgot-password`, `/reset-password?token=…` | Public. Header and footer are hidden. |
 | Pinyin tools | `/practice/pinyin`, `/practice/pinyin?view=learn`, `/practice/tones` | Public. Chart, guide and tone-pair explorer have separate views. |
 | Learning | `/continue`, `/my-courses`, `/progress` | Signed in. My Courses requires course access and My Progress requires practice access for students. |
-| Recorded sessions | `/recorded-sessions` | Students with live-class access. Each session must be shared with the student. |
+| Recorded sessions | `/recorded-sessions` | Students with live-class access. They see recordings set to all live-class students, plus any shared with them by name. Each one is a link to open (see [voov-recording-upload-api.md](voov-recording-upload-api.md)). |
 | Courses | `/courses/:courseId`, `/courses/:courseId/lessons/:lessonId` | Signed in. Course access checks still apply. |
 | Practice | `/practice/tones/quiz`, `/practice/characters`, `/practice/listening`, `/practice/sentences`, `/practice/measure-words`, `/practice/numbers`, `/practice/dictation`, `/practice/conversations` | Signed in, behind `PracticeGate`. The page is locked without a free week, a plan or an active course subscription (see [practice-access.md](practice-access.md)). |
 | Tests | `/tests`, `/tests/:testId` | Signed in. The designated free paper (H11226 by default) is open to all signed-in users. Other published papers require a free week, a plan or an active course subscription for students. |

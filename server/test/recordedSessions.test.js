@@ -25,7 +25,8 @@ async function withServer(run) {
   const query = (filter = {}, one = false) => {
     let fields;
     return { select(value) { fields = value.split(' '); return this; }, sort() { return this; }, lean: async () => {
-      const matches = rows.filter(row => (!filter._id || row._id === filter._id) && (!filter.allowedStudents || row.allowedStudents.includes(filter.allowedStudents)) && (!filter.sessionDate || row.sessionDate === filter.sessionDate));
+      const visible = row => !filter.$or || filter.$or.some(rule => rule.audience ? row.audience === rule.audience : row.allowedStudents.includes(rule.allowedStudents));
+      const matches = rows.filter(row => (!filter._id || row._id === filter._id) && visible(row) && (!filter.sessionDate || row.sessionDate === filter.sessionDate));
       const result = matches.map(row => fields ? Object.fromEntries(['_id', ...fields].map(key => [key, row[key]])) : { ...row });
       return one ? result[0] || null : result;
     } };
@@ -61,7 +62,8 @@ test('selected students alone can find and watch a session; revocation and delet
   const own = await request('/mine?date=2026-11-28', 'learner');
   assert.equal(own.headers.get('cache-control'), 'no-store');
   const list = await own.json(); assert.equal(list.length, 1);
-  assert.equal(list[0].videoUrl, undefined); assert.equal(list[0].allowedStudents, undefined);
+  // Students get the link itself to open, but never the list of who else can watch.
+  assert.equal(list[0].videoUrl, input.videoUrl); assert.equal(list[0].allowedStudents, undefined); assert.equal(list[0].audience, undefined);
   assert.equal((await (await request('/mine?date=2026-11-27', 'learner')).json()).length, 0);
   assert.equal((await (await request('/mine', 'other')).json()).length, 0);
   assert.equal((await request(`/${ids.session}/watch`, 'other')).status, 404);
@@ -104,4 +106,16 @@ test('recordings are only for students in live classes: paid at checkout or mark
   joined.add(ids.learner);
   assert.deepEqual(await (await request('/access', 'learner')).json(), { allowed: true, granted: true, paidUntil: null });
   assert.equal((await request('/access', 'helper')).status, 403);
+}));
+
+test('a live-class recording reaches every live-class student without picking names', () => withServer(async (request, { joined }) => {
+  assert.equal((await request('', 'boss', 'POST', { ...input, audience: 'live-class', allowedStudents: [], passcode: ' 1234 ' })).status, 201);
+  const [row] = await (await request('/mine', 'other')).json();
+  assert.equal(row.videoUrl, input.videoUrl);
+  assert.equal(row.passcode, '1234');
+  joined.delete(ids.other);
+  assert.equal((await request('/mine', 'other')).status, 403, 'still only for students in live classes');
+  for (const changes of [{ audience: 'everyone' }, { passcode: 'x'.repeat(65) }, { passcode: 5 }]) {
+    assert.equal((await request('', 'boss', 'POST', { ...input, ...changes })).status, 400, JSON.stringify(changes));
+  }
 }));
