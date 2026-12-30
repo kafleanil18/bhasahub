@@ -83,3 +83,11 @@
   .recording-automation { flex-direction: column; padding: 16px; }
   .recording-link-card { padding: 16px; }
 }
+
+/* Superadmin: step-by-step help */
+.recording-howto { margin: 0 0 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.recording-howto summary { cursor: pointer; padding: 14px 16px; font-weight: 650; color: var(--jade); }
+.recording-howto summary:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; border-radius: 8px; }
+.recording-howto-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; padding: 0 16px 16px; }
+.recording-howto h3 { font-size: 16px; margin: 0 0 8px; }
+.recording-howto ol { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 6px; line-height: 1.6; font-size: 14px; }

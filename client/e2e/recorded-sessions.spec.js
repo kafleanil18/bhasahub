@@ -150,6 +150,16 @@ test('calendar supports month navigation, keyboard movement, and several recordi
 test('superadmin makes, replaces and turns off the VooV upload key', async ({ page }) => {
   const state = await prepare(page, 'superadmin'); state.sessions = [];
   await page.goto('/admin/recorded-sessions');
+  const help = page.locator('.recording-howto');
+  await expect(help.getByText('Way 1: Paste the link yourself')).toBeHidden();
+  await help.getByText('How to add recordings (step by step)').click();
+  await expect(help.getByText('Way 1: Paste the link yourself')).toBeVisible();
+  await expect(help.getByText('Way 2: Automatic, from the class Mac')).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 900 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+  await help.screenshot({ path: 'test-results/recordings-howto-mobile.png' });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await help.screenshot({ path: 'test-results/recordings-howto-desktop.png' });
   const panel = page.getByRole('region', { name: 'Automatic uploads from VooV' });
   await expect(panel).toContainText('No upload key yet');
   await expect(panel).toContainText('/api/recorded-sessions/ingest');

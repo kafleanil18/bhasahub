@@ -5,6 +5,7 @@ import AccessDialog from '../admin/subscriptions/AccessDialog';
 import RecordingForm from './RecordingForm';
 import RecordingLinkCard from './RecordingLinkCard';
 import RecordingUploadKey from './RecordingUploadKey';
+import RecordingHowTo from './RecordingHowTo';
 import RecordingCalendar from './RecordingCalendar';
 import { formatSessionDate, localDate } from './recordingMedia';
 
@@ -56,6 +57,7 @@ export default function RecordedSessionManager() {
   const visible = sessions.filter(session => !date || session.sessionDate === date);
   return <section className="container access-manager recorded-sessions" aria-labelledby="manage-recordings-title">
     <header className="access-page-heading"><div><p className="access-eyebrow">Classroom library</p><h1 id="manage-recordings-title">Recorded sessions</h1><p>Paste each class’s VooV recording link and choose who can watch. Students see it on their calendar as a link.</p></div><button className="access-button is-primary" disabled={loading || !!loadError} onClick={() => open('edit')}>Add recording</button></header>
+    <RecordingHowTo />
     {notice && <p className="access-feedback is-success" role="status">{notice}</p>}
     <div className="recording-toolbar"><button className="access-button" disabled={loading} onClick={() => void load()}>Refresh</button></div>
     <RecordingCalendar key={date.slice(0, 7)} date={date} sessions={sessions} disabled={loading || !!loadError} onSelect={value => { setDate(value); if (!sessions.some(session => session.sessionDate === value)) open('edit', null, value); }} onAdd={value => open('edit', null, value)} />
