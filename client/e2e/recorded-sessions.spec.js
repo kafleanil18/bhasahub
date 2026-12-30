@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
 
-const session = { _id: '555555555555555555555555', title: 'Greetings & People', description: 'Revisit introductions and practise the phrases from class.', sessionDate: '2026-11-28', videoUrl: 'https://www.youtube.com/watch?v=abcdefghijk', allowedStudents: ['student-1'] };
+const session = { _id: '555555555555555555555555', title: 'Greetings & People', description: 'Revisit introductions and practise the phrases from class.', sessionDate: '2026-11-28', videoUrl: 'https://voovmeeting.com/v2/cloud-record/share?id=abc123', passcode: '8890', allowedStudents: ['student-1'] };
 const students = [{ _id: 'student-1', name: 'Sita', email: 'sita@example.com' }, { _id: 'student-2', name: 'Ram', email: 'ram@example.com' }];
 // `inLiveClasses`: the student paid for live classes or was marked joined, so recordings are open.
 async function prepare(page, role = 'student', { inLiveClasses = true } = {}) {
-  const state = { sessions: [{ ...session }], failList: false, denied: false, calls: [] };
+  const state = { sessions: [{ ...session }], failList: false, calls: [], key: { active: false } };
   await page.addInitScript(role => {
     if (window.top !== window.self) return;
     localStorage.setItem('token', 'fixture');
@@ -17,9 +17,13 @@ async function prepare(page, role = 'student', { inLiveClasses = true } = {}) {
     if (path === '/api/recorded-sessions/students') return route.fulfill({ json: students });
     if (path === '/api/recorded-sessions/mine') {
       if (state.failList) return route.fulfill({ status: 500, json: { error: 'Could not load recordings' } });
-      return route.fulfill({ json: state.sessions.filter(row => !url.searchParams.get('date') || row.sessionDate === url.searchParams.get('date')).map(({ videoUrl: _videoUrl, allowedStudents: _allowedStudents, ...row }) => row) });
+      return route.fulfill({ json: state.sessions.filter(row => !url.searchParams.get('date') || row.sessionDate === url.searchParams.get('date')).map(({ allowedStudents: _allowedStudents, ...row }) => row) });
     }
-    if (path.endsWith('/watch')) return route.fulfill(state.denied ? { status: 404, json: { error: 'Recording not found or no longer shared with you' } } : { json: state.sessions.find(row => path === `/api/recorded-sessions/${row._id}/watch`) });
+    if (path === '/api/recorded-sessions/ingest-key') {
+      if (method === 'POST') { state.key = { active: true, prefix: 'xa_rec_AbCd', createdAt: '2026-12-30T08:00:00Z', lastUsedAt: null }; return route.fulfill({ status: 201, json: { ...state.key, key: 'xa_rec_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcdefg' } }); }
+      if (method === 'DELETE') { state.key = { active: false }; return route.fulfill({ json: state.key }); }
+      return route.fulfill({ json: state.key });
+    }
     if (path.startsWith('/api/recorded-sessions')) {
       if (method === 'POST' || method === 'PUT') {
         const body = route.request().postDataJSON(); state.calls.push({ method, body });
@@ -34,16 +38,24 @@ async function prepare(page, role = 'student', { inLiveClasses = true } = {}) {
   return state;
 }
 
-test('student chooses a date and watches only a shared recording', async ({ page }) => {
+test('student chooses a date and gets the recording as a plain link', async ({ page }) => {
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   await prepare(page);
   await page.goto('/recorded-sessions?date=2026-11-28');
   await expect(page.getByRole('heading', { name: 'Recorded sessions', exact: true })).toBeVisible();
+  const open = page.getByRole('link', { name: 'Open recording ↗' });
+  await expect(open).toHaveAttribute('href', session.videoUrl);
+  await expect(open).toHaveAttribute('target', '_blank');
+  await expect(page.getByText('8890', { exact: true })).toBeVisible();
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.locator('[data-date="2026-11-27"]').click();
   await expect(page.getByText('No recordings for this date', { exact: true })).toBeVisible();
-  await page.locator('[data-date="2026-11-28"]').click();
-  await expect(page.getByRole('dialog', { name: 'Greetings & People', exact: true })).toBeVisible();
-  await expect(page.getByTitle('Recording: Greetings & People')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/abcdefghijk');
+  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toHaveCount(0);
+  // The recent list still gets students back to it in one click.
+  await page.getByRole('button', { name: /Greetings & People/ }).click();
+  await expect(page).toHaveURL(/date=2026-11-28/);
+  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toBeVisible();
   for (const width of [320, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
@@ -51,24 +63,23 @@ test('student chooses a date and watches only a shared recording', async ({ page
   await page.screenshot({ path: 'test-results/recordings-desktop.png', fullPage: true });
   await page.setViewportSize({ width: 320, height: 900 });
   await page.screenshot({ path: 'test-results/recordings-mobile.png', fullPage: true });
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page.locator('iframe')).toHaveCount(0);
-  await expect(page.locator('[data-date="2026-11-28"]')).toBeFocused();
-  await page.locator('[data-date="2026-11-28"]').click();
-  await expect(page.getByTitle('Recording: Greetings & People')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
-test('recordings have retry and revoked-access states', async ({ page }) => {
+test('with no date chosen, students land on the latest recorded class', async ({ page }) => {
+  await prepare(page);
+  await page.goto('/recorded-sessions');
+  await expect(page.getByRole('heading', { level: 2, name: /November 28, 2026|28 November 2026/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toBeVisible();
+});
+
+test('recordings have a retry state', async ({ page }) => {
   const state = await prepare(page); state.failList = true;
   await page.goto('/recorded-sessions?date=2026-11-28');
   await expect(page.getByRole('alert')).toContainText('Could not load recordings');
-  state.failList = false; state.denied = true;
+  state.failList = false;
   await page.getByRole('button', { name: 'Try again' }).click();
-  await page.getByRole('button', { name: /Greetings & People/ }).click();
-  await expect(page.getByRole('alert')).toContainText('no longer shared');
-  await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toBeVisible();
 });
 
 test('superadmin creates, changes recipients, and removes a recording', async ({ page }) => {
@@ -79,12 +90,15 @@ test('superadmin creates, changes recipients, and removes a recording', async ({
   await day.click();
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Session title').fill('Greetings & People');
-  await expect(dialog.getByLabel('Session date')).toHaveValue(chosenDate);
-  await dialog.getByLabel('Video link').fill(session.videoUrl);
+  await expect(dialog.getByLabel('Class date')).toHaveValue(chosenDate);
+  await dialog.getByLabel('Recording link').fill(session.videoUrl);
+  await dialog.getByLabel(/^Passcode/).fill('8890');
+  await expect(dialog.getByRole('radio', { name: /All live-class students/ })).toBeChecked();
+  await dialog.getByRole('radio', { name: /Only students I choose/ }).check();
   await dialog.getByRole('checkbox', { name: /Sita/ }).check();
   await dialog.getByRole('button', { name: 'Save recording' }).click();
   await expect(dialog).toHaveCount(0);
-  expect(state.calls[0].body.allowedStudents).toEqual(['student-1']);
+  expect(state.calls[0].body).toMatchObject({ allowedStudents: ['student-1'], audience: 'selected', passcode: '8890' });
   expect(state.calls[0].body.sessionDate).toBe(chosenDate);
   await expect(page.locator(`[data-date="${chosenDate}"]`)).toHaveAccessibleName(/1 recording$/);
   await page.getByRole('button', { name: 'Edit Greetings & People' }).click();
@@ -96,6 +110,13 @@ test('superadmin creates, changes recipients, and removes a recording', async ({
   await dialog.getByRole('button', { name: 'Save recording' }).click();
   await expect(dialog).toHaveCount(0);
   expect(state.calls[1].body.allowedStudents).toEqual(['student-2']);
+  await page.getByRole('button', { name: 'Edit Greetings & People' }).click();
+  await dialog.getByRole('radio', { name: /All live-class students/ }).check();
+  await expect(dialog.getByRole('checkbox')).toHaveCount(0);
+  await dialog.getByRole('button', { name: 'Save recording' }).click();
+  await expect(dialog).toHaveCount(0);
+  expect(state.calls[2].body).toMatchObject({ audience: 'live-class', allowedStudents: [] });
+  await expect(page.locator('.recording-admin-list')).toContainText('All live-class students · has passcode');
   await page.getByRole('button', { name: 'Remove Greetings & People' }).click();
   await dialog.getByRole('button', { name: 'Remove recording', exact: true }).click();
   await expect(page.getByText('No recordings for this date', { exact: true })).toBeVisible();
@@ -120,15 +141,28 @@ test('calendar supports month navigation, keyboard movement, and several recordi
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('[data-date="2026-11-28"]')).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.getByLabel('Recording for this day').locator('option')).toHaveCount(2);
-  await expect(page.getByTitle('Recording: Greetings & People')).toBeVisible();
-  await page.getByLabel('Recording for this day').selectOption('666666666666666666666666');
-  await expect(page.getByTitle('Recording: Evening revision')).toBeVisible();
-  await page.getByRole('button', { name: 'Close dialog' }).click();
+  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toHaveCount(2);
+  await expect(page.getByRole('heading', { level: 3, name: 'Evening revision' })).toBeVisible();
   await page.locator('[data-date="2026-11-29"]').click();
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-  await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toHaveCount(0);
+});
+
+test('superadmin makes, replaces and turns off the VooV upload key', async ({ page }) => {
+  const state = await prepare(page, 'superadmin'); state.sessions = [];
+  await page.goto('/admin/recorded-sessions');
+  const panel = page.getByRole('region', { name: 'Automatic uploads from VooV' });
+  await expect(panel).toContainText('No upload key yet');
+  await expect(panel).toContainText('/api/recorded-sessions/ingest');
+  await panel.getByRole('button', { name: 'Make upload key' }).click();
+  await expect(panel).toContainText('xa_rec_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcdefg');
+  await expect(panel).toContainText('is active');
+  await panel.getByRole('button', { name: 'Make a new key' }).click();
+  await expect(page.getByRole('dialog', { name: 'Make a new upload key?' })).toBeVisible();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await panel.getByRole('button', { name: 'Turn off' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Turn off' }).click();
+  await expect(panel).toContainText('No upload key yet');
+  await expect(panel).not.toContainText('xa_rec_AbCdEfGh');
 });
 
 test('students not in live classes have no Recorded sessions link, and the page says how to join', async ({ page }) => {

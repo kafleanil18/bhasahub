@@ -28,7 +28,7 @@ The client finds the API through `window.API_BASE_URL`, which is set in `client/
 | Role | Can do |
 |---|---|
 | Visitor | Home page, pricing, About HSK, the pinyin chart, the privacy pages and Terms of Service |
-| Student | Courses and progress according to access, plus the designated free mock test. The full studio and mock catalog require a free week, a plan or an active course subscription. Live-class students can watch recordings shared with them. |
+| Student | Courses and progress according to access, plus the designated free mock test. The full studio and mock catalog require a free week, a plan or an active course subscription. Live-class students get the class recording links on the Recorded sessions calendar. |
 | Admin | Every course (including unpublished ones), practice tool and mock test, plus Test Studio (preview and publish papers) and Subscriptions |
 | Superadmin | Full administration, including courses, users, payment details, recorded sessions, mock-test editing, email settings, reminders and the audit log |
 
@@ -96,7 +96,7 @@ The Conversations page offers a separate live speaking mode powered by OpenAI Re
 - Course access comes from a course subscription or an active plan.
 - Installable course content includes [HSK 1 grammar](hsk1-grammar-course.md) and [HSK 2 vocabulary and grammar](hsk2-grammar-course.md), with 8 vocabulary lessons and 15 grammar modules in HSK 2.
 - **My Progress** combines course completion charts, practice activity and results. The daily streak counts a day after one minute of learning. The configurable daily goal defaults to ten minutes.
-- **Recorded sessions** (`/recorded-sessions`) lists recordings shared with eligible live-class students. Superadmins manage recordings and recipients in `/admin/recorded-sessions`. [Access and checkout](practice-access.md#what-students-see).
+- **Recorded sessions** (`/recorded-sessions`) gives eligible live-class students each class's VooV recording link on a calendar. Superadmins paste links and choose viewers in `/admin/recorded-sessions`, or a script on the class Mac sends them through the VooV upload API. [How it works](voov-recording-upload-api.md) · [Access and checkout](practice-access.md#what-students-see).
 
 ### Public pages
 - **Home** (`/`).

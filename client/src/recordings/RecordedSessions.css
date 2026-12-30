@@ -1,22 +1,11 @@
 .recorded-sessions { max-width: 1200px; }
 .recording-toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding: 20px 0; border-block: 1px solid var(--line); margin-bottom: 24px; }
 .recording-toolbar label, .recording-form label { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 650; }
-.recording-toolbar input, .recording-form :is(input:not([type=checkbox]),textarea) { box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--card); color: var(--ink); font: inherit; }
+.recording-toolbar input, .recording-form :is(input:not([type=checkbox],[type=radio]),textarea) { box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--card); color: var(--ink); font: inherit; }
 .recording-form textarea { resize: vertical; }
 .recording-form textarea:focus-visible, .recorded-sessions a:focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; }
-.recording-layout { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr); gap: 24px; align-items: start; }
-.recording-list { display: grid; gap: 12px; }
 .recording-count, .recording-help, .recording-optional { color: var(--mist); font-size: 13px; line-height: 1.7; font-weight: 400; }
-.recording-choice { display: flex; flex-direction: column; align-items: start; gap: 8px; text-align: left; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); overflow-wrap: anywhere; }
-.recording-choice.is-selected { border-color: var(--jade); box-shadow: inset 3px 0 var(--jade); }
-.recording-choice strong { font-size: 17px; }
-.recording-choice span, .recording-choice time, .recording-admin-list time { font-size: 13px; color: var(--mist); }
-.recording-viewer { min-width: 0; border: 1px solid var(--line); background: var(--card); padding: 24px; border-radius: 8px; }
-.recording-viewer h2 { margin-bottom: 12px; overflow-wrap: anywhere; }
 .recording-description { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 20px; line-height: 1.7; }
-.recording-player { display: grid; gap: 16px; }
-.recording-player :is(video,iframe) { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #111; }
-.recording-player a { justify-self: start; }
 .recording-empty { padding: 40px 16px; text-align: center; color: var(--mist); }
 .recording-empty h2 { color: var(--ink); font-size: 22px; margin-bottom: 12px; }
 .recording-admin-list { list-style: none; padding: 0; }
@@ -33,9 +22,7 @@
 .recording-student-list span { min-width: 0; overflow-wrap: anywhere; }
 .recording-student-list small { display: block; color: var(--mist); font-weight: 400; margin-top: 4px; }
 @media (max-width: 767px) {
-  .recording-layout { grid-template-columns: 1fr; }
   .recording-admin-list > li { align-items: start; flex-direction: column; }
-  .recording-viewer { padding: 16px; }
   .recorded-sessions .access-page-heading { flex-wrap: wrap; }
 }
 .recording-calendar { border: 1px solid var(--line); border-radius: 12px; padding: 24px; margin-bottom: 28px; background: var(--card); }
@@ -65,7 +52,34 @@
   .recording-calendar-caption { padding-inline: 4px; }
 }
 
-.access-dialog:has(.recording-watch-content) { width: min(960px, calc(100vw - 32px)); max-width: calc(100vw - 32px); }
-.recording-watch-content { display: grid; gap: 20px; }
-.recording-watch-select { display: grid; gap: 8px; font-weight: 650; }
-.recording-watch-select select { min-height: 44px; width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; }
+/* Student recording links */
+.recording-link-list { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.recording-link-card { display: grid; gap: 12px; align-content: start; height: 100%; box-sizing: border-box; padding: 24px; border: 1px solid var(--line); border-left: 3px solid var(--jade); border-radius: 8px; background: var(--card); }
+.recording-link-card h3 { margin: 0; font-size: 19px; overflow-wrap: anywhere; }
+.recording-link-card .recording-description { margin: 0; }
+.recording-open { justify-self: start; text-decoration: none; }
+.recording-url { margin: 0; font-size: 13px; color: var(--mist); overflow-wrap: anywhere; }
+.recording-passcode { margin: 0; font-size: 15px; }
+.recording-passcode code, .recording-automation code, .recording-new-key code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--rice); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; overflow-wrap: anywhere; }
+.recording-link-card .recording-help:empty { display: none; }
+.recording-recent { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.recording-recent h2 { font-size: 20px; margin-bottom: 12px; }
+.recording-recent ul { list-style: none; padding: 0; margin: 0; }
+.recording-recent li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.recording-recent li button { text-align: left; overflow-wrap: anywhere; }
+.recording-recent li button[aria-pressed="true"] { font-weight: 700; }
+.recording-recent a { flex-shrink: 0; color: var(--jade); font-weight: 650; }
+
+/* Superadmin: audience choice and automatic uploads */
+.recording-form .recording-radio { flex-direction: row; align-items: start; gap: 12px; cursor: pointer; }
+.recording-form .recording-radio input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; accent-color: var(--jade); }
+.recording-radio small { display: block; color: var(--mist); font-weight: 400; margin-top: 4px; }
+.recording-tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 650; color: var(--jade); background: color-mix(in srgb, var(--jade) 10%, var(--card)); }
+.recording-automation { display: flex; justify-content: space-between; align-items: start; gap: 24px; margin-top: 40px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.recording-automation h2 { font-size: 20px; margin: 0 0 8px; }
+.recording-automation > div:first-child { display: grid; gap: 8px; min-width: 0; }
+.recording-new-key { display: grid; gap: 8px; justify-items: start; padding: 16px; border-radius: 8px; border: 1px solid var(--jade); background: color-mix(in srgb, var(--jade) 6%, var(--card)); }
+@media (max-width: 767px) {
+  .recording-automation { flex-direction: column; padding: 16px; }
+  .recording-link-card { padding: 16px; }
+}

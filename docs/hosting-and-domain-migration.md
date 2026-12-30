@@ -162,6 +162,7 @@ Test on the new addresses while the old site keeps running. Sign in with a test 
 - [ ] The home card opens the designated free mock after sign-in. Check H11112’s pictures, submit a test and print the result.
 - [ ] Submit a test payment screenshot through checkout. Confirm the plan-request email opens `https://www.example.com/admin/subscriptions` and approval unlocks access.
 - [ ] Share a recorded session with an eligible test student and open it from `/recorded-sessions`.
+- [ ] If the class Mac uploads VooV recordings, point its `XIAOAO_API` at the new API address and run `xiaoao-upload-recording.sh --check` ([voov-recording-upload-api.md](voov-recording-upload-api.md)).
 - [ ] Upload a picture in Test Studio (proves `CLOUDINARY_URL`).
 - [ ] Send a practice reminder email to the test student. Its unsubscribe link opens the new domain.
 - [ ] Turn on push reminders. Run the workflow manually (GitHub → Actions → Daily practice reminders → Run workflow) after updating `API_URL` for the test.
