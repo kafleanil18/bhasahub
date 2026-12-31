@@ -26,6 +26,7 @@ async function withServer(run) {
   stub(RecordingIngestKey, 'create', async data => { const row = { ...data, _id: `key${keys.length}`, createdAt: new Date(), lastUsedAt: null }; keys.push(row); return row; });
   stub(RecordingIngestKey, 'findOneAndUpdate', (filter, update) => { const row = keys.find(key => key.keyHash === filter.keyHash); if (row) Object.assign(row, update.$set); return lean(row || null); });
   stub(RecordedSession, 'findOne', filter => lean(rows.find(row => sameRow(row, filter)) || null));
+  stub(RecordedSession, 'exists', async filter => rows.some(row => row.sessionDate === filter.sessionDate) ? { _id: 'x' } : null);
   stub(RecordedSession, 'create', async data => { const row = { ...data, _id: `rec${rows.length}` }; rows.push(row); return row; });
   stub(AuditLog, 'create', async () => ({}));
   const app = express(); app.use(express.json());
@@ -85,5 +86,8 @@ test('uploads accept only VooV links, reach every live-class student, and are no
   assert.equal(again.status, 200); assert.equal((await again.json()).created, false);
   assert.equal((await upload(key, { videoUrl: VOOV })).status, 200, 'the same link is matched too');
   assert.equal((await upload(key, { videoUrl: 'https://meeting.tencent.com/v2/cloud-record/share?id=zz', title: 'HSK 1 · Lesson 4', sessionDate: '2026-12-29' })).status, 201);
+  const clash = await upload(key, { videoUrl: 'https://meeting.tencent.com/crm/OtherClass1', sessionDate: '2026-12-29' });
+  assert.equal(clash.status, 409, 'a different recording for a day that has one is refused');
+  assert.equal((await clash.json()).code, 'DAY_TAKEN');
   assert.equal(rows.length, 2);
 }));

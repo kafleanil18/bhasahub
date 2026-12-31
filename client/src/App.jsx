@@ -132,8 +132,9 @@ function AppContent() {
     setAdminSidebarOpen(false);
     setShowChangePassword(false);
     setShowTestimonial(false);
-    if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [location.pathname, location.search, location.hash]);
+    // Pages that move within themselves (e.g. picking a day in Recorded sessions) pass keepScroll.
+    if (!location.hash && !location.state?.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname, location.search, location.hash, location.state]);
   // Links like /?level=HSK%202#courses (from the learning roadmap) open the course list on that level.
   const requestedLevel = new URLSearchParams(location.search).get('level');
   useEffect(() => {

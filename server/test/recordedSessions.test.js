@@ -36,6 +36,7 @@ async function withServer(run) {
   stub(RecordedSession, 'find', filter => query(filter));
   stub(RecordedSession, 'findOne', filter => query(filter, true));
   const visibleRow = (row, filter) => !filter.$or || filter.$or.some(rule => rule.audience ? row.audience === rule.audience : row.allowedStudents.includes(rule.allowedStudents));
+  stub(RecordedSession, 'exists', async filter => rows.some(row => row.sessionDate === filter.sessionDate && (!filter._id || row._id !== filter._id.$ne)) ? { _id: 'x' } : null);
   stub(RecordedSession, 'countDocuments', async filter => rows.filter(row => visibleRow(row, filter) && (!filter.createdAt || row.createdAt > filter.createdAt.$gt)).length);
   stub(RecordedSession, 'create', async data => { const row = { ...data, _id: data._id || ids.session, createdAt: new Date() }; rows.push(row); return row; });
   stub(RecordedSession, 'findByIdAndUpdate', async (id, update) => { const row = rows.find(item => item._id === id); if (!row) return null; Object.assign(row, update.$set); return row; });
@@ -132,11 +133,19 @@ test('the header counts recordings added since the student last opened the page'
   assert.equal((await request('/seen', 'learner', 'POST')).status, 200);
   assert.equal((await (await request('/access', 'learner')).json()).unseen, 0, 'opening the page clears it');
   await new Promise(resolve => setTimeout(resolve, 5));
-  assert.equal((await request('', 'boss', 'POST', { ...input, audience: 'live-class', allowedStudents: [] })).status, 201);
+  assert.equal((await request('', 'boss', 'POST', { ...input, _id: '666666666666666666666666', sessionDate: '2026-11-29', audience: 'live-class', allowedStudents: [] })).status, 201);
   assert.equal((await (await request('/access', 'learner')).json()).unseen, 1, 'a newer recording lights it up again');
   assert.equal((await (await request('/access', 'other')).json()).unseen, 1);
   joined.delete(ids.other);
   assert.equal((await (await request('/access', 'other')).json()).unseen, 0, 'nothing is new when the page is locked');
   assert.equal((await request('/seen', 'other', 'POST')).status, 403);
   assert.equal((await request('/seen', 'boss', 'POST')).status, 403);
+}));
+
+test('one recording per class day: a second one for the same day is refused', () => withServer(async request => {
+  assert.equal((await request('', 'boss', 'POST', input)).status, 201);
+  const second = await request('', 'boss', 'POST', { ...input, title: 'Evening class' });
+  assert.equal(second.status, 409);
+  assert.equal((await second.json()).code, 'DAY_TAKEN');
+  assert.equal((await request(`/${ids.session}`, 'boss', 'PUT', { ...input, title: 'Renamed' })).status, 200, 'editing the day’s own recording is fine');
 }));

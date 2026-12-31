@@ -56,6 +56,8 @@ router.post('/', async (req, res) => {
   const input = readUpload(req.body || {});
   const duplicate = await RecordedSession.findOne(input.externalId ? { $or: [{ externalId: input.externalId }, { videoUrl: input.videoUrl }] } : { videoUrl: input.videoUrl }).lean();
   if (duplicate) return res.status(200).json({ created: false, session: duplicate });
+  // One recording per class day: a different recording for a day that has one is refused, not lost silently.
+  if (await RecordedSession.exists({ sessionDate: input.sessionDate })) return res.status(409).json({ error: `${input.sessionDate} already has a recording. Replace it on the admin page, or send another sessionDate.`, code: 'DAY_TAKEN' });
   let session;
   try {
     session = await RecordedSession.create({ ...input, audience: 'live-class', allowedStudents: [], source: 'api', createdBy: req.user.id });

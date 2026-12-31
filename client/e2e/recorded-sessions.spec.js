@@ -1,6 +1,6 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, devices } from '@playwright/test';
 
-const session = { _id: '555555555555555555555555', title: 'Greetings & People', description: 'Revisit introductions and practise the phrases from class.', sessionDate: '2026-11-28', videoUrl: 'https://voovmeeting.com/v2/cloud-record/share?id=abc123', passcode: '8890', allowedStudents: ['student-1'] };
+const session = { _id: '555555555555555555555555', title: 'Greetings & People', description: 'Revisit introductions and practise the phrases from class.', sessionDate: '2026-11-28', videoUrl: 'https://meeting.tencent.com/crm/SampleRec01', passcode: '8890', allowedStudents: ['student-1'] };
 const students = [{ _id: 'student-1', name: 'Sita', email: 'sita@example.com' }, { _id: 'student-2', name: 'Ram', email: 'ram@example.com' }];
 // `inLiveClasses`: the student paid for live classes or was marked joined, so recordings are open.
 async function prepare(page, role = 'student', { inLiveClasses = true } = {}) {
@@ -44,19 +44,20 @@ test('student chooses a date and gets the recording as a plain link', async ({ p
   await prepare(page);
   await page.goto('/recorded-sessions?date=2026-11-28');
   await expect(page.getByRole('heading', { name: 'Recorded sessions', exact: true })).toBeVisible();
-  const open = page.getByRole('link', { name: 'Open recording ↗' });
-  await expect(open).toHaveAttribute('href', session.videoUrl);
-  await expect(open).toHaveAttribute('target', '_blank');
+  // The Tencent recording plays right here, not in a new tab.
+  const player = page.locator('iframe[title="Recording: Greetings & People"]');
+  await expect(player).toHaveAttribute('src', session.videoUrl);
+  expect((await player.boundingBox()).height).toBeGreaterThan(500);
   await expect(page.getByText('8890', { exact: true })).toBeVisible();
-  await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Not playing? Open in a new tab ↗' })).toHaveAttribute('href', session.videoUrl);
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.locator('[data-date="2026-11-27"]').click();
   await expect(page.getByText('No recordings for this date', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toHaveCount(0);
-  // The recent list still gets students back to it in one click.
-  await page.getByRole('button', { name: /Greetings & People/ }).click();
+  await expect(page.locator('iframe')).toHaveCount(0);
+  // The recent list gets students back to it in one click.
+  await page.getByRole('button', { name: 'Watch Greetings & People' }).click();
   await expect(page).toHaveURL(/date=2026-11-28/);
-  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toBeVisible();
+  await expect(player).toBeVisible();
   for (const width of [320, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
@@ -71,7 +72,26 @@ test('with no date chosen, students land on the latest recorded class', async ({
   await prepare(page);
   await page.goto('/recorded-sessions');
   await expect(page.getByRole('heading', { level: 2, name: /November 28, 2026|28 November 2026/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toBeVisible();
+  await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toBeVisible();
+});
+
+test('YouTube links play here too, and other links fall back to a new tab', async ({ page }) => {
+  const state = await prepare(page);
+  state.sessions = [{ ...session, videoUrl: 'https://www.youtube.com/watch?v=abcdefghijk', passcode: '' }, { ...session, _id: '666666666666666666666666', sessionDate: '2026-11-27', title: 'Other site', videoUrl: 'https://example.com/class-7', passcode: '' }];
+  await page.goto('/recorded-sessions?date=2026-11-28');
+  await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/abcdefghijk?rel=0');
+  await page.locator('[data-date="2026-11-27"]').click();
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toHaveAttribute('href', 'https://example.com/class-7');
+});
+
+test('on a phone, picking a day with a recording scrolls down to its player', async ({ page }) => {
+  await prepare(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/recorded-sessions?date=2026-11-27');
+  await page.locator('[data-date="2026-11-28"]').click();
+  await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('.recording-day-title').getBoundingClientRect().top))).toBeLessThan(140);
+  await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toBeInViewport();
 });
 
 test('recordings have a retry state', async ({ page }) => {
@@ -80,7 +100,7 @@ test('recordings have a retry state', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('Could not load recordings');
   state.failList = false;
   await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toBeVisible();
+  await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toBeVisible();
 });
 
 test('superadmin creates, changes recipients, and removes a recording', async ({ page }) => {
@@ -142,10 +162,11 @@ test('calendar supports month navigation, keyboard movement, and several recordi
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('[data-date="2026-11-28"]')).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toHaveCount(2);
+  // Days saved before the one-per-day rule can still hold two; both play.
+  await expect(page.locator('iframe')).toHaveCount(2);
   await expect(page.getByRole('heading', { level: 3, name: 'Evening revision' })).toBeVisible();
   await page.locator('[data-date="2026-11-29"]').click();
-  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toHaveCount(0);
+  await expect(page.locator('iframe')).toHaveCount(0);
 });
 
 test('superadmin makes, replaces and turns off the VooV upload key', async ({ page }) => {
@@ -219,7 +240,7 @@ for (const theme of ['light', 'dark']) {
     await page.screenshot({ path: `test-results/new-recordings-${theme}-menu.png` });
     await link.click();
     await expect(page).toHaveURL(/\/recorded-sessions/);
-    await expect(page.getByRole('link', { name: 'Open recording ↗' })).toBeVisible();
+    await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toBeVisible();
     await expect(page.locator('.nav-link-new')).toHaveCount(0);
     await expect(page.locator('.hamburger.has-new')).toHaveCount(0);
     expect(state.seenCalls).toBe(1);
@@ -256,4 +277,26 @@ test('a super admin marks a student as joined in live classes', async ({ page })
   await expect(toggle).toBeChecked();
   expect(calls).toEqual([{ joined: true }]);
   await expect(page.locator('.student-chip').filter({ hasText: 'Can watch recorded sessions' })).toBeVisible();
+});
+
+test.describe('on a phone', () => {
+  const { defaultBrowserType: _browser, ...phone } = devices['iPhone 13'];
+  test.use(phone);
+  test('a Tencent recording opens in Tencent’s player, because its phone page breaks when embedded', async ({ page }) => {
+    await prepare(page);
+    await page.goto('/recorded-sessions?date=2026-11-28');
+    await expect(page.locator('iframe')).toHaveCount(0);
+    const play = page.getByRole('link', { name: /Play recording/ });
+    await expect(play).toHaveAttribute('href', session.videoUrl);
+    await expect(play).toHaveAttribute('target', '_blank');
+    await expect(page.getByText('8890', { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    await page.locator('.recording-watch').screenshot({ path: 'test-results/recordings-phone-tencent.png' });
+  });
+  test('YouTube still plays inside the page on a phone', async ({ page }) => {
+    const state = await prepare(page);
+    state.sessions = [{ ...session, videoUrl: 'https://youtu.be/abcdefghijk', passcode: '' }];
+    await page.goto('/recorded-sessions?date=2026-11-28');
+    await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/abcdefghijk/);
+  });
 });

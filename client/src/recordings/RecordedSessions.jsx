@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { apiJson } from '../lib/apiClient';
 import { useInitialLoad } from '../navigation/pageLoad';
 import RecordingCalendar from './RecordingCalendar';
-import RecordingLinkCard from './RecordingLinkCard';
+import RecordingPlayer from './RecordingPlayer';
 import { formatSessionDate, localDate, RECORDINGS_SEEN_EVENT } from './recordingMedia';
 import '../admin/SubscriptionManager.css';
 import './RecordedSessions.css';
@@ -39,9 +39,20 @@ export default function RecordedSessions() {
     return () => controller.abort();
   }, [attempt]);
 
-  const choose = value => setParams({ date: value });
+  // Picking a day with a recording brings its player into view (it sits below the calendar).
+  const scrollToPlayer = useRef(false);
+  const choose = value => {
+    scrollToPlayer.current = sessions.some(session => session.sessionDate === value);
+    setParams({ date: value }, { state: { keepScroll: true } });
+  };
+  useEffect(() => {
+    if (!scrollToPlayer.current) return;
+    scrollToPlayer.current = false;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelector('.recording-day-title')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }, [date, params]);
   return <main className="container access-manager recorded-sessions" aria-labelledby="recorded-sessions-title">
-    <header className="access-page-heading"><div><p className="access-eyebrow">Your classroom, replayed</p><h1 id="recorded-sessions-title">Recorded sessions</h1><p>Pick a class day on the calendar and open its recording link.</p></div></header>
+    <header className="access-page-heading"><div><p className="access-eyebrow">Your classroom, replayed</p><h1 id="recorded-sessions-title">Recorded sessions</h1><p>Pick a class day on the calendar to watch its recording here.</p></div></header>
     <div className="recording-toolbar">
       <button className="access-button" disabled={loading} onClick={() => setAttempt(value => value + 1)}>Refresh</button>
     </div>
@@ -50,12 +61,12 @@ export default function RecordedSessions() {
     {error ? <div className="access-feedback is-error" role="alert">{error}<button className="access-button" onClick={() => setAttempt(value => value + 1)}>Try again</button></div>
       : loading ? <p role="status">Loading recorded sessions…</p>
         : !visible.length ? <div className="recording-empty"><h2>{sessions.length ? 'No recordings for this date' : 'No recordings shared yet'}</h2><p>{sessions.length ? 'Days with a dot on the calendar have recordings.' : 'Class recordings will appear here after each live class.'}</p></div>
-          : <ul className="recording-link-list" aria-label={`Recordings for ${formatSessionDate(date)}`}>{visible.map(session => <li key={session._id}><RecordingLinkCard session={session} /></li>)}</ul>}
+          : <div className="recording-watch-list">{visible.map(session => <RecordingPlayer key={session._id} session={session} />)}</div>}
     {!loading && !error && recent.length > 0 && <section className="recording-recent" aria-labelledby="recent-recordings-title">
       <h2 id="recent-recordings-title">Recent recordings</h2>
       <ul>{recent.map(session => <li key={session._id}>
         <button type="button" className="access-link" aria-pressed={session.sessionDate === date} onClick={() => choose(session.sessionDate)}><span><time dateTime={session.sessionDate}>{formatSessionDate(session.sessionDate)}</time>{` · ${session.title}`}</span></button>
-        <a href={session.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${session.title} in a new tab`}>Open ↗</a>
+        <button type="button" className="recording-recent-watch" onClick={() => choose(session.sessionDate)} aria-label={`Watch ${session.title}`}>Watch ▶</button>
       </li>)}</ul>
     </section>}
   </main>;
