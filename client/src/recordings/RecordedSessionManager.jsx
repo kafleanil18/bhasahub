@@ -3,7 +3,7 @@ import { apiJson } from '../lib/apiClient';
 import { useInitialLoad } from '../navigation/pageLoad';
 import AccessDialog from '../admin/subscriptions/AccessDialog';
 import RecordingForm from './RecordingForm';
-import RecordingLinkCard from './RecordingLinkCard';
+import RecordingPlayer from './RecordingPlayer';
 import RecordingUploadKey from './RecordingUploadKey';
 import RecordingHowTo from './RecordingHowTo';
 import RecordingCalendar from './RecordingCalendar';
@@ -64,7 +64,7 @@ export default function RecordedSessionManager() {
     <h2 className="recording-day-title">{formatSessionDate(date)}</h2>
     {loadError ? <div className="access-feedback is-error" role="alert">{loadError}<button className="access-button" onClick={() => void load()}>Try again</button></div> : loading ? <p role="status">Loading recordings…</p> : !visible.length ? <div className="recording-empty"><h2>No recordings for this date</h2><p>Click this day on the calendar to paste a recording link.</p></div> : <ul className="recording-admin-list">{visible.map(session => <li key={session._id}><div><time dateTime={session.sessionDate}>{formatSessionDate(session.sessionDate)}</time><h2>{session.title}</h2><p>{audienceText(session)}{session.passcode ? ' · has passcode' : ''}{session.source === 'api' && <span className="recording-tag">VooV upload</span>}</p></div><div className="recording-row-actions"><button className="access-button" onClick={() => open('preview', session)}>Preview</button><button className="access-button is-primary" onClick={() => open('edit', session)} aria-label={`Edit ${session.title}`}>Edit & access</button><button className="access-link is-danger" onClick={() => open('delete', session)} aria-label={`Remove ${session.title}`}>Remove</button></div></li>)}</ul>}
     {dialog?.type === 'edit' && <RecordingForm session={dialog.session} initialDate={dialog.initialDate} students={students} busy={busy} error={error} onSave={save} onClose={close} />}
-    {dialog?.type === 'preview' && <AccessDialog title={dialog.session.title} description={formatSessionDate(dialog.session.sessionDate)} onClose={close}><p className="recording-help">This is how students see it.</p><RecordingLinkCard session={dialog.session} /></AccessDialog>}
+    {dialog?.type === 'preview' && <AccessDialog title={dialog.session.title} description={formatSessionDate(dialog.session.sessionDate)} onClose={close}><p className="recording-help">This is how students see it.</p><RecordingPlayer session={dialog.session} /></AccessDialog>}
     {dialog?.type === 'delete' && <AccessDialog title={`Remove ${dialog.session.title}?`} description="This removes the session from BhasaHub for every student. The original video stays on its video provider." busy={busy} onClose={close}>{error && <p role="alert">{error}</p>}<div className="access-dialog-actions"><button className="access-button" disabled={busy} onClick={close}>Cancel</button><button className="access-button is-destructive" disabled={busy} onClick={() => void remove()}>{busy ? 'Removing…' : 'Remove recording'}</button></div></AccessDialog>}
     <RecordingUploadKey />
   </section>;

@@ -43,6 +43,7 @@ request() { # method, path, [json body]
   case "$status" in
     200|201) return 0 ;;
     401) echo "The upload key was refused: it was replaced or turned off on the admin page." >&2; return 3 ;;
+    409) echo "That class day already has a recording (one per day). Replace it on the admin page, or send another --date." >&2; return 4 ;;
     *) echo "Upload failed (HTTP $status)." >&2; return 1 ;;
   esac
 }

@@ -52,23 +52,38 @@
   .recording-calendar-caption { padding-inline: 4px; }
 }
 
-/* Student recording links */
-.recording-link-list { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
-.recording-link-card { display: grid; gap: 12px; align-content: start; height: 100%; box-sizing: border-box; padding: 24px; border: 1px solid var(--line); border-left: 3px solid var(--jade); border-radius: 8px; background: var(--card); }
-.recording-link-card h3 { margin: 0; font-size: 19px; overflow-wrap: anywhere; }
-.recording-link-card .recording-description { margin: 0; }
-.recording-open { justify-self: start; text-decoration: none; }
-.recording-url { margin: 0; font-size: 13px; color: var(--mist); overflow-wrap: anywhere; }
-.recording-passcode { margin: 0; font-size: 15px; }
+/* Recording player (students and the superadmin preview) */
+.recording-day-title { scroll-margin-top: 96px; }
+.recording-watch-list { display: grid; gap: 24px; }
+.recording-watch { display: grid; gap: 12px; min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.recording-watch-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.recording-watch h3 { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
+.recording-frame { display: block; width: 100%; border: 0; border-radius: 8px; background: #111; }
+.recording-frame.is-video { aspect-ratio: 16 / 9; height: auto; }
+/* Tencent's page holds the video beside its minutes and transcript, so it needs real height. */
+.recording-frame.is-page { height: min(82vh, 860px); min-height: 520px; background: #fff; }
+.recording-watch .recording-description { margin: 0; }
+.recording-passcode { margin: 0; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
 .recording-passcode code, .recording-automation code, .recording-new-key code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--rice); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; overflow-wrap: anywhere; }
-.recording-link-card .recording-help:empty { display: none; }
+.recording-watch .recording-help:empty { display: none; }
+.access-dialog:has(.recording-watch) { width: min(1100px, calc(100vw - 32px)); max-width: calc(100vw - 32px); }
+.access-dialog .recording-watch { padding: 0; border: 0; }
 .recording-recent { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
 .recording-recent h2 { font-size: 20px; margin-bottom: 12px; }
 .recording-recent ul { list-style: none; padding: 0; margin: 0; }
 .recording-recent li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .recording-recent li button { text-align: left; overflow-wrap: anywhere; }
 .recording-recent li button[aria-pressed="true"] { font-weight: 700; }
-.recording-recent a { flex-shrink: 0; color: var(--jade); font-weight: 650; }
+.recording-recent-watch { flex-shrink: 0; border: 0; background: none; padding: 4px 0; color: var(--jade); font: inherit; font-weight: 650; cursor: pointer; }
+.recording-phone-play { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 12px; text-decoration: none; color: var(--ink); background: color-mix(in srgb, var(--jade) 12%, var(--card)); border: 1px solid var(--jade); }
+.recording-phone-play-icon { display: grid; place-items: center; flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: var(--jade); color: var(--card); font-size: 22px; padding-left: 4px; box-sizing: border-box; }
+.recording-phone-play strong { display: block; font-size: 18px; }
+.recording-phone-play small { display: block; margin-top: 4px; color: var(--mist); font-size: 13px; line-height: 1.5; }
+.recording-phone-play:focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; }
+@media (max-width: 767px) {
+  .recording-watch { padding: 12px; }
+  .recording-frame.is-page { height: 78vh; min-height: 480px; }
+}
 
 /* Superadmin: audience choice and automatic uploads */
 .recording-form .recording-radio { flex-direction: row; align-items: start; gap: 12px; cursor: pointer; }
@@ -81,7 +96,6 @@
 .recording-new-key { display: grid; gap: 8px; justify-items: start; padding: 16px; border-radius: 8px; border: 1px solid var(--jade); background: color-mix(in srgb, var(--jade) 6%, var(--card)); }
 @media (max-width: 767px) {
   .recording-automation { flex-direction: column; padding: 16px; }
-  .recording-link-card { padding: 16px; }
 }
 
 /* Superadmin: step-by-step help */

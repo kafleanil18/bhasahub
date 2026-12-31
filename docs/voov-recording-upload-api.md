@@ -6,13 +6,27 @@ only each recording's **share link** (and its passcode, if it has one).
 ## What students see
 
 *Recorded sessions* (`/recorded-sessions`) is open to students in live classes (see
-`server/utils/liveClassAccess.js`). The calendar marks days with recordings. Picking a day lists
-that day's recordings as cards, each with:
+`server/utils/liveClassAccess.js`). The calendar marks days with recordings; there is **one
+recording per class day** (the server refuses a second one for the same day). Picking a day
+scrolls to its player, and the recording **plays inside Xiao Ao**:
 
-- **Open recording ↗**, which opens the VooV link in a new tab
-- the link itself, **Copy link**, and the passcode with **Copy passcode** (if one was saved)
+- **Tencent Meeting / VooV links** (`meeting.tencent.com/crm/…`, `voovmeeting.com/…`) embed
+  Tencent's own recording page, which allows embedding. It has the video, timeline and AI
+  minutes, and Tencent keeps and streams the video. The player is tall (about 80% of the
+  screen) to fit that page.
+  **On phones** Tencent serves a phone layout that shrinks into a corner when embedded (tested on
+  iPhone and Android emulation, 31 Dec 2026), so phones get a large **▶ Play recording** button
+  that opens Tencent's own player instead (`isPhoneBrowser()` in `recordingMedia.js`). iPads get
+  Tencent's computer layout and play embedded.
+- **YouTube, Vimeo and Google Drive** links play in a 16:9 player; direct `.mp4`/`.webm` files
+  play in the browser's own player. Any other link shows **Open recording ↗** instead.
+- The passcode (if saved) shows above the player with **Copy**, and **Not playing? Open in a new
+  tab ↗** and **Copy link** stay under it as a fallback.
 
-Below the calendar, *Recent recordings* lists the latest five. With no `?date=` in the address,
+The embed rules are in `recordingEmbed()` in `client/src/recordings/recordingMedia.js`. We embed
+Tencent's page rather than its video file because the file links are signed and expire.
+
+Below the calendar, *Recent recordings* lists the latest five, each with **Watch ▶**. With no `?date=` in the address,
 the page opens on the latest day that has a recording.
 
 **New-recording highlight.** When recordings were added since the student last opened the page,
@@ -73,7 +87,7 @@ scripts/voov-recording-upload/xiaoao-upload-recording.sh \
 ```
 
 Exit codes: `0` saved (or already there), `1` refused or failed, `2` usage or setup problem,
-`3` key refused (replaced or turned off). curl retries network failures and temporary server errors (5xx, 429) up to three times.
+`3` key refused (replaced or turned off), `4` that day already has a recording. curl retries network failures and temporary server errors (5xx, 429) up to three times.
 
 ### API reference
 
@@ -95,6 +109,7 @@ Responses:
 - `200 { created: false, session }`: the same `externalId` or link was already uploaded, so
   retries are safe.
 - `400 { error }`: bad input.
+- `409 { error, code: 'DAY_TAKEN' }`: that class day already has a different recording (one per day).
 - `401`: missing, wrong, replaced or revoked key.
 - `429`: more than 60 requests in 15 minutes.
 

@@ -104,8 +104,13 @@ router.delete('/ingest-key', async (req, res) => {
   res.json({ active: false });
 });
 
+// One recording per class day (the current plan): a second one for the same day is refused.
+const DAY_TAKEN = { error: 'This day already has a recording. Edit that one instead, or pick another day.', code: 'DAY_TAKEN' };
+const dayTaken = (sessionDate, exceptId) => RecordedSession.exists({ sessionDate, ...(exceptId ? { _id: { $ne: exceptId } } : {}) });
+
 router.post('/', async (req, res) => {
   const input = await readInput(req.body || {});
+  if (await dayTaken(input.sessionDate)) return res.status(409).json(DAY_TAKEN);
   const session = await RecordedSession.create({ ...input, createdBy: req.user.id });
   logActivity(req, { action: 'create', resourceType: 'recorded-session', resourceId: session._id, label: `${session.title} (${audienceLabel(input)})` });
   res.status(201).json(session);
@@ -113,6 +118,7 @@ router.post('/', async (req, res) => {
 router.put('/:id', async (req, res) => {
   if (!validId(req.params.id)) return res.status(404).json({ error: 'Recording not found' });
   const input = await readInput(req.body || {});
+  if (await dayTaken(input.sessionDate, req.params.id)) return res.status(409).json(DAY_TAKEN);
   const session = await RecordedSession.findByIdAndUpdate(req.params.id, { $set: input }, { new: true, runValidators: true });
   if (!session) return res.status(404).json({ error: 'Recording not found' });
   logActivity(req, { action: 'update', resourceType: 'recorded-session', resourceId: session._id, label: `${session.title} (${audienceLabel(input)})` });

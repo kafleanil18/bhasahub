@@ -22,7 +22,7 @@ export default function RecordingForm({ session, initialDate, students, busy, er
     <form className="recording-form" onSubmit={submit}>
       <fieldset disabled={busy} className="recording-form-fields">
         <label>Recording link<input required type="url" maxLength={2048} value={form.videoUrl} onChange={event => update('videoUrl', event.target.value)} placeholder="https://voovmeeting.com/v2/cloud-record/share?id=…" aria-describedby="recording-link-help" /></label>
-        <p id="recording-link-help" className="recording-help">In VooV, open Recordings, choose the cloud recording, click Share and copy the link. Any HTTPS link works (YouTube, Google Drive…), but students always get it as a link to open.</p>
+        <p id="recording-link-help" className="recording-help">In VooV, open Recordings, choose the cloud recording, click Share and copy the link (it looks like https://meeting.tencent.com/crm/…). Students watch it right here on Xiao Ao. YouTube, Vimeo and Google Drive links play here too. One recording per class day.</p>
         <label>Passcode <span className="recording-optional">(optional, if the VooV share link has one)</span><input maxLength={64} value={form.passcode} onChange={event => update('passcode', event.target.value)} autoComplete="off" /></label>
         <label>Session title<input required maxLength={160} value={form.title} onChange={event => update('title', event.target.value)} placeholder="e.g. HSK 1 · Greetings & People" /></label>
         <label>Class date<input required type="date" value={form.sessionDate} onChange={event => update('sessionDate', event.target.value)} /></label>
