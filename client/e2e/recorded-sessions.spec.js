@@ -94,6 +94,50 @@ test('on a phone, picking a day with a recording scrolls down to its player', as
   await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toBeInViewport();
 });
 
+const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+test('Today with no recording scrolls to today on the calendar', async ({ page }) => {
+  await prepare(page);
+  await page.setViewportSize({ width: 390, height: 640 });
+  await page.goto('/recorded-sessions?date=2026-11-28');
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.getByRole('button', { name: 'Today', exact: true }).click();
+  const cell = page.locator(`.recording-calendar [data-date="${todayKey()}"]`);
+  await expect(cell).toBeInViewport();
+  await expect(cell).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => cell.evaluate(el => { const r = el.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2) < 120; })).toBe(true);
+});
+
+test('Today with a recording scrolls to its player', async ({ page }) => {
+  const state = await prepare(page);
+  state.sessions = [{ ...session, sessionDate: todayKey() }];
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/recorded-sessions?date=2026-11-28');
+  await page.getByRole('button', { name: 'Today', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('.recording-day-title').getBoundingClientRect().top))).toBeLessThan(140);
+  await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toBeInViewport();
+});
+
+test('Today scrolls to today on the calendar when there is no recording, and to the player when there is', async ({ page }) => {
+  const state = await prepare(page);
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto('/recorded-sessions?date=2026-11-28');
+  const today = await page.evaluate(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
+  // No recording today: today's square comes into view, and the page does not jump to the top.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.getByRole('button', { name: 'Today', exact: true }).click();
+  await expect(page.locator(`[data-date="${today}"]`)).toBeInViewport();
+  await expect(page.locator(`[data-date="${today}"]`)).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  // With a recording today: the player comes into view.
+  state.sessions.push({ ...session, _id: '777777777777777777777777', title: 'Today’s class', sessionDate: today });
+  await page.getByRole('button', { name: 'Refresh' }).click();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.getByRole('button', { name: 'Today', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('.recording-day-title').getBoundingClientRect().top))).toBeLessThan(140);
+  await expect(page.locator('iframe[title="Recording: Today’s class"]')).toBeInViewport();
+});
+
 test('recordings have a retry state', async ({ page }) => {
   const state = await prepare(page); state.failList = true;
   await page.goto('/recorded-sessions?date=2026-11-28');

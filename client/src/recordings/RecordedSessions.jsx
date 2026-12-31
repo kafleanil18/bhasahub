@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { apiJson } from '../lib/apiClient';
 import { useInitialLoad } from '../navigation/pageLoad';
@@ -39,18 +39,19 @@ export default function RecordedSessions() {
     return () => controller.abort();
   }, [attempt]);
 
-  // Picking a day with a recording brings its player into view (it sits below the calendar).
-  const scrollToPlayer = useRef(false);
+  // After picking a day (including Today): a day with a recording scrolls to its player; a day
+  // without one scrolls to that day on the calendar. A counter, so picking the same day again works.
+  const [scrollRequest, setScrollRequest] = useState(null);
   const choose = value => {
-    scrollToPlayer.current = sessions.some(session => session.sessionDate === value);
     setParams({ date: value }, { state: { keepScroll: true } });
+    setScrollRequest(previous => ({ date: value, player: sessions.some(session => session.sessionDate === value), count: (previous?.count || 0) + 1 }));
   };
   useEffect(() => {
-    if (!scrollToPlayer.current) return;
-    scrollToPlayer.current = false;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelector('.recording-day-title')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  }, [date, params]);
+    if (!scrollRequest) return;
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    if (scrollRequest.player) document.querySelector('.recording-day-title')?.scrollIntoView({ behavior, block: 'start' });
+    else document.querySelector(`.recording-calendar [data-date="${scrollRequest.date}"]`)?.scrollIntoView({ behavior, block: 'center' });
+  }, [scrollRequest]);
   return <main className="container access-manager recorded-sessions" aria-labelledby="recorded-sessions-title">
     <header className="access-page-heading"><div><p className="access-eyebrow">Your classroom, replayed</p><h1 id="recorded-sessions-title">Recorded sessions</h1><p>Pick a class day on the calendar to watch its recording here.</p></div></header>
     <div className="recording-toolbar">
