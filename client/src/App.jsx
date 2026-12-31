@@ -14,11 +14,13 @@ import { useState, useEffect, useCallback, useRef, lazy, startTransition, Suspen
 import './home.css';
 import './flag-theme.css';
 import './styles/burgundy-theme.css';
+import './styles/new-recordings.css';
 import { forgetPushDevice } from './pwa/usePushReminders';
 import InkLoader from './components/InkLoader';
 import usePracticeTimer from './dashboard/practiceTimer';
 import { clearIdleSession, markActive, clearIdleSignOutNotice, hasIdleSignOutNotice, rememberIdleSignOut, useIdleSignOut } from './auth/idleSession';
 import { apiFetch, SESSION_EXPIRED_EVENT } from './lib/apiClient';
+import { RECORDINGS_SEEN_EVENT } from './recordings/recordingMedia';
 
 const NO_ATTENTION = { feedback: [], testimonials: [], access: [], plans: [] };
 const ChangePassword = lazy(() => import('./auth/ChangePassword'));
@@ -72,6 +74,8 @@ function AppContent() {
   const freePaper = useFreePaper();
   const NO_ACCESS = { loaded: false, courses: false, practice: false, recorded: false };
   const [studentAccess, setStudentAccess] = useState(NO_ACCESS);
+  // Recordings added since the student last opened Recorded sessions; the header link lights up.
+  const [newRecordings, setNewRecordings] = useState(0);
   const [adminSidebarOpen, setAdminSidebarOpen] = useState(false);
   const [desktopAdminNavigation, setDesktopAdminNavigation] = useState(() => window.matchMedia('(min-width: 1100px)').matches);
   const [darkMode, setDarkMode] = useState(localStorage.getItem('theme') !== 'light');
@@ -188,13 +192,13 @@ function AppContent() {
 
   const loadMyAccess = () => {
     const t = localStorage.getItem('token');
-    if (!t) { setMyAccessDays(null); setHasLifetimeAccess(false); setStudentAccess(NO_ACCESS); return; }
+    if (!t) { setMyAccessDays(null); setHasLifetimeAccess(false); setStudentAccess(NO_ACCESS); setNewRecordings(0); return; }
     // null when a list couldn't load, so a failed check never locks a student out.
     const load = path => apiFetch(window.API_BASE_URL + path)
       .then(res => (res.ok ? res.json() : null)).then(data => (Array.isArray(data) ? data : null)).catch(() => null);
     // Paid access plus a free week from an approved access request.
     // Recorded sessions: only for students in live classes (paid at checkout, or marked joined).
-    const recordedAccess = user?.role === 'student' ? apiFetch(window.API_BASE_URL + '/api/recorded-sessions/access').then(res => (res.ok ? res.json() : null)).then(data => (data ? !!data.allowed : false)).catch(() => false) : Promise.resolve(false);
+    const recordedAccess = user?.role === 'student' ? apiFetch(window.API_BASE_URL + '/api/recorded-sessions/access').then(res => (res.ok ? res.json() : null)).then(data => { setNewRecordings(data?.allowed ? data.unseen || 0 : 0); return data ? !!data.allowed : false; }).catch(() => false) : Promise.resolve(false);
     Promise.all([load('/api/subscriptions/my'), load('/api/access-requests/my'), recordedAccess])
       .then(([subsOrNull, requestsOrNull, recorded]) => {
         const subs = subsOrNull || [];
@@ -213,6 +217,24 @@ function AppContent() {
       })
       .catch(() => { setMyAccessDays(null); setHasLifetimeAccess(false); setStudentAccess({ loaded: true, courses: true, practice: true, recorded: false }); });
   };
+
+  // Check again for new recordings when the student comes back to the tab (at most every 2 minutes),
+  // and clear the highlight as soon as they open Recorded sessions.
+  useEffect(() => {
+    if (user?.role !== 'student' || !studentAccess.recorded) return undefined;
+    let last = Date.now();
+    const recheck = () => {
+      if (document.visibilityState !== 'visible' || Date.now() - last < 120000) return;
+      last = Date.now();
+      apiFetch(window.API_BASE_URL + '/api/recorded-sessions/access').then(res => (res.ok ? res.json() : null))
+        .then(data => { if (data) setNewRecordings(data.allowed ? data.unseen || 0 : 0); }).catch(() => {});
+    };
+    const seen = () => setNewRecordings(0);
+    window.addEventListener('focus', recheck);
+    document.addEventListener('visibilitychange', recheck);
+    window.addEventListener(RECORDINGS_SEEN_EVENT, seen);
+    return () => { window.removeEventListener('focus', recheck); document.removeEventListener('visibilitychange', recheck); window.removeEventListener(RECORDINGS_SEEN_EVENT, seen); };
+  }, [user?.role, studentAccess.recorded]);
 
   const loadAdminNotificationCounts = useCallback(() => {
     const token = localStorage.getItem('token');
@@ -336,7 +358,7 @@ function AppContent() {
     {showTestAccessPrompt && user && <Suspense fallback={null}><TestAccessPrompt user={user} onClose={closeTestAccessPrompt} onStartTour={startStudioTour} /></Suspense>}
     {showStudioTour && <Suspense fallback={null}><StudioTour onClose={closeStudioTour} user={user} /></Suspense>}
     {showTestimonial && <TestimonialModal user={user} onClose={() => { setShowTestimonial(false); loadTestimonials(); }} />}
-    <SiteHeader showAboutUs={aboutUsVisible} hidePricing={user?.role === 'student' && hasLifetimeAccess} studentAccess={studentAccess} adminSidebarOpen={adminSidebarOpen} attention={attention} darkMode={darkMode} goHome={goHome} handleLogout={handleLogout} hideForAuth={['/sign-in', '/register', '/reset-password'].includes(location.pathname)} isAdmin={isAdmin} isSuperAdmin={isSuperAdmin} mobileMenuOpen={mobileMenuOpen} myAccessDays={myAccessDays} openLogin={openLogin} pendingAccessRequestsCount={pendingAccessRequestsCount} pendingTestimonialsCount={pendingTestimonialsCount} setAdminSidebarOpen={value => { if (!adminArea) navigate('/admin'); setAdminSidebarOpen(value); }} setDarkMode={setDarkMode} setMobileMenuOpen={setMobileMenuOpen} onNavigate={navigate} setShowChangePassword={setShowChangePassword} setShowUserMenu={setShowUserMenu} showUserMenu={showUserMenu} unreadFeedbackCount={unreadFeedbackCount} user={user} />
+    <SiteHeader showAboutUs={aboutUsVisible} hidePricing={user?.role === 'student' && hasLifetimeAccess} studentAccess={studentAccess} newRecordings={newRecordings} adminSidebarOpen={adminSidebarOpen} attention={attention} darkMode={darkMode} goHome={goHome} handleLogout={handleLogout} hideForAuth={['/sign-in', '/register', '/reset-password'].includes(location.pathname)} isAdmin={isAdmin} isSuperAdmin={isSuperAdmin} mobileMenuOpen={mobileMenuOpen} myAccessDays={myAccessDays} openLogin={openLogin} pendingAccessRequestsCount={pendingAccessRequestsCount} pendingTestimonialsCount={pendingTestimonialsCount} setAdminSidebarOpen={value => { if (!adminArea) navigate('/admin'); setAdminSidebarOpen(value); }} setDarkMode={setDarkMode} setMobileMenuOpen={setMobileMenuOpen} onNavigate={navigate} setShowChangePassword={setShowChangePassword} setShowUserMenu={setShowUserMenu} showUserMenu={showUserMenu} unreadFeedbackCount={unreadFeedbackCount} user={user} />
     <StudioSaveStatus />
     {expiredNotice && !user && <div className="idle-notice" role="status">
       <span>Your sign-in has ended, for example because the password was changed. Please sign in again.</span>

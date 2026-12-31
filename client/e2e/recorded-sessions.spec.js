@@ -4,7 +4,7 @@ const session = { _id: '555555555555555555555555', title: 'Greetings & People', 
 const students = [{ _id: 'student-1', name: 'Sita', email: 'sita@example.com' }, { _id: 'student-2', name: 'Ram', email: 'ram@example.com' }];
 // `inLiveClasses`: the student paid for live classes or was marked joined, so recordings are open.
 async function prepare(page, role = 'student', { inLiveClasses = true } = {}) {
-  const state = { sessions: [{ ...session }], failList: false, calls: [], key: { active: false } };
+  const state = { sessions: [{ ...session }], failList: false, calls: [], key: { active: false }, unseen: 0, seenCalls: 0 };
   await page.addInitScript(role => {
     if (window.top !== window.self) return;
     localStorage.setItem('token', 'fixture');
@@ -13,7 +13,8 @@ async function prepare(page, role = 'student', { inLiveClasses = true } = {}) {
   await page.route('https://**/*', route => route.abort());
   await page.route('**/api/**', route => {
     const url = new URL(route.request().url()); const path = url.pathname; const method = route.request().method();
-    if (path === '/api/recorded-sessions/access') return route.fulfill({ json: { allowed: inLiveClasses, granted: inLiveClasses, paidUntil: null } });
+    if (path === '/api/recorded-sessions/access') return route.fulfill({ json: { allowed: inLiveClasses, granted: inLiveClasses, paidUntil: null, unseen: inLiveClasses ? state.unseen : 0 } });
+    if (path === '/api/recorded-sessions/seen') { state.seenCalls += 1; state.unseen = 0; return route.fulfill({ json: { unseen: 0 } }); }
     if (path === '/api/recorded-sessions/students') return route.fulfill({ json: students });
     if (path === '/api/recorded-sessions/mine') {
       if (state.failList) return route.fulfill({ status: 500, json: { error: 'Could not load recordings' } });
@@ -192,6 +193,45 @@ test('students in live classes see Recorded sessions in the header', async ({ pa
   await page.goto('/pricing');
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Recorded sessions' }).click();
   await expect(page).toHaveURL(/\/recorded-sessions$/);
+});
+
+for (const theme of ['light', 'dark']) {
+  test(`new recordings light up the header link in ${theme} mode until the student opens them`, async ({ page }) => {
+    const state = await prepare(page, 'student'); state.unseen = 2;
+    await page.addInitScript(value => localStorage.setItem('theme', value), theme);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/pricing');
+    const nav = page.getByRole('navigation', { name: 'Main navigation' });
+    const link = nav.getByRole('button', { name: 'Recorded sessions, 2 new recordings' });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveClass(/nav-link-new/);
+    await expect(link).toContainText('2 new');
+    // The highlight must stand out from the other links and keep readable text in this theme.
+    const look = await link.evaluate(el => { const style = getComputedStyle(el); const other = el.parentElement.querySelector('.nav-link:not(.nav-link-new)'); return { color: style.color, border: style.borderTopColor, otherColor: getComputedStyle(other).color }; });
+    expect(look.color).not.toBe(look.otherColor);
+    expect(look.border).not.toBe('rgba(0, 0, 0, 0)');
+    await page.locator('.site-header').screenshot({ path: `test-results/new-recordings-${theme}-desktop.png` });
+    await page.setViewportSize({ width: 390, height: 800 });
+    await expect(page.locator('.hamburger.has-new')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Toggle navigation menu, new recorded sessions' })).toBeVisible();
+    await page.locator('.site-header').screenshot({ path: `test-results/new-recordings-${theme}-mobile.png` });
+    await page.locator('.hamburger').click();
+    await page.screenshot({ path: `test-results/new-recordings-${theme}-menu.png` });
+    await link.click();
+    await expect(page).toHaveURL(/\/recorded-sessions/);
+    await expect(page.getByRole('link', { name: 'Open recording ↗' })).toBeVisible();
+    await expect(page.locator('.nav-link-new')).toHaveCount(0);
+    await expect(page.locator('.hamburger.has-new')).toHaveCount(0);
+    expect(state.seenCalls).toBe(1);
+  });
+}
+
+test('without new recordings the header link looks like the others', async ({ page }) => {
+  await prepare(page, 'student');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/pricing');
+  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Recorded sessions', exact: true })).toBeVisible();
+  await expect(page.locator('.nav-link-new, .hamburger.has-new')).toHaveCount(0);
 });
 
 test('a super admin marks a student as joined in live classes', async ({ page }) => {

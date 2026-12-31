@@ -19,6 +19,8 @@ const userSchema = new mongoose.Schema(
     // Ticked by a super admin when a student has joined live classes: opens Recorded sessions
     // (see utils/liveClassAccess.js, which also counts live classes paid for at checkout).
     liveClassAccess: { type: Boolean, default: false },
+    // When the student last opened Recorded sessions; newer recordings light up the header link.
+    recordingsSeenAt: { type: Date, default: null },
     authProvider: { type: String, enum: ['local', 'google'], default: 'local' },
     // Missing on legacy accounts; only new local registrations are explicitly unverified.
     emailVerified: { type: Boolean },

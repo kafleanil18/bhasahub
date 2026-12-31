@@ -24,10 +24,21 @@ const liveClassOnly = async (req, res, next) => {
   catch { return res.status(500).json({ error: 'Could not check your access' }); }
 };
 
-// GET /api/recorded-sessions/access — student: whether Recorded sessions is open to them.
+// GET /api/recorded-sessions/access — student: whether Recorded sessions is open to them, and
+// `unseen`: how many recordings were added since they last opened the page (0 when locked).
 router.get('/access', studentOnly, async (req, res) => {
-  try { res.json(await liveClassStatus(req.user.id)); }
-  catch { res.status(500).json({ error: 'Could not check your access' }); }
+  try {
+    const [status, user] = await Promise.all([liveClassStatus(req.user.id), User.findById(req.user.id).select('recordingsSeenAt').lean()]);
+    const since = user?.recordingsSeenAt;
+    const unseen = status.allowed ? await RecordedSession.countDocuments({ ...visibleTo(req.user.id), ...(since ? { createdAt: { $gt: since } } : {}) }) : 0;
+    res.json({ ...status, unseen });
+  } catch { res.status(500).json({ error: 'Could not check your access' }); }
+});
+
+// POST /api/recorded-sessions/seen — student opened the page, so nothing is new any more.
+router.post('/seen', studentOnly, liveClassOnly, async (req, res) => {
+  await User.updateOne({ _id: req.user.id }, { $set: { recordingsSeenAt: new Date() } });
+  res.json({ unseen: 0 });
 });
 
 router.get('/mine', studentOnly, liveClassOnly, async (req, res) => {

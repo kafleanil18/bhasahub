@@ -1,0 +1,68 @@
+/* The header's Recorded sessions link while a student has recordings they haven't opened yet.
+   Loaded after the theme files. Light mode's header is black with the flag yellow; dark mode's is
+   burgundy with gold. */
+:root .site-header .nav-link.nav-link-new {
+  --new-accent: var(--flag-yellow, #ffde00);
+  --new-on-accent: #161616;
+  position: relative;
+  color: var(--new-accent);
+  font-weight: 650;
+  border-color: var(--new-accent);
+  background: color-mix(in srgb, var(--new-accent) 14%, transparent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--new-accent) 55%, transparent);
+  animation: nav-new-glow 2.4s ease-out infinite;
+}
+:root .site-header .nav-link.nav-link-new:hover,
+:root .site-header .nav-link.nav-link-new:focus-visible {
+  color: var(--new-accent);
+  background: color-mix(in srgb, var(--new-accent) 24%, transparent);
+}
+:root.dark .site-header .nav-link.nav-link-new,
+:root.dark .site-header .nav-link.nav-link-new:hover,
+:root.dark .site-header .nav-link.nav-link-new:focus-visible {
+  --new-accent: var(--burgundy-gold, #d5a64a);
+  --new-on-accent: var(--burgundy-canvas, #180809);
+  color: var(--burgundy-champagne, #f1d69c);
+}
+:root.dark .site-header .nav-link.nav-link-new { background: color-mix(in srgb, var(--new-accent) 16%, transparent); }
+:root.dark .site-header .nav-link.nav-link-new:hover { background: color-mix(in srgb, var(--new-accent) 26%, transparent); }
+
+.nav-new-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--new-on-accent);
+  background: var(--new-accent);
+}
+
+/* The menu button gets a dot while the link is tucked away in the menu (narrow screens). */
+.hamburger.has-new { position: relative; }
+.hamburger.has-new::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--flag-yellow, #ffde00);
+  border: 2px solid #161616;
+}
+:root.dark .hamburger.has-new::after {
+  background: var(--burgundy-gold, #d5a64a);
+  border-color: var(--burgundy-canvas, #180809);
+}
+
+@keyframes nav-new-glow {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--new-accent) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--new-accent) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .site-header .nav-link.nav-link-new { animation: none; }
+}

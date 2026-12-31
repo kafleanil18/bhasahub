@@ -44,10 +44,11 @@ function NavMenu({ id, label, icon, pages, wide = false, onNavigate }) {
   </div>;
 }
 
-export default function SiteHeader({ showAboutUs = false, hidePricing = false, studentAccess = { loaded: false, courses: false, practice: false, recorded: false }, adminSidebarOpen, attention, darkMode, goHome, handleLogout, hideForAuth = false, isAdmin, isSuperAdmin, mobileMenuOpen, myAccessDays, openLogin, pendingAccessRequestsCount, pendingTestimonialsCount, setAdminSidebarOpen, setDarkMode, setMobileMenuOpen, onNavigate, setShowChangePassword, setShowUserMenu, showUserMenu, unreadFeedbackCount, user }) {
+export default function SiteHeader({ showAboutUs = false, hidePricing = false, studentAccess = { loaded: false, courses: false, practice: false, recorded: false }, newRecordings = 0, adminSidebarOpen, attention, darkMode, goHome, handleLogout, hideForAuth = false, isAdmin, isSuperAdmin, mobileMenuOpen, myAccessDays, openLogin, pendingAccessRequestsCount, pendingTestimonialsCount, setAdminSidebarOpen, setDarkMode, setMobileMenuOpen, onNavigate, setShowChangePassword, setShowUserMenu, showUserMenu, unreadFeedbackCount, user }) {
   // Students see My Courses with course access (a plan or course subscription) and My Progress with
   // practice access (that, or a free week). With course access, My Courses replaces HSK courses.
   const student = user?.role === 'student';
+  const hasNewRecordings = !!student && studentAccess.recorded && newRecordings > 0;
   const showMyCourses = !student || studentAccess.courses;
   const showMyProgress = !student || studentAccess.practice;
   const showHskCourses = !(student && studentAccess.courses);
@@ -151,9 +152,11 @@ export default function SiteHeader({ showAboutUs = false, hidePricing = false, s
                   </button>}
 
                   {/* Only students in live classes (paid at checkout, or marked joined) see recordings. */}
-                  {student && studentAccess.recorded && <button className="nav-link" onClick={() => { setMobileMenuOpen(false); onNavigate('/recorded-sessions'); }}>
+                  {/* Lit up while there are recordings the student hasn't seen (cleared when they open the page). */}
+                  {student && studentAccess.recorded && <button className={`nav-link${hasNewRecordings ? ' nav-link-new' : ''}`} aria-label={hasNewRecordings ? `Recorded sessions, ${newRecordings} new ${newRecordings === 1 ? 'recording' : 'recordings'}` : undefined} onClick={() => { setMobileMenuOpen(false); onNavigate('/recorded-sessions'); }}>
                     <svg className="nav-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
                     <span>Recorded sessions</span>
+                    {hasNewRecordings && <span className="nav-new-badge" aria-hidden="true">{newRecordings === 1 ? 'New' : `${newRecordings > 9 ? '9+' : newRecordings} new`}</span>}
                   </button>}
                   {showMyProgress && <button className="nav-link" onClick={() => { setMobileMenuOpen(false); onNavigate('/progress'); }}>
                     <svg className="nav-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -382,9 +385,9 @@ export default function SiteHeader({ showAboutUs = false, hidePricing = false, s
               )}
             </button>
             <button
-              className={`hamburger ${mobileMenuOpen ? 'is-open' : ''}`}
+              className={`hamburger ${mobileMenuOpen ? 'is-open' : ''}${hasNewRecordings && !mobileMenuOpen ? ' has-new' : ''}`}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle navigation menu"
+              aria-label={hasNewRecordings ? 'Toggle navigation menu, new recorded sessions' : 'Toggle navigation menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="site-navigation"
             >

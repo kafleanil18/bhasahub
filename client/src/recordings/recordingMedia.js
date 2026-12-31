@@ -5,3 +5,5 @@ export function localDate() {
 export function formatSessionDate(value) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: 'long' }).format(new Date(`${value}T12:00:00`));
 }
+// Sent when a student opens Recorded sessions, so the header stops highlighting new recordings.
+export const RECORDINGS_SEEN_EVENT = 'xiaoao:recordings-seen';

@@ -15,6 +15,15 @@ that day's recordings as cards, each with:
 Below the calendar, *Recent recordings* lists the latest five. With no `?date=` in the address,
 the page opens on the latest day that has a recording.
 
+**New-recording highlight.** When recordings were added since the student last opened the page,
+the header's *Recorded sessions* link glows (flag yellow in light mode, gold in dark mode) with a
+"New" or "2 new" badge. On narrow screens, where the link is inside the menu, the menu button also
+gets a dot. Opening the page clears it (`POST /api/recorded-sessions/seen` saves
+`User.recordingsSeenAt`). `GET /api/recorded-sessions/access` returns the count as `unseen`, and
+the app checks again when the student comes back to the tab (at most every two minutes). A
+recording counts as new by when it was added, so changing who can watch an old one does not light
+it up again.
+
 A student sees a recording when they are in live classes **and** either:
 
 - its audience is **All live-class students** (`audience: 'live-class'`), or
