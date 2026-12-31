@@ -39,40 +39,105 @@ async function prepare(page, role = 'student', { inLiveClasses = true } = {}) {
   return state;
 }
 
-test('student chooses a date and gets the recording as a plain link', async ({ page }) => {
+// Wait for the calendar's shrink animation to end before measuring the layout.
+const settled = page => page.waitForFunction(() => document.getAnimations().every(animation => animation.playState !== 'running'));
+
+test('the calendar comes first; a recorded day opens its video with the calendar shrunk to the right', async ({ page }) => {
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   await prepare(page);
-  await page.goto('/recorded-sessions?date=2026-11-28');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/recorded-sessions');
   await expect(page.getByRole('heading', { name: 'Recorded sessions', exact: true })).toBeVisible();
-  // The Tencent recording plays right here, not in a new tab.
+  // It opens on the month of the latest recording, with no video yet.
+  await expect(page.getByRole('heading', { name: 'November 2026', exact: true })).toBeVisible();
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await page.screenshot({ path: 'test-results/recordings-calendar.png', fullPage: true });
+  // A day without a recording does nothing at all.
+  const empty = page.locator('[data-date="2026-11-27"]');
+  await expect(empty).toHaveAttribute('aria-disabled', 'true');
+  await page.evaluate(() => window.scrollTo(0, 200));
+  const before = await page.evaluate(() => scrollY);
+  await empty.click({ force: true });
+  await expect(page).toHaveURL(/\/recorded-sessions$/);
+  await expect(page.locator('iframe')).toHaveCount(0);
+  expect(await page.evaluate(() => scrollY)).toBe(before);
+  // A recorded day opens its video, which takes most of the page.
+  await page.locator('[data-date="2026-11-28"]').click();
+  await expect(page).toHaveURL(/date=2026-11-28/);
   const player = page.locator('iframe[title="Recording: Greetings & People"]');
   await expect(player).toHaveAttribute('src', session.videoUrl);
-  expect((await player.boundingBox()).height).toBeGreaterThan(500);
+  await expect(page.locator('.recording-calendar')).toHaveCount(0);
+  const back = page.getByRole('button', { name: /Close the video and go back to the calendar/ });
+  await settled(page);
+  const [video, mini] = [await player.boundingBox(), await back.boundingBox()];
+  expect(video.height).toBeGreaterThan(560);
+  expect(video.width).toBeGreaterThan(1440 * 0.7);
+  expect(mini.x).toBeGreaterThan(video.x + video.width);
   await expect(page.getByText('8890', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Not playing? Open in a new tab ↗' })).toHaveAttribute('href', session.videoUrl);
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-  await page.locator('[data-date="2026-11-27"]').click();
-  await expect(page.getByText('No recordings for this date', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Not playing? Open in a new tab' })).toHaveAttribute('href', session.videoUrl);
+  await expect(page.locator('.recording-watch h3')).toBeFocused();
+  await page.screenshot({ path: 'test-results/recordings-watching-desktop.png' });
+  // Clicking the small calendar closes the video and brings the calendar back.
+  await back.click();
   await expect(page.locator('iframe')).toHaveCount(0);
-  // The recent list gets students back to it in one click.
+  await expect(page).toHaveURL(/\/recorded-sessions$/);
+  await expect(page.locator('[data-date="2026-11-28"]')).toBeFocused();
+  // The recent list opens a video in one click; Escape and the browser's Back button close it.
   await page.getByRole('button', { name: 'Watch Greetings & People' }).click();
-  await expect(page).toHaveURL(/date=2026-11-28/);
   await expect(player).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('iframe')).toHaveCount(0);
+  await page.locator('[data-date="2026-11-28"]').click();
+  await expect(player).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('iframe')).toHaveCount(0);
   for (const width of [320, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
   }
-  await page.screenshot({ path: 'test-results/recordings-desktop.png', fullPage: true });
-  await page.setViewportSize({ width: 320, height: 900 });
-  await page.screenshot({ path: 'test-results/recordings-mobile.png', fullPage: true });
+  await page.locator('[data-date="2026-11-28"]').click();
+  for (const width of [320, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+  }
   expect(errors).toEqual([]);
 });
 
-test('with no date chosen, students land on the latest recorded class', async ({ page }) => {
+test('Refresh video reloads only the player, not the page or the recordings list', async ({ page }) => {
   await prepare(page);
-  await page.goto('/recorded-sessions');
-  await expect(page.getByRole('heading', { level: 2, name: /November 28, 2026|28 November 2026/ })).toBeVisible();
+  let listLoads = 0;
+  page.on('request', request => { if (request.url().includes('/api/recorded-sessions/mine')) listLoads += 1; });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/recorded-sessions?date=2026-11-28');
+  const player = page.locator('iframe[title="Recording: Greetings & People"]');
+  await expect(player).toBeVisible();
+  const loadsBefore = listLoads;
+  await player.evaluate(frame => { frame.dataset.old = 'yes'; });
+  const refresh = page.getByRole('button', { name: 'Refresh the video player' });
+  await settled(page);
+  // It sits at the top, on the date's row, at the right edge of the video.
+  const [button, video] = [await refresh.boundingBox(), await player.boundingBox()];
+  expect(button.y + button.height).toBeLessThan(video.y);
+  expect(Math.abs(button.x + button.width - (video.x + video.width))).toBeLessThan(40);
+  await refresh.click();
+  await expect(player).toBeVisible();
+  await expect(player).not.toHaveAttribute('data-old', 'yes');
+  expect(listLoads).toBe(loadsBefore);
+  await expect(page).toHaveURL(/date=2026-11-28/);
+  await page.screenshot({ path: 'test-results/recordings-refresh-desktop.png' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(refresh).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: 'test-results/recordings-refresh-small.png' });
+});
+
+test('a link to a day with a recording opens it; a link to an empty day shows the calendar', async ({ page }) => {
+  await prepare(page);
+  await page.goto('/recorded-sessions?date=2026-11-28');
   await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toBeVisible();
+  await page.goto('/recorded-sessions?date=2026-10-02');
+  await expect(page.getByRole('heading', { name: 'October 2026', exact: true })).toBeVisible();
+  await expect(page.locator('iframe')).toHaveCount(0);
 });
 
 test('YouTube links play here too, and other links fall back to a new tab', async ({ page }) => {
@@ -80,62 +145,47 @@ test('YouTube links play here too, and other links fall back to a new tab', asyn
   state.sessions = [{ ...session, videoUrl: 'https://www.youtube.com/watch?v=abcdefghijk', passcode: '' }, { ...session, _id: '666666666666666666666666', sessionDate: '2026-11-27', title: 'Other site', videoUrl: 'https://example.com/class-7', passcode: '' }];
   await page.goto('/recorded-sessions?date=2026-11-28');
   await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/abcdefghijk?rel=0');
+  await page.getByRole('button', { name: /Close the video/ }).click();
   await page.locator('[data-date="2026-11-27"]').click();
   await expect(page.locator('iframe')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Open recording ↗' })).toHaveAttribute('href', 'https://example.com/class-7');
+  await expect(page.getByRole('link', { name: 'Open recording' })).toHaveAttribute('href', 'https://example.com/class-7');
 });
 
-test('on a phone, picking a day with a recording scrolls down to its player', async ({ page }) => {
+test('on a small screen the video opens the same way, with the calendar shrunk above it on the right', async ({ page }) => {
   await prepare(page);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/recorded-sessions?date=2026-11-27');
+  await page.goto('/recorded-sessions');
+  await page.locator('[data-date="2026-11-27"]').click({ force: true });
+  await expect(page.locator('iframe')).toHaveCount(0);
   await page.locator('[data-date="2026-11-28"]').click();
-  await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('.recording-day-title').getBoundingClientRect().top))).toBeLessThan(140);
-  await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toBeInViewport();
+  const player = page.locator('iframe[title="Recording: Greetings & People"]');
+  await expect(player).toBeVisible();
+  const back = page.getByRole('button', { name: /Close the video/ });
+  await expect(back).toBeInViewport();
+  await settled(page);
+  const [video, mini] = [await player.boundingBox(), await back.boundingBox()];
+  expect(mini.y + mini.height).toBeLessThanOrEqual(video.y + 1);
+  expect(mini.x + mini.width).toBeGreaterThan(390 - 40);
+  expect(video.width).toBeGreaterThan(330);
+  await page.screenshot({ path: 'test-results/recordings-watching-small.png' });
+  await back.click();
+  await expect(page.locator('.recording-calendar')).toBeVisible();
 });
 
 const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
-test('Today with no recording scrolls to today on the calendar', async ({ page }) => {
-  await prepare(page);
-  await page.setViewportSize({ width: 390, height: 640 });
-  await page.goto('/recorded-sessions?date=2026-11-28');
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await page.getByRole('button', { name: 'Today', exact: true }).click();
-  const cell = page.locator(`.recording-calendar [data-date="${todayKey()}"]`);
-  await expect(cell).toBeInViewport();
-  await expect(cell).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(() => cell.evaluate(el => { const r = el.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2) < 120; })).toBe(true);
-});
-
-test('Today with a recording scrolls to its player', async ({ page }) => {
+test('Today shows this month, and opens today’s video only if there is one', async ({ page }) => {
   const state = await prepare(page);
-  state.sessions = [{ ...session, sessionDate: todayKey() }];
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/recorded-sessions?date=2026-11-28');
+  const today = todayKey();
+  const monthName = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date());
+  await page.goto('/recorded-sessions?date=2026-10-02');
   await page.getByRole('button', { name: 'Today', exact: true }).click();
-  await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('.recording-day-title').getBoundingClientRect().top))).toBeLessThan(140);
-  await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toBeInViewport();
-});
-
-test('Today scrolls to today on the calendar when there is no recording, and to the player when there is', async ({ page }) => {
-  const state = await prepare(page);
-  await page.setViewportSize({ width: 390, height: 700 });
-  await page.goto('/recorded-sessions?date=2026-11-28');
-  const today = await page.evaluate(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
-  // No recording today: today's square comes into view, and the page does not jump to the top.
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.getByRole('button', { name: 'Today', exact: true }).click();
-  await expect(page.locator(`[data-date="${today}"]`)).toBeInViewport();
-  await expect(page.locator(`[data-date="${today}"]`)).toHaveAttribute('aria-pressed', 'true');
-  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
-  // With a recording today: the player comes into view.
+  await expect(page.getByRole('heading', { name: monthName, exact: true })).toBeVisible();
+  await expect(page.locator('iframe')).toHaveCount(0);
   state.sessions.push({ ...session, _id: '777777777777777777777777', title: 'Today’s class', sessionDate: today });
   await page.getByRole('button', { name: 'Refresh' }).click();
-  await page.evaluate(() => window.scrollTo(0, 0));
   await page.getByRole('button', { name: 'Today', exact: true }).click();
-  await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('.recording-day-title').getBoundingClientRect().top))).toBeLessThan(140);
-  await expect(page.locator('iframe[title="Recording: Today’s class"]')).toBeInViewport();
+  await expect(page.locator('iframe[title="Recording: Today’s class"]')).toBeVisible();
 });
 
 test('recordings have a retry state', async ({ page }) => {
@@ -209,7 +259,7 @@ test('calendar supports month navigation, keyboard movement, and several recordi
   // Days saved before the one-per-day rule can still hold two; both play.
   await expect(page.locator('iframe')).toHaveCount(2);
   await expect(page.getByRole('heading', { level: 3, name: 'Evening revision' })).toBeVisible();
-  await page.locator('[data-date="2026-11-29"]').click();
+  await page.getByRole('button', { name: /Close the video/ }).click();
   await expect(page.locator('iframe')).toHaveCount(0);
 });
 
@@ -284,7 +334,7 @@ for (const theme of ['light', 'dark']) {
     await page.screenshot({ path: `test-results/new-recordings-${theme}-menu.png` });
     await link.click();
     await expect(page).toHaveURL(/\/recorded-sessions/);
-    await expect(page.locator('iframe[title="Recording: Greetings & People"]')).toBeVisible();
+    await expect(page.locator('.recording-calendar')).toBeVisible();
     await expect(page.locator('.nav-link-new')).toHaveCount(0);
     await expect(page.locator('.hamburger.has-new')).toHaveCount(0);
     expect(state.seenCalls).toBe(1);
@@ -334,7 +384,12 @@ test.describe('on a phone', () => {
     await expect(play).toHaveAttribute('href', session.videoUrl);
     await expect(play).toHaveAttribute('target', '_blank');
     await expect(page.getByText('8890', { exact: true })).toBeVisible();
+    // The play mark is a drawn icon that follows the theme, not an emoji.
+    await expect(play.locator('svg')).toBeVisible();
+    await expect(play).not.toContainText('▶');
+    await expect(page.getByRole('button', { name: /Close the video/ })).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+    await page.screenshot({ path: 'test-results/recordings-phone-watching.png' });
     await page.locator('.recording-watch').screenshot({ path: 'test-results/recordings-phone-tencent.png' });
   });
   test('YouTube still plays inside the page on a phone', async ({ page }) => {
