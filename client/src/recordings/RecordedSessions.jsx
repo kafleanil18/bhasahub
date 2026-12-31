@@ -4,7 +4,7 @@ import { apiJson } from '../lib/apiClient';
 import { useInitialLoad } from '../navigation/pageLoad';
 import RecordingCalendar from './RecordingCalendar';
 import RecordingLinkCard from './RecordingLinkCard';
-import { formatSessionDate, localDate } from './recordingMedia';
+import { formatSessionDate, localDate, RECORDINGS_SEEN_EVENT } from './recordingMedia';
 import '../admin/SubscriptionManager.css';
 import './RecordedSessions.css';
 
@@ -27,7 +27,13 @@ export default function RecordedSessions() {
     const controller = new AbortController();
     setLoading(true); setError('');
     apiJson('/api/recorded-sessions/mine', { signal: controller.signal, timeout: 15000 })
-      .then(data => { if (!controller.signal.aborted) setSessions(data); })
+      .then(data => {
+        if (controller.signal.aborted) return;
+        setSessions(data);
+        // The student has now seen every recording, so the header highlight can go.
+        window.dispatchEvent(new Event(RECORDINGS_SEEN_EVENT));
+        apiJson('/api/recorded-sessions/seen', { method: 'POST', timeout: 15000 }).catch(() => {});
+      })
       .catch(err => { if (!controller.signal.aborted) setError(err.message); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();

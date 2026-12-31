@@ -18,9 +18,11 @@ async function withServer(run) {
   // Students are in live classes unless a test says otherwise (see utils/liveClassAccess.js).
   const joined = new Set([ids.learner, ids.other]);
   const paid = [];
-  stub(User, 'findById', id => ({ select: () => { const user = { _id: id, role: roles[id], liveClassAccess: joined.has(id) }; const found = Promise.resolve(user); found.lean = async () => user; return found; } }));
+  const seenAt = {};
+  stub(User, 'findById', id => ({ select: () => { const user = { _id: id, role: roles[id], liveClassAccess: joined.has(id), recordingsSeenAt: seenAt[id] || null }; const found = Promise.resolve(user); found.lean = async () => user; return found; } }));
   stub(PlanRequest, 'find', filter => ({ select() { return this; }, lean: async () => paid.filter(row => row.user === filter.user) }));
   stub(User, 'countDocuments', async filter => filter._id.$in.filter(id => roles[id] === 'student').length);
+  stub(User, 'updateOne', async (filter, update) => { seenAt[filter._id] = update.$set.recordingsSeenAt; return {}; });
   stub(User, 'find', () => ({ select() { return this; }, sort() { return this; }, lean: async () => [{ _id: ids.learner, name: 'Sita' }, { _id: ids.other, name: 'Ram' }] }));
   const query = (filter = {}, one = false) => {
     let fields;
@@ -33,7 +35,9 @@ async function withServer(run) {
   };
   stub(RecordedSession, 'find', filter => query(filter));
   stub(RecordedSession, 'findOne', filter => query(filter, true));
-  stub(RecordedSession, 'create', async data => { const row = { ...data, _id: ids.session }; rows.push(row); return row; });
+  const visibleRow = (row, filter) => !filter.$or || filter.$or.some(rule => rule.audience ? row.audience === rule.audience : row.allowedStudents.includes(rule.allowedStudents));
+  stub(RecordedSession, 'countDocuments', async filter => rows.filter(row => visibleRow(row, filter) && (!filter.createdAt || row.createdAt > filter.createdAt.$gt)).length);
+  stub(RecordedSession, 'create', async data => { const row = { ...data, _id: data._id || ids.session, createdAt: new Date() }; rows.push(row); return row; });
   stub(RecordedSession, 'findByIdAndUpdate', async (id, update) => { const row = rows.find(item => item._id === id); if (!row) return null; Object.assign(row, update.$set); return row; });
   stub(RecordedSession, 'findByIdAndDelete', async id => { const row = rows.find(item => item._id === id); rows = rows.filter(item => item._id !== id); return row || null; });
   stub(AuditLog, 'create', async () => ({}));
@@ -104,7 +108,7 @@ test('recordings are only for students in live classes: paid at checkout or mark
   assert.equal((await (await request('/access', 'learner')).json()).allowed, false, 'it closes when the paid period ends');
 
   joined.add(ids.learner);
-  assert.deepEqual(await (await request('/access', 'learner')).json(), { allowed: true, granted: true, paidUntil: null });
+  assert.deepEqual(await (await request('/access', 'learner')).json(), { allowed: true, granted: true, paidUntil: null, unseen: 1 });
   assert.equal((await request('/access', 'helper')).status, 403);
 }));
 
@@ -118,4 +122,21 @@ test('a live-class recording reaches every live-class student without picking na
   for (const changes of [{ audience: 'everyone' }, { passcode: 'x'.repeat(65) }, { passcode: 5 }]) {
     assert.equal((await request('', 'boss', 'POST', { ...input, ...changes })).status, 400, JSON.stringify(changes));
   }
+}));
+
+test('the header counts recordings added since the student last opened the page', () => withServer(async (request, { joined }) => {
+  assert.equal((await (await request('/access', 'learner')).json()).unseen, 0);
+  assert.equal((await request('', 'boss', 'POST', input)).status, 201);
+  assert.equal((await (await request('/access', 'learner')).json()).unseen, 1, 'never opened, so it is new');
+  assert.equal((await (await request('/access', 'other')).json()).unseen, 0, 'not shared with this student');
+  assert.equal((await request('/seen', 'learner', 'POST')).status, 200);
+  assert.equal((await (await request('/access', 'learner')).json()).unseen, 0, 'opening the page clears it');
+  await new Promise(resolve => setTimeout(resolve, 5));
+  assert.equal((await request('', 'boss', 'POST', { ...input, audience: 'live-class', allowedStudents: [] })).status, 201);
+  assert.equal((await (await request('/access', 'learner')).json()).unseen, 1, 'a newer recording lights it up again');
+  assert.equal((await (await request('/access', 'other')).json()).unseen, 1);
+  joined.delete(ids.other);
+  assert.equal((await (await request('/access', 'other')).json()).unseen, 0, 'nothing is new when the page is locked');
+  assert.equal((await request('/seen', 'other', 'POST')).status, 403);
+  assert.equal((await request('/seen', 'boss', 'POST')).status, 403);
 }));
