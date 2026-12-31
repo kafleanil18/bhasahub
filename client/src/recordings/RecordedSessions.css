@@ -128,11 +128,13 @@
 .recorded-sessions.is-watching .access-page-heading { margin-bottom: 12px; }
 .recorded-sessions.is-watching .access-page-heading h1 { font-size: 24px; }
 .recording-stage { display: grid; grid-template-columns: minmax(0, 1fr) 240px; grid-template-areas: 'title .' 'player calendar'; gap: 10px 20px; align-items: start; }
-.recording-stage > .recording-day-title { grid-area: title; }
+.recording-stage-title { grid-area: title; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.recording-reload { display: inline-flex; align-items: center; gap: 8px; }
+.recording-reload .recording-icon { width: 18px; height: 18px; }
 .recording-stage-player { grid-area: player; }
 .recording-stage-calendar { grid-area: calendar; }
 .recording-stage-player { min-width: 0; animation: recording-stage-in .28s ease-out; }
-.recording-stage > .recording-day-title { font-size: 18px; margin: 0; color: var(--mist); font-weight: 650; }
+.recording-stage .recording-day-title { font-size: 18px; margin: 0; color: var(--mist); font-weight: 650; }
 .recording-stage .recording-watch { padding: 16px; }
 .recording-stage .recording-watch h3:focus { outline: none; }
 .recording-stage .recording-frame.is-page { height: calc(100vh - 230px); height: calc(100dvh - 230px); min-height: 560px; max-height: none; }
@@ -167,7 +169,9 @@
   .recorded-sessions.is-watching .access-page-heading h1 { font-size: 20px; }
   .recorded-sessions.is-watching .access-eyebrow { display: none; }
   .recording-stage { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'title calendar' 'player player'; gap: 12px; }
-  .recording-stage > .recording-day-title { align-self: end; font-size: 17px; padding-left: 4px; }
+  .recording-stage-title { align-self: end; flex-direction: column; align-items: start; gap: 8px; padding-left: 4px; }
+  .recording-stage .recording-day-title { font-size: 17px; }
+  .recording-reload { min-height: 40px; padding-inline: 12px; font-size: 14px; }
   .recording-stage-calendar { position: static; width: min(176px, 48vw); }
   .recording-mini-calendar { gap: 6px; padding: 8px; border-radius: 10px; }
   .recording-mini-heading { font-size: 13px; gap: 6px; }

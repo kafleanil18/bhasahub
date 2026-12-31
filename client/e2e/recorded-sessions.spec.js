@@ -103,6 +103,34 @@ test('the calendar comes first; a recorded day opens its video with the calendar
   expect(errors).toEqual([]);
 });
 
+test('Refresh video reloads only the player, not the page or the recordings list', async ({ page }) => {
+  await prepare(page);
+  let listLoads = 0;
+  page.on('request', request => { if (request.url().includes('/api/recorded-sessions/mine')) listLoads += 1; });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/recorded-sessions?date=2026-11-28');
+  const player = page.locator('iframe[title="Recording: Greetings & People"]');
+  await expect(player).toBeVisible();
+  const loadsBefore = listLoads;
+  await player.evaluate(frame => { frame.dataset.old = 'yes'; });
+  const refresh = page.getByRole('button', { name: 'Refresh the video player' });
+  await settled(page);
+  // It sits at the top, on the date's row, at the right edge of the video.
+  const [button, video] = [await refresh.boundingBox(), await player.boundingBox()];
+  expect(button.y + button.height).toBeLessThan(video.y);
+  expect(Math.abs(button.x + button.width - (video.x + video.width))).toBeLessThan(40);
+  await refresh.click();
+  await expect(player).toBeVisible();
+  await expect(player).not.toHaveAttribute('data-old', 'yes');
+  expect(listLoads).toBe(loadsBefore);
+  await expect(page).toHaveURL(/date=2026-11-28/);
+  await page.screenshot({ path: 'test-results/recordings-refresh-desktop.png' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(refresh).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: 'test-results/recordings-refresh-small.png' });
+});
+
 test('a link to a day with a recording opens it; a link to an empty day shows the calendar', async ({ page }) => {
   await prepare(page);
   await page.goto('/recorded-sessions?date=2026-11-28');

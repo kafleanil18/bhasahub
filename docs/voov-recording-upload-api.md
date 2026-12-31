@@ -18,6 +18,8 @@ The page has two views, with no scrolling between them:
    calendar shrinks to a small month card on the right (above the video, on the right, on phones).
    Clicking that card, pressing **Esc** or using the browser's Back button closes the video and
    brings the full calendar back. `?date=YYYY-MM-DD` opens that day's video directly, if it has one.
+   **Refresh video** (top right of the video) reloads only the player, for when Tencent's page
+   gets stuck; it doesn't reload the page or the recordings list.
 
 The recording **plays inside Xiao Ao**:
 

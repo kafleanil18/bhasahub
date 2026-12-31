@@ -5,7 +5,7 @@ import { useInitialLoad } from '../navigation/pageLoad';
 import RecordingCalendar from './RecordingCalendar';
 import RecordingMiniCalendar from './RecordingMiniCalendar';
 import RecordingPlayer from './RecordingPlayer';
-import { PlayIcon } from './recordingIcons';
+import { PlayIcon, RefreshIcon } from './recordingIcons';
 import { formatSessionDate, localDate, RECORDINGS_SEEN_EVENT } from './recordingMedia';
 import '../admin/SubscriptionManager.css';
 import './RecordedSessions.css';
@@ -21,6 +21,8 @@ export default function RecordedSessions() {
   const [attempt, setAttempt] = useState(0);
   // The day whose video was last closed, so the calendar comes back on that month.
   const [lastWatched, setLastWatched] = useState(null);
+  // Bumped by the video's Refresh button: reloads only the player, not the page or the list.
+  const [playerLoad, setPlayerLoad] = useState(0);
   // ?date= opens that day's video, but only once it is known to have a recording.
   const watched = !loading && !error && requestedDate ? sessions.filter(session => session.sessionDate === requestedDate) : [];
   const watching = watched.length ? requestedDate : null;
@@ -67,9 +69,12 @@ export default function RecordedSessions() {
     <header className="access-page-heading"><div><p className="access-eyebrow">Your classroom, replayed</p><h1 id="recorded-sessions-title">Recorded sessions</h1>{!watching && <p>Choose a marked day on the calendar to watch that class.</p>}</div>
       {!watching && <button className="access-button" disabled={loading} onClick={() => setAttempt(value => value + 1)}>Refresh</button>}</header>
     {watching ? <div className="recording-stage">
-      <h2 id="recording-day-title" className="recording-day-title">{formatSessionDate(watching)}</h2>
+      <div className="recording-stage-title">
+        <h2 id="recording-day-title" className="recording-day-title">{formatSessionDate(watching)}</h2>
+        <button type="button" className="access-button recording-reload" onClick={() => setPlayerLoad(value => value + 1)} aria-label="Refresh the video player"><RefreshIcon />Refresh video</button>
+      </div>
       <section className="recording-stage-player" aria-labelledby="recording-day-title">
-        {watched.map(session => <RecordingPlayer key={session._id} session={session} />)}
+        {watched.map(session => <RecordingPlayer key={`${session._id}-${playerLoad}`} session={session} />)}
       </section>
       <aside className="recording-stage-calendar" aria-label="Calendar"><RecordingMiniCalendar date={watching} sessions={sessions} onClose={close} /></aside>
     </div> : <>
