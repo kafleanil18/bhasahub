@@ -7,27 +7,39 @@ only each recording's **share link** (and its passcode, if it has one).
 
 *Recorded sessions* (`/recorded-sessions`) is open to students in live classes (see
 `server/utils/liveClassAccess.js`). The calendar marks days with recordings; there is **one
-recording per class day** (the server refuses a second one for the same day). Picking a day
-scrolls to its player, and the recording **plays inside Xiao Ao**:
+recording per class day** (the server refuses a second one for the same day).
+
+The page has two views, with no scrolling between them:
+
+1. **Calendar view** (the page opens here). It shows the month of the latest recording. Marked
+   days are tinted, and **only they respond to a click**; a day without a recording does nothing.
+   *Today* moves to this month and opens today's video only if there is one.
+2. **Watching view.** Clicking a marked day opens its video across most of the page, and the
+   calendar shrinks to a small month card on the right (above the video, on the right, on phones).
+   Clicking that card, pressing **Esc** or using the browser's Back button closes the video and
+   brings the full calendar back. `?date=YYYY-MM-DD` opens that day's video directly, if it has one.
+
+The recording **plays inside Xiao Ao**:
 
 - **Tencent Meeting / VooV links** (`meeting.tencent.com/crm/…`, `voovmeeting.com/…`) embed
   Tencent's own recording page, which allows embedding. It has the video, timeline and AI
   minutes, and Tencent keeps and streams the video. The player is tall (about 80% of the
   screen) to fit that page.
   **On phones** Tencent serves a phone layout that shrinks into a corner when embedded (tested on
-  iPhone and Android emulation, 31 Dec 2026), so phones get a large **▶ Play recording** button
+  iPhone and Android emulation, 31 Dec 2026), so phones get a large **Play recording** button
   that opens Tencent's own player instead (`isPhoneBrowser()` in `recordingMedia.js`). iPads get
   Tencent's computer layout and play embedded.
 - **YouTube, Vimeo and Google Drive** links play in a 16:9 player; direct `.mp4`/`.webm` files
-  play in the browser's own player. Any other link shows **Open recording ↗** instead.
+  play in the browser's own player. Any other link shows **Open recording** instead.
 - The passcode (if saved) shows above the player with **Copy**, and **Not playing? Open in a new
-  tab ↗** and **Copy link** stay under it as a fallback.
+  tab** and **Copy link** stay under it as a fallback.
 
 The embed rules are in `recordingEmbed()` in `client/src/recordings/recordingMedia.js`. We embed
 Tencent's page rather than its video file because the file links are signed and expire.
 
-Below the calendar, *Recent recordings* lists the latest five, each with **Watch ▶**. With no `?date=` in the address,
-the page opens on the latest day that has a recording.
+Below the calendar, *Recent recordings* lists the latest five, each with a **Watch** button.
+Icons on this page (play, open in new tab, calendar) are SVG line icons in `recordingIcons.jsx`
+that draw in the theme's colour, not emoji.
 
 **New-recording highlight.** When recordings were added since the student last opened the page,
 the header's *Recorded sessions* link glows (flag yellow in light mode, gold in dark mode) with a

@@ -72,11 +72,13 @@
 .recording-recent h2 { font-size: 20px; margin-bottom: 12px; }
 .recording-recent ul { list-style: none; padding: 0; margin: 0; }
 .recording-recent li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.recording-recent li button { text-align: left; overflow-wrap: anywhere; }
-.recording-recent li button[aria-pressed="true"] { font-weight: 700; }
-.recording-recent-watch { flex-shrink: 0; border: 0; background: none; padding: 4px 0; color: var(--jade); font: inherit; font-weight: 650; cursor: pointer; }
+.recording-recent li > span { min-width: 0; overflow-wrap: anywhere; }
+.recording-recent-watch { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; border: 1px solid var(--jade); border-radius: 999px; background: color-mix(in srgb, var(--jade) 8%, var(--card)); padding: 6px 16px 6px 12px; color: var(--jade); font: inherit; font-weight: 650; cursor: pointer; }
+.recording-recent-watch:hover { background: color-mix(in srgb, var(--jade) 16%, var(--card)); }
+.recording-recent-watch .recording-icon { width: 16px; height: 16px; }
 .recording-phone-play { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 12px; text-decoration: none; color: var(--ink); background: color-mix(in srgb, var(--jade) 12%, var(--card)); border: 1px solid var(--jade); }
-.recording-phone-play-icon { display: grid; place-items: center; flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: var(--jade); color: var(--card); font-size: 22px; padding-left: 4px; box-sizing: border-box; }
+.recording-phone-play-icon { display: grid; place-items: center; flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: var(--jade); color: var(--card); padding-left: 3px; box-sizing: border-box; }
+.recording-phone-play-icon .recording-icon { width: 26px; height: 26px; }
 .recording-phone-play strong { display: block; font-size: 18px; }
 .recording-phone-play small { display: block; margin-top: 4px; color: var(--mist); font-size: 13px; line-height: 1.5; }
 .recording-phone-play:focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; }
@@ -105,3 +107,74 @@
 .recording-howto-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; padding: 0 16px 16px; }
 .recording-howto h3 { font-size: 16px; margin: 0 0 8px; }
 .recording-howto ol { margin: 0 0 12px; padding-left: 22px; display: grid; gap: 6px; line-height: 1.6; font-size: 14px; }
+
+/* Icons drawn in currentColor, so they follow the theme */
+.recording-icon { width: 20px; height: 20px; flex-shrink: 0; }
+.recording-row-actions .access-button { display: inline-flex; align-items: center; gap: 8px; }
+.recording-row-actions .access-button .recording-icon { width: 16px; height: 16px; }
+.recording-calendar-mark { width: 14px; height: 14px; vertical-align: -2px; }
+
+/* Students: only marked days can be clicked */
+.recording-calendar-day.is-empty { cursor: default; }
+.recording-calendar-day.is-empty:hover:not(:disabled) { background: var(--card); border-color: var(--line); }
+.recording-calendar-table .is-outside .recording-calendar-day.is-empty:hover { background: var(--rice); }
+.recording-calendar-day.has-recording { cursor: pointer; border-color: color-mix(in srgb, var(--jade) 55%, var(--line)); background: color-mix(in srgb, var(--jade) 7%, var(--card)); }
+.recording-calendar-day.has-recording:hover:not(:disabled) { background: color-mix(in srgb, var(--jade) 15%, var(--card)); border-color: var(--jade); }
+.recording-calendar-day.has-recording .recording-calendar-count { font-weight: 650; }
+
+/* Students: watching a recording. The video takes most of the page and the calendar shrinks to
+   the right; clicking the small calendar closes the video. */
+#root .site-content .recorded-sessions.is-watching { max-width: 1760px; padding-inline: 20px !important; }
+.recorded-sessions.is-watching .access-page-heading { margin-bottom: 12px; }
+.recorded-sessions.is-watching .access-page-heading h1 { font-size: 24px; }
+.recording-stage { display: grid; grid-template-columns: minmax(0, 1fr) 240px; grid-template-areas: 'title .' 'player calendar'; gap: 10px 20px; align-items: start; }
+.recording-stage > .recording-day-title { grid-area: title; }
+.recording-stage-player { grid-area: player; }
+.recording-stage-calendar { grid-area: calendar; }
+.recording-stage-player { min-width: 0; animation: recording-stage-in .28s ease-out; }
+.recording-stage > .recording-day-title { font-size: 18px; margin: 0; color: var(--mist); font-weight: 650; }
+.recording-stage .recording-watch { padding: 16px; }
+.recording-stage .recording-watch h3:focus { outline: none; }
+.recording-stage .recording-frame.is-page { height: calc(100vh - 230px); height: calc(100dvh - 230px); min-height: 560px; max-height: none; }
+.recording-stage-calendar { position: sticky; top: 96px; animation: recording-calendar-shrink .32s ease-out; transform-origin: top right; }
+.recording-mini-calendar { display: grid; gap: 12px; width: 100%; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.recording-mini-calendar:hover { border-color: var(--jade); box-shadow: 0 4px 16px color-mix(in srgb, var(--ink) 12%, transparent); }
+.recording-mini-calendar:focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; }
+.recording-mini-heading { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); }
+.recording-mini-heading .recording-icon { color: var(--jade); }
+.recording-mini-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; font-size: 12px; text-align: center; }
+.recording-mini-weekday { color: var(--mist); font-weight: 600; padding-bottom: 2px; }
+.recording-mini-day { display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px; color: var(--ink); }
+.recording-mini-day.is-outside { color: var(--mist); opacity: .5; }
+.recording-mini-day.is-today { font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+.recording-mini-day.has-recording { background: color-mix(in srgb, var(--jade) 14%, var(--card)); color: var(--jade); font-weight: 700; }
+.recording-mini-day.is-watching { background: var(--jade); color: var(--card); }
+.recording-mini-back { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 8px 0; border-top: 1px solid var(--line); color: var(--jade); font-weight: 650; font-size: 14px; }
+.recording-mini-back .recording-icon { width: 18px; height: 18px; }
+@keyframes recording-stage-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes recording-calendar-shrink { from { opacity: 0; transform: scale(1.6) translateX(-30%); } }
+@media (prefers-reduced-motion: reduce) {
+  .recording-stage-player, .recording-stage-calendar { animation: none; }
+}
+@media (max-width: 1024px) {
+  .recording-stage { grid-template-columns: minmax(0, 1fr) 200px; gap: 16px; }
+  .recording-mini-calendar { padding: 12px; }
+}
+/* Phones and small tablets: the small calendar sits at the top right, above the video. */
+@media (max-width: 767px) {
+  #root .site-content .recorded-sessions.is-watching { padding-inline: 8px !important; padding-top: 16px !important; }
+  .recorded-sessions.is-watching .access-page-heading { margin: 0 4px 8px; }
+  .recorded-sessions.is-watching .access-page-heading h1 { font-size: 20px; }
+  .recorded-sessions.is-watching .access-eyebrow { display: none; }
+  .recording-stage { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'title calendar' 'player player'; gap: 12px; }
+  .recording-stage > .recording-day-title { align-self: end; font-size: 17px; padding-left: 4px; }
+  .recording-stage-calendar { position: static; width: min(176px, 48vw); }
+  .recording-mini-calendar { gap: 6px; padding: 8px; border-radius: 10px; }
+  .recording-mini-heading { font-size: 13px; gap: 6px; }
+  .recording-mini-heading .recording-icon { width: 16px; height: 16px; }
+  .recording-mini-grid { font-size: 10px; gap: 1px; }
+  .recording-mini-weekday { padding-bottom: 0; }
+  .recording-mini-back { padding: 4px; font-size: 13px; }
+  .recording-stage .recording-watch { padding: 12px; }
+  .recording-stage .recording-frame.is-page { height: 78vh; min-height: 480px; }
+}
